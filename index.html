@@ -93,9 +93,9 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
 
 <section class="card">
   <h2>Chart</h2>
-  <p class="sub" id="chsub">Live OANDA spot XAU/USD from TradingView, tick by tick. Switch to 1m–4h for the session chart with the 7–10 AM window shaded and key levels drawn.</p>
+  <p class="sub" id="chsub">Live OANDA spot XAU/USD from TradingView, tick by tick. Use the Levels tabs to see the 7–10 AM windows shaded with Asian, London and yesterday's levels drawn.</p>
   <div class="tabs" id="tabs" role="group" aria-label="Timeframe">
-    <button data-tf="tv" aria-pressed="true">Live spot</button><button data-tf="1m">1m</button><button data-tf="5m">5m</button><button data-tf="15m">15m</button><button data-tf="1h">1h</button><button data-tf="4h">4h</button>
+    <button data-tf="tv" aria-pressed="true">Live spot chart</button><button data-tf="15m">Levels 15m</button><button data-tf="1h">Levels 1h</button><button data-tf="4h">Levels 4h</button>
   </div>
   <div id="tvwrap" class="tradingview-widget-container" style="height:min(520px,68vh);min-height:340px"><div class="tradingview-widget-container__widget" style="height:100%"></div></div>
   <div id="chart" hidden></div>
@@ -390,7 +390,7 @@ function drawLines(lv){
     if(v!=null)plines.push(cs.createPriceLine({price:v+spotOff,color:c,lineWidth:1,lineStyle:2,axisLabelVisible:true,title:t}))});
 }
 function showTv(on){$('tvwrap').hidden=!on;$('chart').hidden=on;$('ckey').hidden=on;
-  $('chsub').textContent=on?'Live OANDA spot XAU/USD from TradingView, tick by tick. Switch to 1m–4h for the session chart with the 7–10 AM window shaded and key levels drawn.':'Session chart: New York time on the axis, 7–10 AM sessions shaded, key levels drawn. Prices calibrated to spot.'}
+  $('chsub').textContent=on?'Live OANDA spot XAU/USD from TradingView, tick by tick. Use the Levels tabs to see the 7–10 AM windows shaded with Asian, London and previous-day levels drawn.':'Levels view: 7–10 AM sessions shaded, key levels drawn, New York time. Built from PAX Gold, which trades thinner than spot, so use the live spot chart for tick-level candles.'}
 function loadTv(){
   if(window.GNB_HEADLESS)return;const dark=matchMedia('(prefers-color-scheme: dark)').matches,sc=document.createElement('script');
   sc.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';sc.async=true;
