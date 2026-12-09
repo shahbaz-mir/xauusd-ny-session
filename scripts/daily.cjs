@@ -6,9 +6,13 @@ const m = html.match(/<script>\n\{\n[\s\S]*?\n\}\n<\/script>/);
 if (!m) { console.error('engine script not found'); process.exit(1); }
 const code = m[0].replace(/^<script>/, '').replace(/<\/script>$/, '');
 const els = {};
-const el = id => els[id] || (els[id] = { id, textContent: '', innerHTML: '', className: '', style: {}, children: [], value: '', addEventListener() {}, setAttribute() {} });
-global.document = { getElementById: el };
+const stub = () => ({ textContent: '', innerHTML: '', className: '', style: {}, children: [], value: '', dataset: {}, hidden: false,
+  addEventListener() {}, setAttribute() {}, appendChild() {}, querySelector() { return stub(); }, querySelectorAll() { return []; } });
+const el = id => els[id] || (els[id] = Object.assign(stub(), { id }));
+global.document = { getElementById: el, createElement: stub, addEventListener() {}, querySelectorAll: () => [] };
 global.window = global;
+global.innerHeight = 800;
+global.requestAnimationFrame = () => 0;
 global.matchMedia = () => ({ matches: false });
 global.localStorage = { _: {}, getItem(k) { return this._[k] ?? null; }, setItem(k, v) { this._[k] = String(v); }, removeItem(k) { delete this._[k]; } };
 global.setInterval = () => 0;

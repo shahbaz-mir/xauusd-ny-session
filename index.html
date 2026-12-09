@@ -30,6 +30,13 @@ header h1{font-size:18px;margin:0;font-weight:600}
 .tbar button[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}.tbtn{display:inline-flex;gap:4px}
 .tstat{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mut);margin-bottom:6px}#tps{color:var(--up);font-weight:600}
 #tick{height:max(440px,min(640px,68vh));position:relative}
+.tvtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0}
+.au{width:40px;height:40px;border-radius:50%;background:#8a6d1f;color:#fff;display:grid;place-items:center;font-weight:700;font-family:Georgia,serif}
+#tvsym{font:inherit;font-size:16px;font-weight:600;min-height:40px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+.tvtf{display:flex;flex-wrap:wrap;gap:2px}.tvtf button,.tvb{font:inherit;font-size:15px;min-height:40px;min-width:44px;padding:0 10px;border-radius:8px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.tvtf button[aria-pressed=true]{background:var(--line);font-weight:600}.tvb{border:1px solid var(--line)}
+.tvfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mut);padding:8px 2px 0}.tvfoot a{color:var(--mut)}
+#tvbox:fullscreen{background:var(--bg);padding:10px;overflow:auto}
 .ev td{white-space:normal}.imp{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
 .src{font-size:13px;color:var(--mut);flex-basis:100%}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.4vw,22px);margin-bottom:14px}
@@ -113,7 +120,18 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
     <div class="tstat"><span id="tsname">Connecting…</span><span id="tps">— ticks/s</span><span id="tba"></span></div>
     <div id="tick"></div>
   </div>
-  <div id="tvwrap" class="tradingview-widget-container" style="width:100%"><div class="tradingview-widget-container__widget"></div></div>
+  <div id="tvbox">
+    <div class="tvtop">
+      <span class="au">Au</span>
+      <select id="tvsym" aria-label="Price source">
+        <option value="OANDA:XAUUSD">XAUUSD · OANDA</option><option value="PEPPERSTONE:XAUUSD">XAUUSD · Pepperstone</option><option value="FOREXCOM:XAUUSD">XAUUSD · FOREX.com</option><option value="CAPITALCOM:GOLD">Gold · Capital.com</option><option value="TVC:GOLD">Gold · TVC</option>
+      </select>
+      <span class="tvtf" id="tvtf"><button data-i="1" aria-pressed="true">1m</button><button data-i="5">5m</button><button data-i="15">15m</button><button data-i="30">30m</button><button data-i="60">1h</button><button data-i="240">4h</button><button data-i="D">1d</button></span>
+      <button id="tvtheme" class="tvb">Black</button><button id="tvfs" class="tvb" aria-label="Full screen">⛶</button>
+    </div>
+    <div id="tvwrap" class="tradingview-widget-container" style="width:100%"><div class="tradingview-widget-container__widget"></div></div>
+    <div class="tvfoot"><span id="tvstat">Connecting…</span><a id="tvopen" href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener">Open on TradingView ↗</a></div>
+  </div>
   <div id="chart" hidden></div>
   <div class="key" id="ckey" hidden><span class="sw" style="background:#d9ae3c55"></span>NY 7–10 AM &nbsp; <span class="sw" style="background:#4b8bf5"></span>EMA 20 &nbsp; <span class="sw" style="background:#a35cf0"></span>EMA 50</div>
 </section>
@@ -407,17 +425,34 @@ function drawLines(lv){
 }
 let tvLoaded=false,tickStarted=false;
 function setView(v){
-  $('tickwrap').hidden=v!=='tick';$('tvwrap').hidden=v!=='tv';$('chart').hidden=v!=='lv';$('ckey').hidden=v!=='lv';
+  $('tickwrap').hidden=v!=='tick';$('tvbox').hidden=v!=='tv';$('chart').hidden=v!=='lv';$('ckey').hidden=v!=='lv';
   $('chsub').textContent=v==='tick'?'Every price update from a gold perpetual, drawn as it arrives, aligned to spot. Tap Draw line, then tap the chart to mark a level.':v==='tv'?'TradingView chart (OANDA spot, free feed about once a second) with its full drawing toolbar on the left.':'Levels view: 7–10 AM sessions shaded, key levels drawn, New York time. Built from PAX Gold hourly data.';
   if(v==='tv'&&!tvLoaded){tvLoaded=true;loadTv()}
   if(v==='tick'&&!tickStarted){tickStarted=true;startTicks()}
 }
+const tvs={sym:'OANDA:XAUUSD',int:'1',black:false};
+try{Object.assign(tvs,JSON.parse(localStorage.getItem('gnb.tv'))||{})}catch(e){}
 function loadTv(){
-  if(window.GNB_HEADLESS)return;const dark=matchMedia('(prefers-color-scheme: dark)').matches,sc=document.createElement('script');
+  if(window.GNB_HEADLESS)return;const dark=tvs.black||matchMedia('(prefers-color-scheme: dark)').matches,sc=document.createElement('script');
+  const w=$('tvwrap');w.innerHTML='<div class="tradingview-widget-container__widget"></div>';
   sc.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';sc.async=true;
-  const hh=Math.round(Math.max(440,Math.min(640,innerHeight*.68)));sc.textContent=JSON.stringify({width:'100%',height:hh,symbol:'OANDA:XAUUSD',interval:'1',timezone:'America/New_York',theme:dark?'dark':'light',style:'1',locale:'en',allow_symbol_change:true,hide_volume:true,hide_side_toolbar:false,hide_top_toolbar:false,withdateranges:true,save_image:true,calendar:false,support_host:'https://www.tradingview.com'});
-  $('tvwrap').style.minHeight=hh+'px';$('tvwrap').appendChild(sc);
+  const full=document.fullscreenElement===$('tvbox'),hh=Math.round(full?innerHeight-130:Math.max(440,Math.min(680,innerHeight*.7)));
+  const cfg={width:'100%',height:hh,symbol:tvs.sym,interval:tvs.int,timezone:'America/New_York',theme:dark?'dark':'light',style:'1',locale:'en',allow_symbol_change:true,hide_volume:true,hide_side_toolbar:false,hide_top_toolbar:false,withdateranges:false,save_image:true,calendar:false,support_host:'https://www.tradingview.com'};
+  if(tvs.black){cfg.backgroundColor='#0a0a0c';cfg.gridColor='rgba(255,255,255,0.06)'}
+  sc.textContent=JSON.stringify(cfg);w.style.minHeight=hh+'px';w.appendChild(sc);
+  $('tvsym').value=tvs.sym;$('tvtheme').textContent=tvs.black?'Normal':'Black';
+  for(const x of $('tvtf').children)x.setAttribute('aria-pressed',x.dataset.i===tvs.int);
+  $('tvopen').href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(tvs.sym);
 }
+const tvSave=()=>{try{localStorage.setItem('gnb.tv',JSON.stringify(tvs))}catch(e){}};
+$('tvtf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tvs.int=b.dataset.i;tvSave();loadTv()});
+$('tvsym').addEventListener('change',()=>{tvs.sym=$('tvsym').value;tvSave();loadTv()});
+$('tvtheme').addEventListener('click',()=>{tvs.black=!tvs.black;tvSave();loadTv()});
+$('tvfs').addEventListener('click',async()=>{try{document.fullscreenElement?await document.exitFullscreen():await $('tvbox').requestFullscreen()}catch(e){}});
+if(document.addEventListener)document.addEventListener('fullscreenchange',()=>{if(tvLoaded)loadTv()});
+let lastQ=0;
+setInterval(()=>{if(!lastQ)return;const d=new Date(lastQ),z=(n,l=2)=>String(n).padStart(l,'0'),ok=Date.now()-wsLast<5000;
+  $('tvstat').textContent=`${ok?'Stream connected':polling?'Polling every 2 s':'Reconnecting'} · Last quote ${z(d.getUTCHours())}:${z(d.getUTCMinutes())}:${z(d.getUTCSeconds())}.${z(d.getUTCMilliseconds(),3)} UTC · gold-token stream, chart prices from ${tvs.sym.split(':')[0]}`},250);
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('tabs').children)x.setAttribute('aria-pressed',x===b);
   const v=b.dataset.tf;if(v==='tick'||v==='tv'){tf='tv';setView(v);return}tf=v;setView('lv');drawChart()});
 try{if(!window.GNB_HEADLESS)setView('tv')}catch(e){}
@@ -556,7 +591,7 @@ function tradingKey(now){const p=ny(now);let k=keyOf(now);if(p.h>=18)k=addD(k,1)
 /* ---------- live ticks (Binance websocket) ---------- */
 const WSU=['wss://data-stream.binance.vision/stream?streams=','wss://stream.binance.com:9443/stream?streams='];
 let wsi=0,lastHdr=0,wsLast=0,pxLast=0,polling=false;
-function tickPx(c){if(tk.src&&Date.now()-tk.last<5000)return;pxLast=Date.now();if(pxLast-lastHdr>400){lastHdr=pxLast;$('px').textContent=P(c)}}
+function tickPx(c){lastQ=Date.now();if(tk.src&&Date.now()-tk.last<5000)return;pxLast=Date.now();if(pxLast-lastHdr>400){lastHdr=pxLast;$('px').textContent=P(c)}}
 const TFMS={'1m':60e3,'5m':M5,'15m':M15,'1h':H};
 async function poll(){ // fallback when the stream is blocked: last price every 2 s
   if(Date.now()-wsLast<5000){polling=false;return}
