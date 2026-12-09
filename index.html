@@ -91,7 +91,7 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
   <div>
     <p class="phase" id="phase">New York session 7:00–10:00 AM</p>
     <div class="verdict flat" id="verdict">Loading</div>
-    <p class="prob" id="prob"><span id="loadmsg">Fetching about 160 days of hourly history…</span></p>
+    <p class="prob" id="prob"><span id="loadmsg">Fetching about 1 year of hourly history…</span></p>
     <div class="meter"><i id="needle" style="left:50%"></i></div>
     <div class="mlab"><span>Bearish</span><span>Neutral</span><span>Bullish</span></div>
     <p class="plan" id="plan"></p>
@@ -125,6 +125,22 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
       <p class="note">NDOG = 5 PM close to 6 PM reopen gap; NWOG = Friday 5 PM to Sunday 6 PM gap. The price feed (PAXG) trades through those breaks, so the gaps here are approximations of spot gold's real gaps.</p>
     </div>
   </div>
+  <h2 style="margin-top:18px">ICT model</h2>
+  <p class="sub">A logistic model trained in your browser on 17 ICT inputs (sweeps, opening gaps, ranges, liquidity pools, FVGs, stand-aside conditions). It learns from past sessions how much each ICT idea actually matters on gold, instead of using fixed weights.</p>
+  <div class="grid2">
+    <div>
+      <div class="verdict flat" id="ictmverdict" style="font-size:clamp(30px,7vw,42px)">Loading</div>
+      <p class="prob" id="ictmprob"></p>
+      <div class="meter"><i id="ictmneedle" style="left:50%"></i></div>
+      <div class="mlab"><span>Bearish</span><span>Neutral</span><span>Bullish</span></div>
+    </div>
+    <div>
+      <p class="note" style="margin-top:0">What the ICT model leans on today (right = bullish)</p>
+      <div class="drv" id="ictmdrv"></div>
+    </div>
+  </div>
+  <p class="sub" id="ictmsub" style="margin-top:14px"></p>
+  <div class="stats" id="ictmstats"></div>
   <h2 style="margin-top:18px">How accurate is the ICT read on gold?</h2>
   <p class="sub" id="ictbtsub">Backtest loading…</p>
   <div class="stats" id="ictstats"></div>
@@ -383,18 +399,39 @@ function ictAt(k,T){
   const fr=addD(k,5-dw),fom=new Date(fr).getUTCDate();if(fom<=7&&dw>=3)fl.push('Payroll (NFP) week, Wednesday to Friday');
   if(n&&pd.h-pd.l>1.5*rs/n)fl.push('Morning after a large-range day');
   if(n&&lon.h-lon.l<.5*ls/n)fl.push('Very quiet London (possible high-resistance, choppy day)');
+  // continuous ICT inputs for the ICT model (ATR-scaled, clamped to ±3)
+  const nwn=nwo.reduce((t,g)=>t+clamp((g.ce-c)/a,-3,3)/(1+Math.abs(g.ce-c)/a),0);
+  const swH=Math.max(lon.h>asia.h&&c<asia.h?(lon.h-asia.h)/a:0,lon.h>pd.h&&c<pd.h?(lon.h-pd.h)/a:0),swL=Math.max(lon.l<asia.l&&c>asia.l?(asia.l-lon.l)/a:0,lon.l<pd.l&&c>pd.l?(pd.l-lon.l)/a:0);
+  const am=(asia.h+asia.l)/2,ar=Math.max((asia.h-asia.l)/2,a*.2),mo=(G.bars[firstAt(G,at(k,0))]||{}).o;
+  let fb=0;{const B=G.bars,j0=firstAt(G,at(addD(k,-1),18));for(let j=Math.max(j0,2);j<=i;j++){let d=0,ce=0;if(B[j-2].h<B[j].l){d=1;ce=(B[j-2].h+B[j].l)/2}else if(B[j-2].l>B[j].h){d=-1;ce=(B[j-2].l+B[j].h)/2}
+    if(!d)continue;let f=false;for(let q=j+1;q<=i;q++)if(B[q].l<=ce&&B[q].h>=ce){f=true;break}if(!f)fb+=d}}
+  const pdd=agg(G,at(pk,0),at(pk,17)),wk2=agg(G,at(addD(k,-dw),18),T);
+  const x=[nd&&!nd.touched?(nd.ce-c)/a:0,nwn,swL-swH,(pos-.5)*2,(c-am)/ar,(du??3*a)/a-(dd??3*a)/a,(p20-.5)*2,
+    dw===5&&wk2?(c-wk2.o)/Math.max(wk2.h-wk2.l,a):0,pu?(pu.c-pu.o)/a:0,mo!=null?(c-mo)/a:0,fb,(lon.c-lon.o)/a,pdd?(pdd.c-pdd.o)/a:0,
+    dw===1?1:0,fl.some(t=>/Payroll/.test(t))?1:0,fl.some(t=>/large-range/.test(t))?1:0,n?(lon.h-lon.l)/(ls/n)-1:0].map(z=>clamp(isFinite(z)?z:0));
   const ndp=x=>x==null?null:x;
-  return{k,T,c,a,s,sc,call,cl,flags:fl,lv:{ndog:nd,nwog:nwo.slice(0,3),mid:(G.bars[firstAt(G,at(k,0))]||{}).o,asiaH:asia.h,asiaL:asia.l,lonH:lon.h,lonL:lon.l,pdh:pd.h,pdl:pd.l,onH:on.h,onL:on.l,du:ndp(du),dd:ndp(dd)}};
+  return{k,T,c,a,s,sc,x,call,cl,flags:fl,lv:{ndog:nd,nwog:nwo.slice(0,3),mid:(G.bars[firstAt(G,at(k,0))]||{}).o,asiaH:asia.h,asiaL:asia.l,lonH:lon.h,lonL:lon.l,pdh:pd.h,pdl:pd.l,onH:on.h,onL:on.l,du:ndp(du),dd:ndp(dd)}};
 }
-let ictRep=null;
+let ictRep=null,ictModel=null,ictMRep=null;
+const ICTX=['New day opening gap pull','New week opening gaps pull','London sweep (low swept = up)','Overnight range position','Position in Asian range','Nearer liquidity pool','20-day premium / discount','Friday weekly retrace','5–7 AM push','Price vs midnight open','Unfilled 1h FVGs (bull − bear)','London displacement','Previous day order flow','Monday','NFP week','After large-range day','London range vs normal'];
 function ictBacktest(){
   const g=S.g.bars,first=keyOf(g[0].t)+30*D,last=keyOf(Date.now()),rows=[];
   for(let k=first;k<=last;k=addD(k,1)){if(wd(k)===0||wd(k)===6)continue;if(at(k,10)>Date.now())continue;
-    const I=ictAt(k,at(k,7)),mv=outcome(k);if(I&&mv!=null&&mv!==0)rows.push({k,sc:I.sc,cl:I.cl,s:I.s,fl:I.flags.length,mv})}
+    const I=ictAt(k,at(k,7)),mv=outcome(k);if(I&&mv!=null&&mv!==0){const F=feats(k,at(k,7));rows.push({k,sc:I.sc,cl:I.cl,s:I.s,fl:I.flags.length,mv,x:I.x,f:F?F.f:null})}}
   const hit=(x,m)=>sgn(x)===sgn(m),calls=rows.filter(r=>r.cl!=='flat'),clean=calls.filter(r=>!r.fl),flag=calls.filter(r=>r.fl);
   const rt=a=>a.length?a.filter(r=>hit(r.sc,r.mv)).length/a.length:NaN,ups=rows.filter(r=>r.mv>0).length/(rows.length||1);
   const per=ICTR.map(([kk,lab])=>{const a=rows.filter(r=>r.s[kk]!==0);return{kk,lab,n:a.length,acc:a.length?a.filter(r=>hit(r.s[kk],r.mv)).length/a.length:NaN}});
   const lu=calls.filter(r=>r.cl==='up'),ld=calls.filter(r=>r.cl==='dn');
+  // ICT model: logistic regression on the ICT inputs, walk-forward (each day predicted only from days before it)
+  const MIN=40,wf=[];
+  for(let n=MIN;n<rows.length;n++){const tr=rows.slice(0,n),m=fit(tr.map(r=>r.x),tr.map(r=>r.mv>0?1:0));const r=rows[n];
+    let pm=null;if(r.f){const fr=tr.filter(q=>q.f);if(fr.length>=MIN){const m2=fit(fr.map(q=>q.f),fr.map(q=>q.mv>0?1:0));pm=pred(m2,r.f).p}}
+    wf.push({k:r.k,mv:r.mv,p:pred(m,r.x).p,pm,sc:r.sc,cl:r.cl,fl:r.fl})}
+  ictModel=rows.length>=MIN?fit(rows.map(r=>r.x),rows.map(r=>r.mv>0?1:0)):null;
+  const wr=(a,f)=>a.length?a.filter(f).length/a.length:NaN,cf=wf.filter(r=>Math.abs(r.p-.5)>=.08),cl2=wf.filter(r=>!r.fl);
+  const wc=wf.filter(r=>r.cl!=='flat'),wm=wf.filter(r=>r.pm!=null),u2=wf.filter(r=>r.mv>0).length/(wf.length||1);
+  ictMRep={n:wf.length,acc:wr(wf,r=>hit(r.p-.5,r.mv)),conf:cf.length,cacc:wr(cf,r=>hit(r.p-.5,r.mv)),clean:cl2.length,clacc:wr(cl2,r=>hit(r.p-.5,r.mv)),
+    rules:wc.length,racc:wr(wc,r=>hit(r.sc,r.mv)),main:wm.length,macc:wr(wm,r=>hit(r.pm-.5,r.mv)),base:Math.max(u2,1-u2),wf};
   ictRep={days:rows.length,calls:calls.length,acc:rt(calls),clean:clean.length,cacc:rt(clean),flag:flag.length,facc:rt(flag),ups,base:Math.max(ups,1-ups),
     nup:lu.length,uacc:rt(lu),ndn:ld.length,dacc:rt(ld),per,rows};
 }
@@ -443,6 +480,15 @@ function renderICT(){
   const fl=I.flags.concat(live.slice(0,2));
   $('ictflags').innerHTML=fl.length?`<b>ICT says stand aside:</b> ${fl.map(esc).join('; ')}.`:'No ICT stand-aside conditions today.';
   $('ictflags').className='when '+(fl.length?'dn':'');
+  if(ictModel){const pr=pred(ictModel,I.x),p=pr.p,[v,c2]=verdictOf(p);
+    $('ictmverdict').textContent=v;$('ictmverdict').className='verdict '+c2;$('ictmneedle').style.left=Math.round(clamp(p,0,1)*100)+'%';
+    let t=`ICT model: <b>${Math.round(p*100)}%</b> chance gold closes 10:00 above its 7:00 price. ${c2==='flat'?'No edge.':sgn(p-.5)===sgn(I.sc)&&I.cl!=='flat'?'Agrees with the ICT rules.':I.cl==='flat'?'The ICT rules have no call.':'Disagrees with the ICT rules.'}`;
+    if(ph==='done'){const mv=outcome(k);if(mv!=null&&c2!=='flat')t+=` Result: ${sgn(mv)===sgn(p-.5)?'<span class="up">right</span>':'<span class="dn">wrong</span>'}.`}
+    $('ictmprob').innerHTML=t;
+    const mx2=Math.max(...pr.c.map(Math.abs),.01);
+    $('ictmdrv').innerHTML=ICTX.map((n,i)=>({n,c:pr.c[i]})).sort((x,y)=>Math.abs(y.c)-Math.abs(x.c)).slice(0,7).map(({n,c})=>{const w=Math.abs(c)/mx2*50;
+      return`<span>${esc(n)}</span><div class="bar"><b style="${c>=0?`left:50%;width:${w}%;background:var(--up)`:`right:50%;width:${w}%;background:var(--dn)`}"></b></div>`}).join('')}
+  else{$('ictmverdict').textContent='Not enough history';$('ictmprob').textContent='The ICT model needs at least 40 past sessions.'}
   $('ictrules').innerHTML=ICTR.map(([kk,lab,w])=>{const x=I.s[kk];return`<tr><td>${esc(lab)}</td><td class="r">×${w}</td><td class="${x>0?'up':x<0?'dn':'flat'}"><b>${x>0?'Up':x<0?'Down':'—'}</b></td></tr>`}).join('');
   renderICTrep();
 }
@@ -452,6 +498,9 @@ function renderICTrep(){
   $('ictbtsub').textContent=`Tested on ${R.days} past sessions with the same fixed rules (nothing fitted). A call is scored right if gold's 10:00 AM price is on the called side of its 7:00 AM price. Picking the more common side would have scored ${pc(R.base)}.`;
   $('ictstats').innerHTML=[[pc(R.acc),`ICT calls, ${R.calls} of ${R.days} days`],[pc(R.cacc),`Calls on clean days (${R.clean})`],[pc(R.facc),`Calls on stand-aside days (${R.flag})`],[pc(R.base),'Always pick the common side']]
     .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+  const M=ictMRep;if(M&&M.n){$('ictmsub').textContent=`Walk-forward test on the last ${M.n} sessions: each day predicted only by a model trained on days before it. Same days for every column.`;
+    $('ictmstats').innerHTML=[[pc(M.acc),`ICT model, all ${M.n} days`],[pc(M.cacc),`ICT model, ${M.conf} confident days`],[pc(M.clacc),`ICT model, ${M.clean} clean days`],[pc(M.racc),`ICT rules, ${M.rules} calls`],[pc(M.macc),`Main model, ${M.main} days`],[pc(M.base),'Always pick the common side']]
+      .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('')}
   $('ictper').innerHTML='<tr><th>Rule</th><th class="r">Days it voted</th><th class="r">Right</th></tr>'+R.per.map(p=>`<tr><td>${esc(p.lab)}</td><td class="r">${p.n}</td><td class="r ${p.acc>=.55?'up':p.acc<=.45?'dn':''}">${pc(p.acc)}</td></tr>`).join('');
   const rows=R.rows.filter(r=>r.cl!=='flat').slice(-12).reverse().map(r=>`<tr><td>${fDay.format(new Date(r.k))}</td><td class="${r.cl}">${r.cl==='up'?'Bullish':'Bearish'} ${r.sc>0?'+':''}${r.sc.toFixed(1)}${r.fl?' <span class="note">(stand-aside day)</span>':''}</td><td class="r ${r.mv>0?'up':'dn'}">${r.mv>0?'+':''}${money(r.mv)}</td><td>${sgn(r.sc)===sgn(r.mv)?'<span class="up">Right</span>':'<span class="dn">Wrong</span>'}</td></tr>`);
   $('ictbt').innerHTML='<tr><th>Session</th><th>ICT call</th><th class="r">Actual 7–10</th><th>Result</th></tr>'+rows.join('');
@@ -539,7 +588,7 @@ function renderFwd(){
   if(serverLog&&serverLog.length){let n=0,h=0,ni=0,hi=0;const rows=serverLog.slice().reverse().slice(0,40).map(e=>{const [v,c]=verdictOf(e.p);let res='Pending';
       if(e.mv!=null){if(c==='flat')res='No call';else{n++;const ok=sgn(e.mv)===sgn(e.p-.5);if(ok)h++;res=ok?'<span class="up">Right</span>':'<span class="dn">Wrong</span>'}}
       if(e.ict){if(e.ictResult==='right'||e.ictResult==='wrong'){ni++;if(e.ictResult==='right')hi++}}
-      const ir=!e.ict?'—':`<span class="${e.ictScore>0?'up':e.ictScore<0?'dn':'flat'}">${esc(e.ict)}</span>`+(e.ictResult==='right'?' <span class="up">✓</span>':e.ictResult==='wrong'?' <span class="dn">✗</span>':'');
+      const ir=!e.ict?'—':`<span class="${e.ictScore>0?'up':e.ictScore<0?'dn':'flat'}">${esc(e.ict)}</span>`+(e.ictResult==='right'?' <span class="up">✓</span>':e.ictResult==='wrong'?' <span class="dn">✗</span>':'')+(e.ictP!=null?` · model ${Math.round(e.ictP*100)}%`+(e.ictModelResult==='right'?' <span class="up">✓</span>':e.ictModelResult==='wrong'?' <span class="dn">✗</span>':''):'');
       return`<tr><td>${esc(e.date)}${e.late?' <span class="note">(late)</span>':''}</td><td class="${c}">${v} ${Math.round(e.p*100)}%</td><td class="r">${e.mv!=null?(e.mv>0?'+':'')+money(e.mv):'—'}</td><td>${res}</td><td>${ir}</td></tr>`});
     $('fwd').innerHTML=`<tr><th>Session</th><th>Call at 7:00</th><th class="r">Actual</th><th>Result ${n?`· ${h}/${n} right (${Math.round(h/n*100)}%)`:''}</th><th>ICT read ${ni?`· ${hi}/${ni} right`:''}</th></tr>`+rows.join('');
     $('fwdsub').textContent='Logged automatically every weekday by a GitHub job: the call is saved at 7:05 AM New York and scored after 10:00 AM. "Late" means the job saved it after 7:05 using data up to 7:00.';return}
@@ -792,8 +841,8 @@ function rebuild(){S.g=prep(raw.g,H);S.e=prep(raw.e,H);S.b=prep(raw.b,H);S['4h']
 let trainedFor=0;
 async function boot(){
   try{
-    let done=0;const tot=12,tick=()=>{done++;$('loadmsg').textContent=`Fetching about 160 days of hourly history… ${Math.round(done/tot*100)}%`};
-    [raw.g,raw.e,raw.b]=await Promise.all([hist('PAXGUSDT',4,tick),hist('EURUSDT',4,tick),hist('BTCUSDT',4,tick)]);
+    let done=0;const tot=27,tick=()=>{done++;$('loadmsg').textContent=`Fetching about 1 year of hourly history… ${Math.round(done/tot*100)}%`};
+    [raw.g,raw.e,raw.b]=await Promise.all([hist('PAXGUSDT',9,tick),hist('EURUSDT',9,tick),hist('BTCUSDT',9,tick)]);
     [raw.m15,raw.m5,raw.m1]=await Promise.all([kl('PAXGUSDT','15m',1000),kl('PAXGUSDT','5m',1000),kl('PAXGUSDT','1m',1000)]);
     await spot();rebuild();$('loadmsg').textContent='Training model on past sessions…';
     await new Promise(r=>setTimeout(r,30));train();trainedFor=report.rows;initChart();drawChart();render();readyRes(true);
@@ -811,7 +860,7 @@ async function refresh(){
 }
 window.__tr=Date.now();
 let readyRes;
-window.GNB={ready:new Promise(r=>readyRes=r),S,ictAt,ictReport:()=>ictRep,feats,pred,outcome,ruleScore,at,keyOf,addD,wd,verdictOf,model:()=>model,report:()=>report};
+window.GNB={ready:new Promise(r=>readyRes=r),S,ictAt,ictReport:()=>ictRep,ictModel:()=>ictModel,ictModelReport:()=>ictMRep,feats,pred,outcome,ruleScore,at,keyOf,addD,wd,verdictOf,model:()=>model,report:()=>report};
 boot();
 }
 </script>
