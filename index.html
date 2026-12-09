@@ -108,12 +108,13 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
   <h2>Chart</h2>
   <p class="sub" id="chsub">Live OANDA spot XAU/USD from TradingView, tick by tick. Use the Levels tabs to see the 7–10 AM windows shaded with Asian, London and previous-day levels drawn.</p>
   <div class="tabs" id="tabs" role="group" aria-label="Timeframe">
-    <button data-tf="tv" aria-pressed="true">Live chart</button><button data-tf="tick">Tick feed (beta)</button><button data-tf="15m">Levels 15m</button><button data-tf="1h">Levels 1h</button><button data-tf="4h">Levels 4h</button>
+    <button data-tf="tv" aria-pressed="true">Live chart</button><button data-tf="tick">MT5 / tick feed</button><button data-tf="15m">Levels 15m</button><button data-tf="1h">Levels 1h</button><button data-tf="4h">Levels 4h</button>
   </div>
   <div id="tickwrap" hidden>
     <div class="tbar">
       <label class="note" for="tsrc">Feed</label>
       <select id="tsrc" aria-label="Price feed"><option value="auto">Auto (fastest that works)</option></select>
+      <input id="mt5url" aria-label="MT5 relay address" placeholder="ws://127.0.0.1:8765" hidden style="font:inherit;font-size:16px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;flex:1 1 220px">
       <span class="tbtn" role="group" aria-label="Candle size"><button data-c="1m" aria-pressed="true">1m</button><button data-c="5m">5m</button></span>
       <button id="drawbtn" aria-pressed="false">Draw line</button><button id="clrbtn">Clear lines</button>
     </div>
@@ -476,7 +477,9 @@ const TS={
     hist:async i=>(await kl('PAXGUSDT',i,500)).map(b=>({t:b.t,o:b.o,h:b.h,l:b.l,c:b.c}))}
 };
 const ORDER=['bnf','bnt','byb','hl','bns'];
-for(const k of ORDER){const o=document.createElement('option');o.value=k;o.textContent=TS[k].name;$('tsrc').appendChild(o)}
+const mt5Url=()=>{try{return localStorage.getItem('gnb.mt5url')||'ws://127.0.0.1:8765'}catch(e){return'ws://127.0.0.1:8765'}};
+TS.mt5={name:'MT5 (my PC)',get ws(){return mt5Url()},parse:m=>m.type==='tick'?[+m.bid,+m.ask]:null,hist:null};
+for(const k of ORDER.concat('mt5')){const o=document.createElement('option');o.value=k;o.textContent=TS[k].name;$('tsrc').appendChild(o)}
 let tk={src:null,ws:null,bid:null,ask:null,mid:null,off:null,times:[],last:0,bars:{'1m':[],'5m':[]},c:'1m',dirty:false,fails:0},lc=null,lser=null,ulines=[],drawMode=false;
 const UL='gnb.lines.v1';
 function tickChart(){
@@ -494,10 +497,16 @@ $('clrbtn').addEventListener('click',()=>{ulines.forEach(x=>lser&&lser.removePri
 $('tickwrap').querySelector('.tbtn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);tk.c=b.dataset.c;tickFull()});
 const disp=x=>x+(tk.off||0);
 function tickFull(){if(!lser)return;const B=tk.bars[tk.c],tt=t=>(t+off(t))/1000;lser.setData(B.map(b=>({time:tt(b.t),open:disp(b.o),high:disp(b.h),low:disp(b.l),close:disp(b.c)})))}
-async function tickHist(k){for(const i of ['1m','5m']){try{tk.bars[i]=(await TS[k].hist(i)).filter(b=>isFinite(b.c)).sort((a,b)=>a.t-b.t)}catch(e){tk.bars[i]=[]}}tickFull()}
+function mt5Hello(m){ // broker server time is often UTC+2/3: shift history to real time
+  const b1=(m.hist&&m.hist['1m'])||[],now=Date.now();let sh=0;
+  if(b1.length){sh=Math.round((b1[b1.length-1].t-Math.floor(now/60e3)*60e3)/(30*60e3))*30*60e3}
+  for(const i of ['1m','5m'])tk.bars[i]=((m.hist&&m.hist[i])||[]).map(b=>({...b,t:b.t-sh}));
+  tk.off=0;$('tsname').textContent='MT5 · '+String(m.symbol||'XAUUSD')+' (your broker)';tickFull();
+}
+async function tickHist(k){if(!TS[k].hist)return;for(const i of ['1m','5m']){try{tk.bars[i]=(await TS[k].hist(i)).filter(b=>isFinite(b.c)).sort((a,b)=>a.t-b.t)}catch(e){tk.bars[i]=[]}}tickFull()}
 function onTick(b,a){
   if(b!=null)tk.bid=b;if(a!=null)tk.ask=a;if(tk.bid==null||tk.ask==null)return;
-  const m=(tk.bid+tk.ask)/2,n=Date.now();tk.mid=m;if(tk.off==null&&lastSpot!=null)alignTick(lastSpot);tk.times.push(n);tk.last=n;pxLast=n;
+  const m=(tk.bid+tk.ask)/2,n=Date.now();tk.mid=m;if(tk.off==null&&lastSpot!=null&&tk.src!=='mt5')alignTick(lastSpot);tk.times.push(n);tk.last=n;pxLast=n;
   for(const [i,ms] of [['1m',60e3],['5m',3e5]]){const B=tk.bars[i],t=Math.floor(n/ms)*ms,L=B[B.length-1];
     if(L&&L.t===t){L.c=m;if(m>L.h)L.h=m;if(m<L.l)L.l=m}else if(!L||t>L.t)B.push({t,o:L?L.c:m,h:m,l:m,c:m})}
   if(!tk.dirty){tk.dirty=true;requestAnimationFrame(paint)}
@@ -509,16 +518,17 @@ setInterval(()=>{const n=Date.now();tk.times=tk.times.filter(t=>n-t<1000);
 function connect(k,onFirst){
   let ws,got=false,pi=null;try{ws=new WebSocket(TS[k].ws)}catch(e){return null}
   ws.onopen=()=>{if(TS[k].sub)ws.send(JSON.stringify(TS[k].sub));if(TS[k].ping)pi=setInterval(()=>{try{ws.send(typeof TS[k].ping==='string'?TS[k].ping:JSON.stringify(TS[k].ping))}catch(e){}},20000)};
-  ws.onmessage=ev=>{if(ev.data==='pong')return;let m;try{m=JSON.parse(ev.data)}catch(e){return}const r=TS[k].parse(m);if(!r)return;if(!got){got=true;onFirst&&onFirst(k,ws)}if(tk.src===k&&tk.ws===ws)onTick(r[0],r[1])};
+  ws.onmessage=ev=>{if(ev.data==='pong')return;let m;try{m=JSON.parse(ev.data)}catch(e){return}if(m.type==='hello'&&tk.src===k){mt5Hello(m);if(!got){got=true;onFirst&&onFirst(k,ws)}return}const r=TS[k].parse(m);if(!r)return;if(!got){got=true;onFirst&&onFirst(k,ws)}if(tk.src===k&&tk.ws===ws)onTick(r[0],r[1])};
   ws.onclose=()=>{clearInterval(pi);if(tk.src===k&&tk.ws===ws){tk.ws=null;tk.fails++;setTimeout(()=>tk.fails>3?race():use(k),2000)}};
   ws.onerror=()=>{try{ws.close()}catch(e){}};
   return ws;
 }
 function use(k,ws){
   if(tk.ws&&tk.ws!==ws)try{tk.ws.onclose=null;tk.ws.close()}catch(e){}
-  const changed=tk.src!==k;tk.src=k;tk.bid=tk.ask=null;$('tsname').textContent=TS[k].name+(spotOk?' · aligned to spot':'');
+  const changed=tk.src!==k;tk.src=k;tk.bid=tk.ask=null;$('tsname').textContent=k==='mt5'?`MT5 (my PC) · waiting for the relay at ${mt5Url()}. Start mt5_relay.py on your PC.`:TS[k].name+(spotOk?' · aligned to spot':'');
   if(ws){tk.ws=ws}else{tk.ws=connect(k,null)}
-  if(changed){tk.off=null;tickHist(k)}
+  if(changed){tk.off=k==='mt5'?0:null;tickHist(k)}
+  $('mt5url').hidden=k!=='mt5';if(k==='mt5')$('mt5url').value=mt5Url();
 }
 function race(){
   tk.fails=0;const want=(()=>{try{return localStorage.getItem('gnb.src')}catch(e){return null}})();
@@ -528,10 +538,11 @@ function race(){
   for(const k of ORDER)socks[k]=connect(k,kk=>{ok[kk]=true;if(kk===ORDER.find(x=>socks[x]))pick()});
   setTimeout(pick,3000);setTimeout(()=>{if(!done)pick()},8000);
 }
+$('mt5url').addEventListener('change',()=>{const v=$('mt5url').value.trim();if(!/^wss?:\/\//.test(v))return;try{localStorage.setItem('gnb.mt5url',v)}catch(e){}if(tk.src==='mt5'){tk.src=null;use('mt5')}});
 $('tsrc').addEventListener('change',()=>{const v=$('tsrc').value;try{v==='auto'?localStorage.removeItem('gnb.src'):localStorage.setItem('gnb.src',v)}catch(e){}if(v==='auto')race();else use(v)});
 let lastSpot=null;
 function alignTick(spotPx){ // spot-aligned offset, smoothed so candles don't jump
-  if(isFinite(spotPx))lastSpot=spotPx;if(tk.mid==null||!isFinite(spotPx))return;const o=spotPx-tk.mid;if(Math.abs(o)>tk.mid*.02)return;
+  if(isFinite(spotPx))lastSpot=spotPx;if(tk.src==='mt5'){tk.off=0;return}if(tk.mid==null||!isFinite(spotPx))return;const o=spotPx-tk.mid;if(Math.abs(o)>tk.mid*.02)return;
   const prev=tk.off;tk.off=prev==null?o:prev*.7+o*.3;if(prev==null||Math.abs(tk.off-prev)>.25)tickFull();
 }
 function startTicks(){if(window.GNB_HEADLESS||typeof WebSocket==='undefined')return;tickChart();race()}
