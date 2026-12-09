@@ -8,4 +8,6 @@ The ICT read is a second, separate call made only from rules in the ICT 2024 Men
 
 The Liquidity map marks buy-side and sell-side liquidity on 1h, 15m and 5m (previous day/week highs and lows, Asian and London ranges, swing and equal highs/lows, unfilled FVGs, sweeps) plus VWAP, midnight open, volume node and $50 round numbers, drawn on a chart. The liquidity model combines 1h and 15m liquidity features in one logistic model, walk-forward tested against the ICT and main models on the same days, and logged by the daily job.
 
+Order flow, COMEX positioning, options and retail: `scripts/flows.cjs` runs hourly (`.github/workflows/flows.yml`) and writes `log/flows.json`. It pulls the CFTC Commitments of Traders report for COMEX gold (weekly, public API), the CBOE delayed GLD option chain (call wall, put wall, max pain, gamma flip, converted to XAU/USD; falls back to Tradier if a `TRADIER_TOKEN` secret is set, because CBOE blocks GitHub's servers), and Myfxbook retail positioning if `MYFXBOOK_EMAIL` / `MYFXBOOK_PASSWORD` secrets are set. Order-flow delta is taker buy minus sell volume from Binance PAXG candles, computed in the page. Options levels join the common liquidity draw; one options snapshot per day is kept so it can be backtested later.
+
 Indicator and statistics readings only. Not financial advice.

@@ -169,7 +169,12 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
   <div class="scroll"><table class="t" id="conftab"><tr><td class="note">Loading…</td></tr></table></div>
   <p class="sub" id="confsub" style="margin-top:12px"></p>
   <div class="scroll"><table class="t" id="confgrid"></table></div>
-  <p class="note">Methods used: ICT session pools (previous day/week, Asian, London highs and lows), 1h/15m swing and equal highs/lows, NDOG/NWOG midpoints, yesterday's volume profile (POC, VAH, VAL from PAXG volume), floor pivots (P, R1–R2, S1–S2), 50% of yesterday's and the overnight range, ADR projection, $25 round numbers, unfilled 15m FVGs, session VWAP and midnight open. Not included because there is no free live data for them: COMEX futures volume and open interest, options gamma / max pain, order-book order flow, broker retail positioning. Wyckoff and order blocks are left out because they need judgment that can't be coded reliably.</p>
+  <h2 style="margin-top:14px">Order flow, COMEX positioning, options, retail</h2>
+  <p class="sub" id="flowsub">Extra data gathered from free public sources. Orange lines on the chart are options levels; the bars under the candles are order-flow delta (taker buys minus taker sells per candle).</p>
+  <div class="scroll"><table class="t" id="flowtab"><tr><td class="note">Loading…</td></tr></table></div>
+  <p class="sub" id="flowbtsub" style="margin-top:12px"></p>
+  <div class="scroll"><table class="t" id="flowbt"></table></div>
+  <p class="note">Methods used: ICT session pools (previous day/week, Asian, London highs and lows), 1h/15m swing and equal highs/lows, NDOG/NWOG midpoints, yesterday's volume profile (POC, VAH, VAL from PAXG volume), floor pivots (P, R1–R2, S1–S2), 50% of yesterday's and the overnight range, ADR projection, $25 round numbers, unfilled 15m FVGs, session VWAP and midnight open. Also used, from the hourly data job: options call wall, put wall, max pain and gamma flip from CBOE's delayed GLD option chain (converted to XAU/USD), when that download succeeds (or from Tradier with a free token). Order flow here is taker buy minus sell volume on Binance PAXG, not a COMEX footprint chart. COMEX positioning is the CFTC's weekly report (daily CME volume and open interest block automated downloads). Retail positioning needs a free Myfxbook account connected to the data job. Wyckoff and order blocks are left out because they need judgment that can't be coded reliably.</p>
   <div class="scroll" style="margin-top:10px"><table class="t" id="liqtab"></table></div>
   <p class="sub" id="liqbtsub" style="margin-top:14px"></p>
   <div class="stats" id="liqstats"></div>
@@ -608,7 +613,7 @@ function liqTrain(){
 async function liqBoot(){
   try{
     let out=[],end;for(let n=0;n<35;n++){const b=await kl('PAXGUSDT','15m',1000,end);if(!b.length)break;out=b.concat(out.filter(x=>x.t>b[b.length-1].t));end=b[0].t-1}
-    raw.l15=out;raw.l5=await kl('PAXGUSDT','5m',1000);liqPrep();liqTrain();confTrain();renderLiq();liqRes(true);
+    raw.l15=out;raw.l5=await kl('PAXGUSDT','5m',1000);liqPrep();liqTrain();confTrain();flowTrain();renderLiq();liqRes(true);
   }catch(e){$('liqsub').textContent='Could not load 15-minute history for the liquidity map ('+(e.message||e)+').';liqRes(false)}
 }
 function liqPrep(){if(!raw.l15)return;S.l15=prep(merge(raw.l15,raw.m15||[]),M15);S.m5l=prep(merge(raw.l5||[],raw.m5||[]),M5)}
@@ -642,7 +647,7 @@ function renderLiq(){
       .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('')}
   const pq=liqModel?pred(liqModel,Q.x).p:null,DL=dolOf(QL,c,pq);
   $('liqnear').innerHTML=DL.show.length?DL.show.map(l=>`Draw on liquidity ${l.side>0?'▲':'▼'} <b class="${l.side>0?'up':'dn'}">${esc(dolName(l))} ${P(l.p)}</b>`).join(' · ')+(DL.pr?'':DL.show.length>1?' (no lean from the liquidity model, so both sides are shown)':` (no untaken ${DL.up?'sell':'buy'}-side pool within range)`):'No untaken liquidity pool within range.';
-  QL.L=L;QL.cz=renderConf(k,c);drawLiq(QL,DL);
+  QL.L=L;QL.cz=renderConf(k,c);renderFlows(k);QL.op=optAt(now);drawLiq(QL,DL);
 }
 const DOLN={'Previous day high':'Previous Day High (PDH)','Previous day low':'Previous Day Low (PDL)','Previous week high':'Previous Week High (PWH)','Previous week low':'Previous Week Low (PWL)',
 'Asian high':'Asian High','Asian low':'Asian Low','London high (2–5 AM)':'London High','London low (2–5 AM)':'London Low'};
@@ -658,25 +663,28 @@ function drawLiq(QL,L){
   if(!window.LightweightCharts||!$('liqchart'))return;
   if(!liqChart){const dark=matchMedia('(prefers-color-scheme: dark)').matches,ink=dark?'#9a9ca3':'#62656c',ln=dark?'#24252a':'#ecebe5';
     liqChart=LightweightCharts.createChart($('liqchart'),{autoSize:true,layout:{background:{color:'transparent'},textColor:ink,fontFamily:'IBM Plex Sans'},grid:{vertLines:{color:ln},horzLines:{color:ln}},timeScale:{timeVisible:true,secondsVisible:false,borderColor:ln},rightPriceScale:{borderColor:ln},crosshair:{mode:0}});
-    liqCS=liqChart.addCandlestickSeries({upColor:'#2fb67c',downColor:'#e5544a',wickUpColor:'#2fb67c',wickDownColor:'#e5544a',borderVisible:false})}
+    liqCS=liqChart.addCandlestickSeries({upColor:'#2fb67c',downColor:'#e5544a',wickUpColor:'#2fb67c',wickDownColor:'#e5544a',borderVisible:false});liqCS.priceScale().applyOptions({scaleMargins:{top:.05,bottom:.2}});
+    liqDS=liqChart.addHistogramSeries({priceScaleId:'delta',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false});liqChart.priceScale('delta').applyOptions({scaleMargins:{top:.84,bottom:0},visible:false})}
   const sr=liqTF==='1h'?S.g:liqTF==='5m'?S.m5l:liqTF==='1m'?S['1m']:liqTF==='2m'?m2():S.l15,show={'1m':300,'2m':300,'5m':288,'15m':192,'1h':120}[liqTF],B=sr.bars.slice(-show);
   liqCS.setData(B.map(b=>({time:(b.t+off(b.t))/1000,open:b.o+spotOff,high:b.h+spotOff,low:b.l+spotOff,close:b.c+spotOff})));
+  liqDS.setData(B.filter(b=>b.tb!=null).map(b=>{const d=2*b.tb-b.v;return{time:(b.t+off(b.t))/1000,value:d,color:d>=0?'rgba(47,182,124,.55)':'rgba(229,84,74,.55)'}}));
   const lvls=(QL.L||[]).filter(l=>!L.show.some(d=>Math.abs(d.p-l.p)<.05*QL.a&&d.side===l.side));
-  const sig=liqTF+liqLvF+(QL.cz||[]).map(z=>z.p.toFixed(1)).join(',')+L.show.map(l=>l.p.toFixed(1)).join(',')+'|'+lvls.map(l=>l.p.toFixed(1)+(l.taken?1:0)).join(',')+Math.round(spotOff);
+  const sig=liqTF+liqLvF+(QL.cz||[]).map(z=>z.p.toFixed(1)).join(',')+L.show.map(l=>l.p.toFixed(1)).join(',')+'|'+lvls.map(l=>l.p.toFixed(1)+(l.taken?1:0)).join(',')+Math.round(spotOff)+(QL.op?QL.op.asof:'');
   if(sig!==liqSig){liqLines.forEach(x=>liqCS.removePriceLine(x));liqLines=[];liqSig=sig;
     lvls.forEach(l=>liqLines.push(liqCS.createPriceLine({price:l.p+spotOff,color:l.taken?'#8a8d94':l.side>0?'#2f8cf0':'#e5544a',lineWidth:l.key||l.eq?2:1,lineStyle:l.taken?1:l.key||l.eq?0:2,axisLabelVisible:true,
       title:(l.taken?(l.swept?'Swept ':'Run ')+'':'')+dolName(l)})));
     (QL.cz||[]).forEach(z=>liqLines.push(liqCS.createPriceLine({price:z.p+spotOff,color:'#a35cf0',lineWidth:2,lineStyle:2,axisLabelVisible:true,title:`Common draw ${Math.round(z.pr.p*100)}% · ${z.score} methods`})));
+    const op=QL.op;if(op)[['callWall','Options call wall'],['putWall','Options put wall'],['maxPain','Max pain '+(op.expiry||'').slice(5)],['flip','Gamma flip']].forEach(([f,t])=>{if(op[f])liqLines.push(liqCS.createPriceLine({price:op[f],color:'#e08a1e',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:t}))});
     L.show.forEach(l=>liqLines.push(liqCS.createPriceLine({price:l.p+spotOff,color:l.side>0?'#2f8cf0':'#e5544a',lineWidth:3,lineStyle:0,axisLabelVisible:true,title:`DOL ${l.side>0?'▲':'▼'} ${dolName(l)} ${P(l.p)}`})))}
 }
-function m2(){const B=S['1m'].bars,o=[];for(const b of B){const t=Math.floor(b.t/12e4)*12e4,y=o.at(-1);if(y&&y.t===t){y.h=Math.max(y.h,b.h);y.l=Math.min(y.l,b.l);y.c=b.c}else o.push({t,o:b.o,h:b.h,l:b.l,c:b.c})}return{bars:o}}
+function m2(){const B=S['1m'].bars,o=[];for(const b of B){const t=Math.floor(b.t/12e4)*12e4,y=o.at(-1);if(y&&y.t===t){y.h=Math.max(y.h,b.h);y.l=Math.min(y.l,b.l);y.c=b.c;y.v+=b.v;y.tb+=b.tb}else o.push({t,o:b.o,h:b.h,l:b.l,c:b.c,v:b.v,tb:b.tb})}return{bars:o}}
 function liqUI(){
   document.querySelectorAll('#liqtf button').forEach(b=>b.addEventListener('click',()=>{liqTF=b.dataset.t;document.querySelectorAll('#liqtf button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLiq()}));
   document.querySelectorAll('#liqlv button').forEach(b=>b.addEventListener('click',()=>{liqLvF=b.dataset.l;document.querySelectorAll('#liqlv button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLiq()}));
 }
 
 /* ---------- Confluence: common liquidity draw (levels several methods agree on) ---------- */
-const CONFM=['ICT session pools','Swing / equal highs-lows','Opening gaps (NDOG/NWOG)','Volume profile','Floor pivots','Fibonacci 50%','ADR projection','Round number','15m FVG','VWAP / midnight open'];
+const CONFM=['ICT session pools','Swing / equal highs-lows','Opening gaps (NDOG/NWOG)','Volume profile','Floor pivots','Fibonacci 50%','ADR projection','Round number','15m FVG','VWAP / midnight open','Options (GLD open interest / gamma)'];
 const CDB=[[.25,.5],[.5,1],[1,1.5],[1.5,2.5]],CSB=s=>s>=4?3:s-1; // distance buckets (ATR), score buckets 1,2,3,4+
 let confRep=null,confLines=[];
 function vprof(Sr,a0,a1){ // volume profile from 15m candles: POC, value area high/low (70%)
@@ -699,6 +707,7 @@ function confAt(k,T){
   const r=Math.floor(c/25)*25;[r-25,r,r+25,r+50].forEach(x=>add(7,'$'+x,x));
   Q.fv.forEach(g=>add(8,`15m ${g.d>0?'bullish':'bearish'} FVG midpoint`,g.ce));
   const sess=agg(G,at(addD(k,-1),18),T);if(sess&&sess.v>0)add(9,'Session VWAP',sess.pv/sess.v);const mo=(G.bars[firstAt(G,at(k,0))]||{}).o;add(9,'Midnight open',mo);
+  const op=optAt(T);if(op){add(10,'Options call wall',op.callWall-spotOff);add(10,'Options put wall',op.putWall-spotOff);add(10,'Options max pain',op.maxPain-spotOff);add(10,'Options gamma flip',op.flip-spotOff)}
   // cluster within 0.15 ATR, same side
   const band=.15*a,zs=[];src.sort((x,y)=>x.p-y.p).forEach(s=>{const z=zs.at(-1);if(z&&z.side===s.side&&s.p-z.lo<=band){z.items.push(s);z.hi=s.p}else zs.push({side:s.side,lo:s.p,hi:s.p,items:[s]})});
   zs.forEach(z=>{z.p=z.items.reduce((t,s)=>t+s.p,0)/z.items.length;z.ms=[...new Set(z.items.map(s=>s.m))];z.score=z.ms.length;z.dist=Math.abs(z.p-c)/a});
@@ -724,8 +733,52 @@ function renderConf(k,c){
   const R=confRep,lab=['1 method','2 methods','3 methods','4+ methods'];
   $('confgrid').innerHTML=`<tr><th>Methods agreeing</th>${CDB.map(([x,y])=>`<th class="r">${x}–${y} ATR away</th>`).join('')}</tr>`+R.N.map((row,i)=>`<tr><td>${lab[i]}</td>${row.map(cl=>`<td class="r">${cl.n?pc(cl.h/cl.n):'—'} <span class="note">(${cl.n})</span></td>`).join('')}</tr>`).join('')+
     `<tr><td><b>All zones</b></td>${R.base.map(b=>`<td class="r"><b>${pc(b)}</b></td>`).join('')}</tr>`;
-  $('confsub').textContent=`Every level from 10 methods is grouped into zones (levels within 0.15 ATR of each other). A zone's score is how many different methods put a level there. Hit rates below are measured on ${R.days} past sessions: did price touch the zone between 7:00 and 10:00 AM New York? Compare down a column to see whether more agreement means more hits at the same distance.`;
+  $('confsub').textContent=`Every level from 10 methods (11 when options data is loaded) is grouped into zones (levels within 0.15 ATR of each other). A zone's score is how many different methods put a level there. Hit rates below are measured on ${R.days} past sessions: did price touch the zone between 7:00 and 10:00 AM New York? Compare down a column to see whether more agreement means more hits at the same distance.`;
   return top;
+}
+
+/* ---------- Order flow, COMEX positioning (CFTC), options (CBOE GLD), retail ---------- */
+let flows=null,flowRep=null,liqDS=null;
+async function loadFlows(){try{const r=await fetch('log/flows.json',{cache:'no-store'});if(r.ok){flows=await r.json();flowTrain();if(S.l15)renderLiq()}}catch(e){}}
+function deltaOf(Sr,a,b){let d=0,v=0,n=0;const B=Sr.bars;for(let j=Math.max(0,firstAt(Sr,a));j>=0&&j<B.length&&B[j].t<b;j++){if(B[j].t<a||B[j].tb==null)continue;d+=2*B[j].tb-B[j].v;v+=B[j].v;n++}return n&&v>0?{d,v,buy:(d/v+1)/2}:null}
+function cotRows(){const R=flows&&flows.cot&&flows.cot.rows;if(!R||!R.length)return null;if(R._x)return R;
+  R.forEach((r,i)=>{r.net=r.mmL-r.mmS;r.ch=i?r.net-R[i-1].net:null;r.oich=i?r.oi-R[i-1].oi:null;const w=R.slice(Math.max(0,i-155),i+1).map(x=>x.mmL-x.mmS);r.pct=w.filter(x=>x<=r.net).length/w.length;
+    r.rel=Date.parse(r.d+'T00:00:00Z')+3*D+21*H});R._x=1;return R} // CFTC data is as of Tuesday, released Friday 3:30 PM New York
+function cotAt(T){const R=cotRows();if(!R)return null;let r=null;for(const x of R)if(x.rel<=T)r=x;return r}
+function optAt(T){if(!flows)return null;const ok=o=>o&&o.callWall&&Date.parse(o.asof)<=T&&T-Date.parse(o.asof)<=72*H;
+  if(ok(flows.options))return flows.options;let r=null;for(const o of flows.optHist||[])if(ok(o))r=o;return r}
+function flowTrain(){
+  if(!S.g)return;const T0={},tal=(n,p,a)=>{if(!p)return;const t=T0[n]=T0[n]||{n:0,h:0};t.n++;if(p===a)t.h++};let days=0,up=0;
+  const g=S.g.bars,first=keyOf(g[0].t)+3*D,last=keyOf(Date.now());
+  for(let k=first;k<=last;k=addD(k,1)){if(wd(k)===0||wd(k)===6||at(k,10)>Date.now())continue;const mv=outcome(k);if(mv==null||mv===0)continue;const a=sgn(mv);days++;if(a>0)up++;
+    const on=deltaOf(S.g,at(addD(k,-1),18),at(k,7)),ld=deltaOf(S.g,at(k,2),at(k,7)),h1=deltaOf(S.g,at(k,6),at(k,7));
+    if(on)tal('on',sgn(on.d),a);if(ld)tal('ld',sgn(ld.d),a);if(h1)tal('h1',sgn(h1.d),a);
+    const c=cotAt(at(k,0));if(c&&c.ch!=null){tal('cotch',sgn(c.ch),a);tal('cotpct',c.pct>.5?1:-1,a)}
+    const o=optAt(at(k,7)),px=agg(S.g,at(k,6),at(k,7));if(o&&px){const c7=px.c+spotOff;tal('optmp',sgn(o.maxPain-c7),a);if(o.flip)tal('optflip',sgn(c7-o.flip),a)}}
+  flowRep={days,base:days?Math.max(up,days-up)/days:NaN,T:T0};
+}
+function renderFlows(k){
+  if(!$('flowtab')||!S.g)return;const now=Date.now(),pc=x=>isFinite(x)?Math.round(x*100)+'%':'—',num=x=>Math.round(x).toLocaleString('en-US'),sg=x=>(x>0?'+':x<0?'−':'')+num(Math.abs(x));
+  const F=flowRep&&flowRep.T||{},hr=n=>F[n]&&F[n].n?`${pc(F[n].h/F[n].n)} <span class="note">(${F[n].n} days)</span>`:'<span class="note">not enough days yet</span>';
+  const fine=S.m5l||S['5m'],t7=at(k,7),rows=[];
+  const dl=(lab,a,b,key)=>{const x=deltaOf(b-a<=2*H?fine:S.l15||S.g,a,b);rows.push([lab,x?`<b class="${x.d>0?'up':x.d<0?'dn':''}">${x.d>0?'Buyers':'Sellers'} ${sg(x.d)} oz</b> · ${pc(x.buy)} of volume was buying`:'—','Live',key?hr(key):'—'])};
+  dl('Order flow since 6 PM',at(addD(k,-1),18),Math.min(now,t7),'on');dl('Order flow 2–7 AM (London)',at(k,2),Math.min(now,t7),'ld');dl('Order flow, last 60 minutes',now-H,now,null);
+  const c=cotAt(now),st=flows&&flows.status||{};
+  if(c){const nx=new Date(c.rel+7*D);rows.push(['COMEX managed money (funds) net position',`<b class="${c.net>0?'up':'dn'}">${sg(c.net)} contracts</b>${c.ch!=null?` · week change <span class="${c.ch>0?'up':'dn'}">${sg(c.ch)}</span>`:''} · ${pc(c.pct)} percentile of 3 years`,`Week of ${c.d}, next ${fDay.format(nx)}`,hr('cotch')+' <span class="note">week change</span>']);
+    rows.push(['COMEX open interest and other groups',`Open interest ${num(c.oi)}${c.oich!=null?` (${sg(c.oich)})`:''} · swap dealers ${sg(c.swap)} · producers ${sg(c.prod)} · small traders ${sg(c.small)}`,`Week of ${c.d}`,hr('cotpct')+' <span class="note">funds above/below median</span>'])}
+  else rows.push(['COMEX positioning (CFTC)',flows?`<span class="note">Not available: ${esc((st.cot||{}).msg||'no data')}</span>`:'<span class="note">Loading…</span>','—','—']);
+  const o=optAt(now);
+  if(o){const ag=Math.round((now-Date.parse(o.asof))/H);rows.push(['Options call wall / put wall (GLD)',`<b class="up">${money(o.callWall)}</b> / <b class="dn">${money(o.putWall)}</b> <span class="note">(GLD ${o.callWallGLD} / ${o.putWallGLD} strikes, ${num(o.callOI)} / ${num(o.putOI)} contracts)</span>`,`${ag}h ago`,'<span class="note">logging daily, needs about 40 days</span>']);
+    rows.push(['Options max pain (nearest expiry)',`<b>${money(o.maxPain)}</b> <span class="note">expiry ${esc(o.expiry)}</span>`,`${ag}h ago`,hr('optmp')]);
+    rows.push(['Options gamma flip · dealer gamma',`${o.flip?`<b>${money(o.flip)}</b>`:'none in range'} · ${o.netGammaM>0?'positive (moves tend to be damped and pinned)':'negative (moves tend to run)'} ${o.netGammaM>0?'+':''}${o.netGammaM}M $ per 1%`,`${ag}h ago`,hr('optflip')])}
+  else rows.push(['Options levels (CBOE GLD, delayed)',flows?`<span class="note">Not available: ${(st.options&&!st.options.ok)?'CBOE refuses automated downloads from GitHub\'s servers ('+esc(st.options.msg)+'). The job retries every hour. To get them now, add a free Tradier developer token as the GitHub secret TRADIER_TOKEN.':'no recent data'}</span>`:'<span class="note">Loading…</span>','—','—']);
+  const rt=flows&&flows.retail;
+  if(rt&&rt.longPct!=null)rows.push(['Retail traders XAUUSD (Myfxbook)',`<b>${rt.longPct}% long</b> / ${rt.shortPct}% short · avg long ${money(rt.avgLong)}, avg short ${money(rt.avgShort)}`,`${Math.round((now-Date.parse(rt.asof))/H)}h ago`,'<span class="note">logging, not tested yet</span>']);
+  else rows.push(['Retail positioning',`<span class="note">Not connected. Myfxbook's free API needs an account: add MYFXBOOK_EMAIL and MYFXBOOK_PASSWORD as GitHub repository secrets and it appears within an hour.</span>`,'—','—']);
+  $('flowtab').innerHTML='<tr><th>Data</th><th>Reading</th><th>Updated</th><th>Past 7–10 direction hit rate</th></tr>'+rows.map(r=>`<tr><td style="white-space:normal">${r[0]}</td><td style="white-space:normal">${r[1]}</td><td class="note">${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+  if(flowRep&&flowRep.days){const R=flowRep;$('flowbtsub').innerHTML=`How each reading did as a 7:00→10:00 AM direction call on ${R.days} past sessions (following buyers/sellers, funds' weekly change, price toward max pain, above/below gamma flip). Always picking the more common side: <b>${pc(R.base)}</b>. With about 270 days, anything between roughly 44% and 56% is indistinguishable from a coin flip.`;
+    const L={on:'Overnight order flow (6 PM–7 AM)',ld:'London order flow (2–7 AM)',h1:'Order flow 6–7 AM',cotch:'COMEX funds weekly change',cotpct:'COMEX funds above/below 3-year median',optmp:'Toward options max pain',optflip:'Above/below gamma flip'};
+    $('flowbt').innerHTML='<tr><th>Signal</th><th class="r">Days</th><th class="r">Right</th></tr>'+Object.keys(L).map(n=>`<tr><td>${L[n]}</td><td class="r">${F[n]?F[n].n:0}</td><td class="r"><b>${F[n]&&F[n].n?pc(F[n].h/F[n].n):'—'}</b></td></tr>`).join('')}
 }
 
 /* ---------- forward log (this device) ---------- */
@@ -1070,20 +1123,20 @@ async function boot(){
     await spot();rebuild();$('loadmsg').textContent='Training model on past sessions…';
     await new Promise(r=>setTimeout(r,30));train();trainedFor=report.rows;initChart();drawChart();render();readyRes(true);liqBoot();
     fetch('log/calls.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)){serverLog=j;renderFwd()}}).catch(()=>{});
-    setInterval(refresh,30e3);setInterval(spot,60e3);loadNews();setInterval(loadNews,10*60e3);openWS();setInterval(poll,2000);setInterval(liveBadge,1000);loadCal();setInterval(loadCal,15*60e3);setInterval(renderCal,60e3);
+    setInterval(refresh,30e3);setInterval(spot,60e3);loadNews();setInterval(loadNews,10*60e3);openWS();setInterval(poll,2000);setInterval(liveBadge,1000);loadCal();setInterval(loadCal,15*60e3);loadFlows();setInterval(loadFlows,15*60e3);setInterval(renderCal,60e3);
   }catch(e){window.GNB.error=String(e&&e.message||e);readyRes(false);$('verdict').textContent='No data';$('prob').innerHTML=`<span class="err">Could not reach the Binance market-data feed (${esc(e.message||e)}). Your network or region may block it; try another network or a VPN.</span>`}
 }
 async function refresh(){
   try{
     const [g,e,b,m15,m5,m1]=await Promise.all([kl('PAXGUSDT','1h',5),kl('EURUSDT','1h',5),kl('BTCUSDT','1h',5),kl('PAXGUSDT','15m',5),kl('PAXGUSDT','5m',5),kl('PAXGUSDT','1m',5)]);
     raw.g=merge(raw.g,g);raw.e=merge(raw.e,e);raw.b=merge(raw.b,b);raw.m15=merge(raw.m15,m15);raw.m5=merge(raw.m5,m5);raw.m1=merge(raw.m1,m1);rebuild();
-    if(Date.now()-(window.__tr||0)>30*60e3){train();if(S.l15){liqPrep();liqTrain();confTrain()}window.__tr=Date.now()}
+    if(Date.now()-(window.__tr||0)>30*60e3){train();if(S.l15){liqPrep();liqTrain();confTrain();flowTrain()}window.__tr=Date.now()}
     drawChart();render();
   }catch(e){$('src').textContent='Feed interrupted, retrying…'}
 }
 window.__tr=Date.now();
 let readyRes;
-window.GNB={ready:new Promise(r=>readyRes=r),S,confAt,confReport:()=>confRep,liqReady,liqAt,liqModel:()=>liqModel,liqReport:()=>liqRep,ictAt,ictReport:()=>ictRep,ictModel:()=>ictModel,ictModelReport:()=>ictMRep,feats,pred,outcome,ruleScore,at,keyOf,addD,wd,verdictOf,model:()=>model,report:()=>report};
+window.GNB={ready:new Promise(r=>readyRes=r),S,confAt,flowReport:()=>flowRep,setFlows:j=>{flows=j;flowTrain()},optAt,cotAt,deltaOf,confReport:()=>confRep,liqReady,liqAt,liqModel:()=>liqModel,liqReport:()=>liqRep,ictAt,ictReport:()=>ictRep,ictModel:()=>ictModel,ictModelReport:()=>ictMRep,feats,pred,outcome,ruleScore,at,keyOf,addD,wd,verdictOf,model:()=>model,report:()=>report};
 boot();
 }
 </script>
