@@ -30,6 +30,8 @@ const ymd = k => new Date(k).toISOString().slice(0, 10);
   const R = G.report(), model = G.model();
   const lines = [];
   lines.push(`Run ${new Date(now).toISOString()} | 1h bars: ${G.S.g.bars.length} | last PAXG close ${G.S.g.bars.at(-1).c}`);
+  const IR = G.ictReport();
+  if (IR) lines.push(`ICT backtest: ${IR.calls} calls in ${IR.days} days, ${Math.round(IR.acc * 100)}% right (clean days ${Math.round(IR.cacc * 100)}% of ${IR.clean})`);
   if (R) lines.push(`Walk-forward: ${R.all} days, model ${Math.round(R.acc * 100)}%, confident ${Math.round(R.cacc * 100)}% of ${R.conf}, indicators ${Math.round(R.racc * 100)}% of ${R.rc}, common-side baseline ${Math.round(R.base * 100)}%`);
   if (day > 0 && day < 6 && model) {
     const t7 = G.at(k, 7), t10 = G.at(k, 10), date = ymd(k);
@@ -39,6 +41,8 @@ const ymd = k => new Date(k).toISOString().slice(0, 10);
       if (F) {
         const p = G.pred(model, F.f).p;
         e = { date, p: +p.toFixed(4), call: G.verdictOf(p)[0], rule: Math.round(G.ruleScore(F.f)), price7: +F.c.toFixed(2), loggedAt: new Date(now).toISOString(), late: now > t7 + 40 * 60e3 };
+        const I = G.ictAt(k, t7);
+        if (I) { e.ict = I.call; e.ictScore = +I.sc.toFixed(2); if (I.flags.length) e.ictFlags = I.flags; }
         try { const nw = JSON.parse(fs.readFileSync(path.join(root, 'log', 'news.json'), 'utf8')); e.news = nw.score; } catch (_) {}
         log.push(e);
         lines.push(`Logged ${date}: ${e.call} (${Math.round(p * 100)}%), indicators ${e.rule}${e.late ? ' [late]' : ''}`);
@@ -50,6 +54,7 @@ const ymd = k => new Date(k).toISOString().slice(0, 10);
         e.mv = +mv.toFixed(2);
         const flat = G.verdictOf(e.p)[1] === 'flat';
         e.result = flat ? 'no call' : (Math.sign(mv) === Math.sign(e.p - 0.5) ? 'right' : 'wrong');
+        if (e.ict) e.ictResult = e.ictScore >= 1.5 || e.ictScore <= -1.5 ? (Math.sign(mv) === Math.sign(e.ictScore) ? 'right' : 'wrong') : 'no call';
         lines.push(`Scored ${date}: move ${e.mv}, ${e.result}`);
       }
     }

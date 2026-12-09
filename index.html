@@ -75,6 +75,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .note{font-size:14px;color:var(--mut)}
 .load{padding:30px 0;text-align:center;color:var(--mut)}
 .err{color:var(--dn)}
+#ictrules td:first-child,#ictper td:first-child{white-space:normal}
 footer{font-size:13px;color:var(--mut);line-height:1.5}
 </style>
 </head>
@@ -101,6 +102,35 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
   <div>
     <h2>Key levels</h2>
     <table class="lv" id="levels"></table>
+  </div>
+</section>
+
+<section class="card" id="ict">
+  <h2>ICT read</h2>
+  <p class="sub">A second, separate call built only from rules taught in the ICT 2024 Mentorship (liquidity sweeps, opening gaps, overnight range, time of day), translated from NQ futures to gold. Fixed rules, nothing trained. Shown beside the model, not mixed into it.</p>
+  <div class="hero">
+    <div>
+      <p class="phase" id="ictphase">New York session 7:00–10:00 AM</p>
+      <div class="verdict flat" id="ictverdict">Loading</div>
+      <p class="prob" id="ictscore"></p>
+      <div class="meter"><i id="ictneedle" style="left:50%"></i></div>
+      <div class="mlab"><span>Bearish</span><span>No edge</span><span>Bullish</span></div>
+      <p class="plan" id="ictplan"></p>
+      <p class="when" id="ictflags"></p>
+      <div class="scroll"><table class="t" id="ictrules"></table></div>
+    </div>
+    <div>
+      <h2>ICT levels</h2>
+      <table class="lv" id="ictlevels"></table>
+      <p class="note">NDOG = 5 PM close to 6 PM reopen gap; NWOG = Friday 5 PM to Sunday 6 PM gap. The price feed (PAXG) trades through those breaks, so the gaps here are approximations of spot gold's real gaps.</p>
+    </div>
+  </div>
+  <h2 style="margin-top:18px">How accurate is the ICT read on gold?</h2>
+  <p class="sub" id="ictbtsub">Backtest loading…</p>
+  <div class="stats" id="ictstats"></div>
+  <div class="grid2">
+    <div class="scroll"><table class="t" id="ictper"></table></div>
+    <div class="scroll"><table class="t" id="ictbt"></table></div>
   </div>
 </section>
 
@@ -304,6 +334,127 @@ function train(){
   const rc=bt.filter(r=>Math.abs(r.rule)>=20),racc=rc.filter(r=>hit(r.rule,r.mv)).length/rc.length;
   const ups=bt.filter(r=>r.mv>0).length/all;
   report={rows:rows.length,all,acc,conf:conf.length,cacc,rc:rc.length,racc,base:Math.max(ups,1-ups),ups,bt};
+  ictBacktest();
+}
+
+/* ---------- ICT read (rules from the ICT 2024 Mentorship, translated to gold) ---------- */
+// Fixed weights and threshold, chosen before testing. Each rule votes +1 (up), -1 (down) or 0 at 7:00 AM New York.
+const ICTR=[['ndog','New day opening gap pulls price (unfilled gap is a magnet)',1],['nwog','Unfilled new week opening gaps, last 5 weeks',1],
+['judas','London swept a high/low and reclaimed it (Judas swing): fade the sweep',1.5],['quad','Overnight range quarter, midnight–5 AM (upper = up)',1],
+['pool','Nearer untaken liquidity pool draws price',1],['pd','Premium / discount of the 20-day range (buy discount, sell premium)',.5],
+['fri','Friday retraces part of the week',1],['seven','7 AM fades the 5–7 AM push',.5]];
+const ICT_T=1.5;
+function firstAt(Sr,t){const B=Sr.bars;let lo=0,hi=B.length;while(lo<hi){const m=(lo+hi)>>1;B[m].t<t?lo=m+1:hi=m}return lo<B.length?lo:-1}
+function gapAt(G,tc,to,T){ // close of the bar ending at tc vs open of the bar starting at to; untouched CE = magnet
+  const i=lastClosed(G,tc),j=firstAt(G,to);if(i<0||j<0||G.bars[j].t>=T)return null;
+  const c=G.bars[i].c,o=G.bars[j].o,hi=Math.max(c,o),lo=Math.min(c,o),ce=(hi+lo)/2;
+  const r=agg(G,G.bars[j].t,T),touched=r?r.h>=ce&&r.l<=ce:false;return{hi,lo,ce,touched,t:G.bars[j].t};
+}
+function ictAt(k,T){
+  const G=S.g,i=lastClosed(G,T);if(i<24*22)return null;
+  const c=G.bars[i].c,a=G.atr[i];if(!(a>0))return null;
+  const s={},v=x=>x>0?1:x<0?-1:0,pk=prevTD(k),dw=wd(k);
+  // NDOG: 5 PM close to 6 PM open the evening before (Monday uses Friday 5 PM, i.e. the week gap)
+  const nd=gapAt(G,at(dw===1?addD(k,-3):addD(k,-1),17),at(addD(k,-1),18),T);
+  s.ndog=nd&&!nd.touched&&Math.abs(nd.ce-c)>.15*a?v(nd.ce-c):0;
+  // NWOG: Friday 5 PM close to Sunday 6 PM open, last 5 weeks, CE not yet traded through
+  const nw=[];let f=k;for(let n=0;n<40&&nw.length<5;n++){f=addD(f,-1);if(wd(f)===5&&at(addD(f,2),18)<T){const g=gapAt(G,at(f,17),at(addD(f,2),18),T);if(g&&g.hi-g.lo>.05*a)nw.push(g)}}
+  const nwo=nw.filter(g=>!g.touched),ns=nwo.reduce((t,g)=>t+v(g.ce-c),0);s.nwog=Math.abs(ns)>=1?v(ns):0;
+  // Asian range 8 PM–midnight, London 2 AM–7 AM, previous day range
+  const asia=agg(G,at(addD(k,-1),20),at(k,0)),lon=agg(G,at(k,2),T),pd=agg(G,at(addD(pk,-1),18),at(pk,17)),on=agg(G,at(k,0),Math.min(T,at(k,5)));
+  if(!asia||!lon||!pd||!on)return null;
+  const sh=(lon.h>asia.h&&c<asia.h)||(lon.h>pd.h&&c<pd.h),sl=(lon.l<asia.l&&c>asia.l)||(lon.l<pd.l&&c>pd.l);
+  s.judas=sh&&!sl?-1:sl&&!sh?1:0;
+  const pos=on.h>on.l?(c-on.l)/(on.h-on.l):.5;s.quad=pos>.75?1:pos<.25?-1:0;
+  // nearer untaken pool: previous-day high/low not yet traded since the 6 PM open
+  const sess=agg(G,at(addD(k,-1),18),T),up=[],dn=[];
+  if(sess.h<pd.h)up.push(pd.h-c);if(sess.l>pd.l)dn.push(c-pd.l);
+  const du=up.length?Math.min(...up):null,dd=dn.length?Math.min(...dn):null;
+  s.pool=du!=null&&dd!=null?(du*1.5<dd?1:dd*1.5<du?-1:0):du!=null?1:dd!=null?-1:0;
+  const r20=agg(G,at(k,0)-28*D,T),p20=r20&&r20.h>r20.l?(c-r20.l)/(r20.h-r20.l):.5;s.pd=p20<.3?1:p20>.7?-1:0;
+  if(dw===5){const wk=agg(G,at(addD(k,-5),18),T);s.fri=wk&&Math.abs(c-wk.o)>.5*(wk.h-wk.l)?-v(c-wk.o):0}else s.fri=0;
+  const pu=agg(G,at(k,5),T);s.seven=pu&&Math.abs(pu.c-pu.o)>.3*a?-v(pu.c-pu.o):0;
+  let sc=0;ICTR.forEach(([kk,,w])=>sc+=w*s[kk]);
+  const call=sc>=ICT_T?'Bullish':sc<=-ICT_T?'Bearish':'No ICT edge',cl=sc>=ICT_T?'up':sc<=-ICT_T?'dn':'flat';
+  // 20-day averages for the stand-aside flags
+  let rs=0,ls=0,n=0,d2=pk;for(let j=0;j<20;j++){d2=prevTD(d2);const x=agg(G,at(addD(d2,-1),18),at(d2,17)),y=agg(G,at(d2,2),at(d2,7));if(x&&y){rs+=x.h-x.l;ls+=y.h-y.l;n++}}
+  const fl=[];
+  if(dw===1)fl.push('Monday morning (ICT trades Monday afternoon instead)');
+  const fr=addD(k,5-dw),fom=new Date(fr).getUTCDate();if(fom<=7&&dw>=3)fl.push('Payroll (NFP) week, Wednesday to Friday');
+  if(n&&pd.h-pd.l>1.5*rs/n)fl.push('Morning after a large-range day');
+  if(n&&lon.h-lon.l<.5*ls/n)fl.push('Very quiet London (possible high-resistance, choppy day)');
+  const ndp=x=>x==null?null:x;
+  return{k,T,c,a,s,sc,call,cl,flags:fl,lv:{ndog:nd,nwog:nwo.slice(0,3),mid:(G.bars[firstAt(G,at(k,0))]||{}).o,asiaH:asia.h,asiaL:asia.l,lonH:lon.h,lonL:lon.l,pdh:pd.h,pdl:pd.l,onH:on.h,onL:on.l,du:ndp(du),dd:ndp(dd)}};
+}
+let ictRep=null;
+function ictBacktest(){
+  const g=S.g.bars,first=keyOf(g[0].t)+30*D,last=keyOf(Date.now()),rows=[];
+  for(let k=first;k<=last;k=addD(k,1)){if(wd(k)===0||wd(k)===6)continue;if(at(k,10)>Date.now())continue;
+    const I=ictAt(k,at(k,7)),mv=outcome(k);if(I&&mv!=null&&mv!==0)rows.push({k,sc:I.sc,cl:I.cl,s:I.s,fl:I.flags.length,mv})}
+  const hit=(x,m)=>sgn(x)===sgn(m),calls=rows.filter(r=>r.cl!=='flat'),clean=calls.filter(r=>!r.fl),flag=calls.filter(r=>r.fl);
+  const rt=a=>a.length?a.filter(r=>hit(r.sc,r.mv)).length/a.length:NaN,ups=rows.filter(r=>r.mv>0).length/(rows.length||1);
+  const per=ICTR.map(([kk,lab])=>{const a=rows.filter(r=>r.s[kk]!==0);return{kk,lab,n:a.length,acc:a.length?a.filter(r=>hit(r.s[kk],r.mv)).length/a.length:NaN}});
+  const lu=calls.filter(r=>r.cl==='up'),ld=calls.filter(r=>r.cl==='dn');
+  ictRep={days:rows.length,calls:calls.length,acc:rt(calls),clean:clean.length,cacc:rt(clean),flag:flag.length,facc:rt(flag),ups,base:Math.max(ups,1-ups),
+    nup:lu.length,uacc:rt(lu),ndn:ld.length,dacc:rt(ld),per,rows};
+}
+function fvgs15(T,from){ // unfilled 15m fair value gaps formed since `from`, judged up to T
+  const B=S['15m'].bars,out=[];
+  for(let i=2;i<B.length&&B[i].t+M15<=T;i++){if(B[i].t<from)continue;
+    let g=null;if(B[i-2].h<B[i].l)g={d:1,lo:B[i-2].h,hi:B[i].l};else if(B[i-2].l>B[i].h)g={d:-1,lo:B[i].h,hi:B[i-2].l};
+    if(!g)continue;g.ce=(g.lo+g.hi)/2;g.t=B[i].t;let f=false;
+    for(let j=i+1;j<B.length&&B[j].t+M15<=T;j++)if(B[j].l<=g.ce&&B[j].h>=g.ce){f=true;break}
+    if(!f)out.push(g)}
+  return out;
+}
+function renderICT(){
+  if(!S.g||!S['15m'])return;
+  const now=Date.now(),p0=ny(now);let k=keyOf(now);if(p0.h>=18)k=addD(k,1);while(wd(k)===0||wd(k)===6)k=addD(k,1);
+  const t7=at(k,7),t10=at(k,10),tOpen=at(addD(k,-1),18),day=fDay.format(new Date(k));
+  if(now<tOpen){$('ictphase').textContent=`Next session: ${day}, 7–10 AM New York`;$('ictverdict').textContent='Market closed';$('ictverdict').className='verdict flat';$('ictplan').textContent='The ICT read starts when gold reopens at 6 PM New York time.';renderICTrep();return}
+  const T=Math.min(now,t7),I=ictAt(k,T);
+  if(!I){$('ictverdict').textContent='Not enough data';renderICTrep();return}
+  const ph=now<t7?'pre':now<t10?'live':'done';
+  $('ictphase').textContent=ph==='pre'?`Early ICT read for ${day} · firms up at 7:00 AM New York`:ph==='live'?`Session live · ${day} · ICT read at 7:00 AM New York`:`Session finished · ${day}`;
+  $('ictverdict').textContent=I.call;$('ictverdict').className='verdict '+I.cl;
+  const mx=ICTR.reduce((t,r)=>t+r[2],0);
+  $('ictscore').innerHTML=`ICT score <b class="${I.cl}">${I.sc>0?'+':''}${I.sc.toFixed(1)}</b> of ±${mx} · a call needs ±${ICT_T} or more.`;
+  $('ictneedle').style.left=Math.round(50+clamp(I.sc/mx,-1,1)*50)+'%';
+  // levels and plan
+  const L=I.lv,c=I.c,a=I.a,fv=fvgs15(T,tOpen),lvl=[];
+  if(L.ndog)lvl.push(['NDOG midpoint'+(L.ndog.touched?' (filled)':''),L.ndog.ce]);
+  L.nwog.forEach((g,j)=>lvl.push([`NWOG midpoint, ${fDay.format(new Date(keyOf(g.t)-2*D))} gap`,g.ce]));
+  if(L.mid!=null)lvl.push(['Midnight open',L.mid]);
+  lvl.push(['Previous day high',L.pdh],['Previous day low',L.pdl],['Asian high (8 PM–12 AM)',L.asiaH],['Asian low',L.asiaL],['London high (2–7 AM)',L.lonH],['London low',L.lonL],
+    ['Overnight range 75% (midnight–5 AM)',L.onL+.75*(L.onH-L.onL)],['Overnight range 25%',L.onL+.25*(L.onH-L.onL)]);
+  const fa=fv.filter(g=>g.ce>c).sort((x,y)=>x.ce-y.ce).slice(0,2),fb=fv.filter(g=>g.ce<c).sort((x,y)=>y.ce-x.ce).slice(0,2);
+  fa.concat(fb).forEach(g=>lvl.push([`15m ${g.d>0?'bullish':'bearish'} FVG ${P(g.lo)}–${P(g.hi)}, midpoint`,g.ce]));
+  const nowLab=ph==='pre'?'Now':'Price at 7:00';lvl.push([nowLab,c]);lvl.sort((x,y)=>y[1]-x[1]);
+  $('ictlevels').innerHTML=lvl.map(([n,v])=>`<tr class="${n===nowLab?'now':''}"><td>${esc(n)}</td><td>${P(v)}</td></tr>`).join('');
+  const buySide=[L.pdh,L.asiaH,L.lonH].filter(x=>x>c+a*.1).sort((x,y)=>x-y),sellSide=[L.pdl,L.asiaL,L.lonL].filter(x=>x<c-a*.1).sort((x,y)=>y-x);
+  let txt;
+  if(I.cl==='up')txt=`ICT plan: after 7:00, wait for a run below sell-side liquidity near ${P(sellSide[0]??c-a*.5)}, then a bullish fair value gap on 1–5 min. Buy at the gap's midpoint, stop below the gap's first candle, target buy-side liquidity at ${P(buySide[0]??c+a)}.`;
+  else if(I.cl==='dn')txt=`ICT plan: after 7:00, wait for a run above buy-side liquidity near ${P(buySide[0]??c+a*.5)}, then a bearish fair value gap on 1–5 min. Sell at the gap's midpoint, stop above the gap's first candle, target sell-side liquidity at ${P(sellSide[0]??c-a)}.`;
+  else txt=`No ICT edge: the rules disagree. ICT would sit out, or only trade a clean sweep of ${P(buySide[0]??c+a*.5)} or ${P(sellSide[0]??c-a*.5)} followed by a strong move away and a fair value gap.`;
+  if(ph!=='pre'){const mv=ph==='done'?outcome(k):null;if(mv!=null)txt=`Result 7–10: ${mv>=0?'+':''}${money(mv)} — ${I.cl==='flat'?'no ICT call':sgn(mv)===sgn(I.sc)?'ICT read was right':'ICT read was wrong'}. `+txt}
+  $('ictplan').textContent=txt;
+  const live=[];
+  if(typeof cal!=='undefined'&&cal&&cal.events){const s0=at(k,0),e10=t10;cal.events.forEach(e=>{const t=Date.parse(e.date);if(e.country==='USD'&&e.impact==='High'&&t>=s0&&t<at(k,24)&&/CPI|PPI|Non-Farm|FOMC|Federal Funds/i.test(e.title))live.push(`${e.title} today (${fLoc.format(t)} your time): ICT waits until the release has passed and settled`)})}
+  const fl=I.flags.concat(live.slice(0,2));
+  $('ictflags').innerHTML=fl.length?`<b>ICT says stand aside:</b> ${fl.map(esc).join('; ')}.`:'No ICT stand-aside conditions today.';
+  $('ictflags').className='when '+(fl.length?'dn':'');
+  $('ictrules').innerHTML=ICTR.map(([kk,lab,w])=>{const x=I.s[kk];return`<tr><td>${esc(lab)}</td><td class="r">×${w}</td><td class="${x>0?'up':x<0?'dn':'flat'}"><b>${x>0?'Up':x<0?'Down':'—'}</b></td></tr>`}).join('');
+  renderICTrep();
+}
+function renderICTrep(){
+  const R=ictRep;if(!R||!R.days){$('ictstats').innerHTML='<p class="note">Not enough history to test the ICT read yet.</p>';return}
+  const pc=x=>isFinite(x)?Math.round(x*100)+'%':'—';
+  $('ictbtsub').textContent=`Tested on ${R.days} past sessions with the same fixed rules (nothing fitted). A call is scored right if gold's 10:00 AM price is on the called side of its 7:00 AM price. Picking the more common side would have scored ${pc(R.base)}.`;
+  $('ictstats').innerHTML=[[pc(R.acc),`ICT calls, ${R.calls} of ${R.days} days`],[pc(R.cacc),`Calls on clean days (${R.clean})`],[pc(R.facc),`Calls on stand-aside days (${R.flag})`],[pc(R.base),'Always pick the common side']]
+    .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('ictper').innerHTML='<tr><th>Rule</th><th class="r">Days it voted</th><th class="r">Right</th></tr>'+R.per.map(p=>`<tr><td>${esc(p.lab)}</td><td class="r">${p.n}</td><td class="r ${p.acc>=.55?'up':p.acc<=.45?'dn':''}">${pc(p.acc)}</td></tr>`).join('');
+  const rows=R.rows.filter(r=>r.cl!=='flat').slice(-12).reverse().map(r=>`<tr><td>${fDay.format(new Date(r.k))}</td><td class="${r.cl}">${r.cl==='up'?'Bullish':'Bearish'} ${r.sc>0?'+':''}${r.sc.toFixed(1)}${r.fl?' <span class="note">(stand-aside day)</span>':''}</td><td class="r ${r.mv>0?'up':'dn'}">${r.mv>0?'+':''}${money(r.mv)}</td><td>${sgn(r.sc)===sgn(r.mv)?'<span class="up">Right</span>':'<span class="dn">Wrong</span>'}</td></tr>`);
+  $('ictbt').innerHTML='<tr><th>Session</th><th>ICT call</th><th class="r">Actual 7–10</th><th>Result</th></tr>'+rows.join('');
 }
 
 /* ---------- forward log (this device) ---------- */
@@ -363,7 +514,7 @@ function render(){
       return`<span>${esc(n)}</span><div class="bar"><b style="${c>=0?`left:50%;width:${w}%;background:var(--up)`:`right:50%;width:${w}%;background:var(--dn)`}"></b></div>`}).join('');
     drawLines(lv);
   }
-  renderMTF();renderReport();renderFwd();
+  renderMTF();renderReport();renderFwd();renderICT();
 }
 function renderMTF(){
   const rows=[['1m',S['1m']],['5m',S['5m']],['15m',S['15m']],['1h',S.g],['4h',S['4h']]].map(([n,s])=>{const i=s.bars.length-1,c=s.bars[i].c;
@@ -385,10 +536,12 @@ function renderReport(){
 }
 let serverLog=null;
 function renderFwd(){
-  if(serverLog&&serverLog.length){let n=0,h=0;const rows=serverLog.slice().reverse().slice(0,40).map(e=>{const [v,c]=verdictOf(e.p);let res='Pending';
+  if(serverLog&&serverLog.length){let n=0,h=0,ni=0,hi=0;const rows=serverLog.slice().reverse().slice(0,40).map(e=>{const [v,c]=verdictOf(e.p);let res='Pending';
       if(e.mv!=null){if(c==='flat')res='No call';else{n++;const ok=sgn(e.mv)===sgn(e.p-.5);if(ok)h++;res=ok?'<span class="up">Right</span>':'<span class="dn">Wrong</span>'}}
-      return`<tr><td>${esc(e.date)}${e.late?' <span class="note">(late)</span>':''}</td><td class="${c}">${v} ${Math.round(e.p*100)}%</td><td class="r">${e.mv!=null?(e.mv>0?'+':'')+money(e.mv):'—'}</td><td>${res}</td></tr>`});
-    $('fwd').innerHTML=`<tr><th>Session</th><th>Call at 7:00</th><th class="r">Actual</th><th>Result ${n?`· ${h}/${n} right (${Math.round(h/n*100)}%)`:''}</th></tr>`+rows.join('');
+      if(e.ict){if(e.ictResult==='right'||e.ictResult==='wrong'){ni++;if(e.ictResult==='right')hi++}}
+      const ir=!e.ict?'—':`<span class="${e.ictScore>0?'up':e.ictScore<0?'dn':'flat'}">${esc(e.ict)}</span>`+(e.ictResult==='right'?' <span class="up">✓</span>':e.ictResult==='wrong'?' <span class="dn">✗</span>':'');
+      return`<tr><td>${esc(e.date)}${e.late?' <span class="note">(late)</span>':''}</td><td class="${c}">${v} ${Math.round(e.p*100)}%</td><td class="r">${e.mv!=null?(e.mv>0?'+':'')+money(e.mv):'—'}</td><td>${res}</td><td>${ir}</td></tr>`});
+    $('fwd').innerHTML=`<tr><th>Session</th><th>Call at 7:00</th><th class="r">Actual</th><th>Result ${n?`· ${h}/${n} right (${Math.round(h/n*100)}%)`:''}</th><th>ICT read ${ni?`· ${hi}/${ni} right`:''}</th></tr>`+rows.join('');
     $('fwdsub').textContent='Logged automatically every weekday by a GitHub job: the call is saved at 7:05 AM New York and scored after 10:00 AM. "Late" means the job saved it after 7:05 using data up to 7:00.';return}
   const L=lget(),ks=Object.keys(L).sort().reverse();
   if(!ks.length){$('fwd').innerHTML='<tr><td class="note">Nothing logged yet. Open the page during a 7–10 AM New York session and it records that day\'s call.</td></tr>';return}
@@ -658,7 +811,7 @@ async function refresh(){
 }
 window.__tr=Date.now();
 let readyRes;
-window.GNB={ready:new Promise(r=>readyRes=r),S,feats,pred,outcome,ruleScore,at,keyOf,addD,wd,verdictOf,model:()=>model,report:()=>report};
+window.GNB={ready:new Promise(r=>readyRes=r),S,ictAt,ictReport:()=>ictRep,feats,pred,outcome,ruleScore,at,keyOf,addD,wd,verdictOf,model:()=>model,report:()=>report};
 boot();
 }
 </script>
