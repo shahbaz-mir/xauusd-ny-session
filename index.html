@@ -126,13 +126,13 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
 
 <section class="card">
   <h2>News sentiment</h2>
-  <p class="sub" id="nsub">Free headlines from Google News, FXStreet and Investing.com, scored every hour by a GitHub job for what they mean for gold (for example, "dollar rises" counts as bearish). Shown beside the model, not mixed into it, until it has a tested history.</p>
+  <p class="sub" id="nsub">Free Google News headlines on gold, the Fed and the dollar, scored every hour by a GitHub job for what they mean for gold (for example, "dollar rises" counts as bearish). Shown beside the model, not mixed into it, until it has a tested history.</p>
   <div class="scroll"><table class="t" id="avt"></table></div>
 </section>
 
 <footer class="card">
   <p><b>Not financial advice.</b> These are indicator and statistics readings, not trade signals. Intraday gold is noisy; even a good edge is wrong often. Size small and use stops.</p>
-  <p>Data: gold candles come from PAX Gold (PAXG/USDT, a token backed 1:1 by gold) on Binance's public market-data feed, shifted to the XAU spot price from gold-api.com. News sentiment is scored from free public headlines (Google News, FXStreet, Investing.com) by an hourly GitHub job. Cross-market inputs: EUR/USD (EUR/USDT), gold priced in euros (XAU/EUR, derived), BTC as a risk-mood gauge, and order flow (share of buyer-initiated volume). Free browser feeds for intraday EUR/JPY and GBP/EUR were not available, so they are not used. PAXG trades on weekends while spot gold does not; weekend candles are not real gold market moves.</p>
+  <p>Data: gold candles come from PAX Gold (PAXG/USDT, a token backed 1:1 by gold) on Binance's public market-data feed, shifted to the XAU spot price from gold-api.com. News sentiment is scored from free public headlines (Google News) by an hourly GitHub job. Cross-market inputs: EUR/USD (EUR/USDT), gold priced in euros (XAU/EUR, derived), BTC as a risk-mood gauge, and order flow (share of buyer-initiated volume). Free browser feeds for intraday EUR/JPY and GBP/EUR were not available, so they are not used. PAXG trades on weekends while spot gold does not; weekend candles are not real gold market moves.</p>
 </footer>
 </div>
 
@@ -390,7 +390,7 @@ function renderNews(){
   const g=news.score,lab=g>.15?['bullish for gold','up']:g<-.15?['bearish for gold','dn']:['neutral for gold','flat'];
   const age=Math.round((Date.now()-Date.parse(news.updatedAt))/60e3);
   $('news').innerHTML=`News sentiment: <b class="${lab[1]}">${lab[0]}</b> (${+news.bull||0} bullish vs ${+news.bear||0} bearish headlines, last 24 h). Not part of the tested model.`;
-  $('nsub').textContent=`Free headlines from Google News, FXStreet and Investing.com, scored by a GitHub job every hour for what they mean for gold. Updated ${age<90?age+' min':Math.round(age/60)+' h'} ago. Shown beside the model, not mixed into it, until it has a tested history.`;
+  $('nsub').textContent=`Free Google News headlines on gold, the Fed and the dollar, scored by a GitHub job every hour for what they mean for gold. Updated ${age<90?age+' min':Math.round(age/60)+' h'} ago. Shown beside the model, not mixed into it, until it has a tested history.`;
   $('avt').innerHTML='<tr><th>Headline</th><th class="r">For gold</th></tr>'+news.heads.map(h=>`<tr><td style="white-space:normal">${esc(h.t)} <span class="note">· ${esc(h.src)}</span></td><td class="r ${h.s>0?'up':h.s<0?'dn':'flat'}">${h.s>0?'Bullish':h.s<0?'Bearish':'Neutral'}</td></tr>`).join('');
 }
 

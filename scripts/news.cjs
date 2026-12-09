@@ -4,8 +4,6 @@ const OUT = path.join(__dirname, '..', 'log', 'news.json');
 const FEEDS = [
   ['Google News: gold', 'https://news.google.com/rss/search?q=gold+price+OR+XAUUSD+when:1d&hl=en-US&gl=US&ceid=US:en'],
   ['Google News: Fed and dollar', 'https://news.google.com/rss/search?q=%22federal+reserve%22+OR+%22US+dollar%22+OR+treasury+yields+when:1d&hl=en-US&gl=US&ceid=US:en'],
-  ['FXStreet', 'https://www.fxstreet.com/rss/news'],
-  ['Investing.com commodities', 'https://www.investing.com/rss/news_11.xml'],
 ];
 // [pattern, effect on gold]
 const RULES = [
