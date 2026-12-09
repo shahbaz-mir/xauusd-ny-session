@@ -1,27 +1,31 @@
 {
- "updatedAt": "2026-12-09T17:33:00.482Z",
- "score": -0.19,
- "n": 186,
- "scored": 62,
+ "updatedAt": "2026-12-09T17:40:10.504Z",
+ "score": -0.174,
+ "n": 188,
+ "scored": 61,
  "bull": 22,
- "bear": 40,
+ "bear": 39,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 100",
-  "FXStreet: failed (HTTP 403)",
-  "Investing.com commodities: failed (HTTP 404)"
+  "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
+   "t": "Stocks near flat, US yields ease ahead of Fed",
+   "src": "شبكة تواصل الإخبارية",
+   "time": "2026-12-09T17:31:48.000Z",
+   "s": 0.5
+  },
+  {
    "t": "U.S. Dollar Moves Lower Ahead Of Fed Decision: Analysis For EUR/USD, GBP/USD, USD/CAD, USD/JPY",
    "src": "FXEmpire",
-   "time": "2026-12-09T17:18:51.000Z",
+   "time": "2026-12-09T17:22:59.000Z",
    "s": 0.7
   },
   {
    "t": "European stocks climb; US Treasury yields fall before Fed rate decision",
    "src": "Business Post",
-   "time": "2026-12-09T17:13:24.000Z",
+   "time": "2026-12-09T17:19:57.000Z",
    "s": 0.5
   },
   {
@@ -55,21 +59,15 @@
    "s": 1
   },
   {
-   "t": "Bank of England predicted to follow Federal Reserve with interest rate hike",
-   "src": "MSN",
-   "time": "2026-12-09T15:42:38.000Z",
-   "s": -0.7
-  },
-  {
    "t": "Dollar steadies ahead of expected Fed hike",
    "src": "Reuters",
    "time": "2026-12-09T17:14:44.000Z",
    "s": 0
   },
   {
-   "t": "Gold Price Today on December 09, 2026",
-   "src": "USA Today",
-   "time": "2026-12-09T17:09:00.000Z",
+   "t": "Gold Price Forecast — XAU/USD ($3,788) $3,870 Upside Target on Fed Hike and 2027 Dots",
+   "src": "TradingNEWS",
+   "time": "2026-12-09T17:14:17.000Z",
    "s": 0
   }
  ]
