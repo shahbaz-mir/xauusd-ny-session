@@ -159,27 +159,15 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
 
 <section class="card" id="liq">
   <h2>Liquidity map</h2>
-  <p class="sub" id="liqsub">Buy-side (blue, above) and sell-side (red, below) liquidity marked on 1h, 15m and 5m: previous day and week highs/lows, Asian and London ranges, swing highs/lows, equal highs/lows, unfilled FVGs, plus reference levels (VWAP, midnight open, volume node, $50 round numbers). The chart shows only the draw on liquidity: the untaken pool price is most likely drawn to.</p>
-  <div class="tbar"><span class="tbtn" id="liqtf" role="group" aria-label="Candles"><button data-t="5m" aria-pressed="false">5m</button><button data-t="15m" aria-pressed="true">15m</button><button data-t="1h" aria-pressed="false">1h</button></span>
+  <p class="sub" id="liqsub">Buy-side (blue, above) and sell-side (red, below) liquidity marked on 1h, 15m and 5m: previous day and week highs/lows, Asian and London ranges, swing highs/lows, equal highs/lows, unfilled FVGs, plus reference levels (VWAP, midnight open, volume node, $50 round numbers). Every level is labelled on the chart; the thick line is the draw on liquidity, the untaken pool price is most likely drawn to. Grey dotted = already swept or run.</p>
+  <div class="tbar"><span class="tbtn" id="liqtf" role="group" aria-label="Candles"><button data-t="1m" aria-pressed="false">1m</button><button data-t="2m" aria-pressed="false">2m</button><button data-t="5m" aria-pressed="false">5m</button><button data-t="15m" aria-pressed="true">15m</button><button data-t="1h" aria-pressed="false">1h</button></span>
     <span class="tbtn" id="liqlv" role="group" aria-label="Levels"><button data-l="all" aria-pressed="true">All levels</button><button data-l="1h" aria-pressed="false">1h</button><button data-l="15m" aria-pressed="false">15m</button><button data-l="5m" aria-pressed="false">5m</button></span></div>
   <div id="liqchart" style="height:min(480px,62vh);min-height:320px;position:relative"></div>
   <p class="when" id="liqnear"></p>
-  <div class="grid2" style="margin-top:10px">
-    <div>
-      <h2>Liquidity model</h2>
-      <p class="sub">One logistic model combining all three timeframes: which side has more untaken liquidity and how close, what got swept before 7:00, equal highs/lows, FVGs, VWAP, round numbers. Trained in your browser.</p>
-      <div class="verdict flat" id="liqverdict" style="font-size:clamp(30px,7vw,42px)">Loading</div>
-      <p class="prob" id="liqprob">Loading about a year of 15-minute history…</p>
-      <div class="meter"><i id="liqneedle" style="left:50%"></i></div>
-      <div class="mlab"><span>Bearish</span><span>Neutral</span><span>Bullish</span></div>
-      <p class="note" style="margin-top:14px">What the liquidity model leans on today (right = bullish)</p>
-      <div class="drv" id="liqdrv"></div>
-    </div>
-    <div class="scroll"><table class="t" id="liqtab"></table></div>
-  </div>
+  <div class="scroll" style="margin-top:10px"><table class="t" id="liqtab"></table></div>
   <p class="sub" id="liqbtsub" style="margin-top:14px"></p>
   <div class="stats" id="liqstats"></div>
-  <p class="note">5m levels come from about 3.5 days of PAXG 5-minute candles, so they are used on the map only; the model uses 1h and 15m, where there is enough history to test it. PAXG is a gold-backed token, shifted to the spot price; its levels can differ by a few dollars from your broker's.</p>
+  <p class="note">1m and 2m candles cover about the last 16 hours (1,000 one-minute PAXG candles; 2m is built from them). 5m levels come from about 3.5 days of PAXG 5-minute candles, so they are used on the map only; the model uses 1h and 15m, where there is enough history to test it. PAXG is a gold-backed token, shifted to the spot price; its levels can differ by a few dollars from your broker's.</p>
 </section>
 
 <section class="card" id="chartsec" data-core="1">
@@ -622,8 +610,8 @@ function renderLiq(){
   if(!S.l15)return;liqPrep();
   const now=Date.now(),p0=ny(now);let k=keyOf(now);if(p0.h>=18)k=addD(k,1);while(wd(k)===0||wd(k)===6)k=addD(k,1);
   const t7=at(k,7),t10=at(k,10),T=Math.min(now,Math.max(t7,now<t7?now:t7)),Tm=now<t7?now:t7,Q=liqAt(k,Tm),QL=liqAt(k,now,true);
-  if(!Q||!QL){$('liqverdict').textContent='Not enough data';return}
-  if(liqModel){const pr=pred(liqModel,Q.x),p=pr.p,[v,cl]=verdictOf(p);$('liqverdict').textContent=v;$('liqverdict').className='verdict '+cl;$('liqneedle').style.left=Math.round(clamp(p,0,1)*100)+'%';
+  if(!Q||!QL)return;
+  if(liqModel&&$('liqverdict')){const pr=pred(liqModel,Q.x),p=pr.p,[v,cl]=verdictOf(p);$('liqverdict').textContent=v;$('liqverdict').className='verdict '+cl;$('liqneedle').style.left=Math.round(clamp(p,0,1)*100)+'%';
     let t=`Liquidity model: <b>${Math.round(p*100)}%</b> chance gold closes 10:00 above its 7:00 price${now<t7?' (early read, firms up at 7:00)':''}.`;
     if(now>=t10+5*60e3){const mv=outcome(k);if(mv!=null&&cl!=='flat')t+=` Result 7–10: ${mv>=0?'+':''}${money(mv)}, ${sgn(mv)===sgn(p-.5)?'<span class="up">right</span>':'<span class="dn">wrong</span>'}.`}
     $('liqprob').innerHTML=t;const mx=Math.max(...pr.c.map(Math.abs),.01);
@@ -648,7 +636,7 @@ function renderLiq(){
       .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('')}
   const pq=liqModel?pred(liqModel,Q.x).p:null,DL=dolOf(QL,c,pq);
   $('liqnear').innerHTML=DL.show.length?DL.show.map(l=>`Draw on liquidity ${l.side>0?'▲':'▼'} <b class="${l.side>0?'up':'dn'}">${esc(dolName(l))} ${P(l.p)}</b>`).join(' · ')+(DL.pr?'':DL.show.length>1?' (no lean from the liquidity model, so both sides are shown)':` (no untaken ${DL.up?'sell':'buy'}-side pool within range)`):'No untaken liquidity pool within range.';
-  drawLiq(QL,DL);
+  QL.L=L;drawLiq(QL,DL);
 }
 const DOLN={'Previous day high':'Previous Day High (PDH)','Previous day low':'Previous Day Low (PDL)','Previous week high':'Previous Week High (PWH)','Previous week low':'Previous Week Low (PWL)',
 'Asian high':'Asian High','Asian low':'Asian Low','London high (2–5 AM)':'London High','London low (2–5 AM)':'London Low'};
@@ -665,12 +653,16 @@ function drawLiq(QL,L){
   if(!liqChart){const dark=matchMedia('(prefers-color-scheme: dark)').matches,ink=dark?'#9a9ca3':'#62656c',ln=dark?'#24252a':'#ecebe5';
     liqChart=LightweightCharts.createChart($('liqchart'),{autoSize:true,layout:{background:{color:'transparent'},textColor:ink,fontFamily:'IBM Plex Sans'},grid:{vertLines:{color:ln},horzLines:{color:ln}},timeScale:{timeVisible:true,secondsVisible:false,borderColor:ln},rightPriceScale:{borderColor:ln},crosshair:{mode:0}});
     liqCS=liqChart.addCandlestickSeries({upColor:'#2fb67c',downColor:'#e5544a',wickUpColor:'#2fb67c',wickDownColor:'#e5544a',borderVisible:false})}
-  const sr=liqTF==='1h'?S.g:liqTF==='5m'?S.m5l:S.l15,show={'5m':288,'15m':192,'1h':120}[liqTF],B=sr.bars.slice(-show);
+  const sr=liqTF==='1h'?S.g:liqTF==='5m'?S.m5l:liqTF==='1m'?S['1m']:liqTF==='2m'?m2():S.l15,show={'1m':300,'2m':300,'5m':288,'15m':192,'1h':120}[liqTF],B=sr.bars.slice(-show);
   liqCS.setData(B.map(b=>({time:(b.t+off(b.t))/1000,open:b.o+spotOff,high:b.h+spotOff,low:b.l+spotOff,close:b.c+spotOff})));
-  const sig=liqTF+liqLvF+L.show.map(l=>l.p.toFixed(1)).join(',')+Math.round(spotOff);
+  const lvls=(QL.L||[]).filter(l=>!L.show.some(d=>Math.abs(d.p-l.p)<.05*QL.a&&d.side===l.side));
+  const sig=liqTF+liqLvF+L.show.map(l=>l.p.toFixed(1)).join(',')+'|'+lvls.map(l=>l.p.toFixed(1)+(l.taken?1:0)).join(',')+Math.round(spotOff);
   if(sig!==liqSig){liqLines.forEach(x=>liqCS.removePriceLine(x));liqLines=[];liqSig=sig;
+    lvls.forEach(l=>liqLines.push(liqCS.createPriceLine({price:l.p+spotOff,color:l.taken?'#8a8d94':l.side>0?'#2f8cf0':'#e5544a',lineWidth:l.key||l.eq?2:1,lineStyle:l.taken?1:l.key||l.eq?0:2,axisLabelVisible:true,
+      title:(l.taken?(l.swept?'Swept ':'Run ')+'':'')+dolName(l)})));
     L.show.forEach(l=>liqLines.push(liqCS.createPriceLine({price:l.p+spotOff,color:l.side>0?'#2f8cf0':'#e5544a',lineWidth:3,lineStyle:0,axisLabelVisible:true,title:`DOL ${l.side>0?'▲':'▼'} ${dolName(l)} ${P(l.p)}`})))}
 }
+function m2(){const B=S['1m'].bars,o=[];for(const b of B){const t=Math.floor(b.t/12e4)*12e4,y=o.at(-1);if(y&&y.t===t){y.h=Math.max(y.h,b.h);y.l=Math.min(y.l,b.l);y.c=b.c}else o.push({t,o:b.o,h:b.h,l:b.l,c:b.c})}return{bars:o}}
 function liqUI(){
   document.querySelectorAll('#liqtf button').forEach(b=>b.addEventListener('click',()=>{liqTF=b.dataset.t;document.querySelectorAll('#liqtf button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLiq()}));
   document.querySelectorAll('#liqlv button').forEach(b=>b.addEventListener('click',()=>{liqLvF=b.dataset.l;document.querySelectorAll('#liqlv button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLiq()}));
