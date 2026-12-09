@@ -125,19 +125,14 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
 </section>
 
 <section class="card">
-  <h2>News sentiment (Alpha Vantage)</h2>
-  <p class="sub">Reads overnight news about the US dollar and the economy once per session. Dollar-positive news counts as bearish for gold. It's shown beside the model, not mixed into it, because it has no tested history yet.</p>
-  <form id="avf" class="tabs" autocomplete="off">
-    <input id="avk" type="password" placeholder="Paste your Alpha Vantage API key" aria-label="Alpha Vantage API key" style="font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);flex:1 1 220px">
-    <button type="submit">Save key</button><button type="button" id="avclear">Remove</button>
-  </form>
-  <p class="note" id="avstat">The key is saved only in this browser, on this device.</p>
+  <h2>News sentiment</h2>
+  <p class="sub" id="nsub">Free headlines from Google News, FXStreet and Investing.com, scored every hour by a GitHub job for what they mean for gold (for example, "dollar rises" counts as bearish). Shown beside the model, not mixed into it, until it has a tested history.</p>
   <div class="scroll"><table class="t" id="avt"></table></div>
 </section>
 
 <footer class="card">
   <p><b>Not financial advice.</b> These are indicator and statistics readings, not trade signals. Intraday gold is noisy; even a good edge is wrong often. Size small and use stops.</p>
-  <p>Data: gold candles come from PAX Gold (PAXG/USDT, a token backed 1:1 by gold) on Binance's public market-data feed, shifted to the XAU spot price from gold-api.com. News sentiment (optional) comes from Alpha Vantage with your own key. Cross-market inputs: EUR/USD (EUR/USDT), gold priced in euros (XAU/EUR, derived), BTC as a risk-mood gauge, and order flow (share of buyer-initiated volume). Free browser feeds for intraday EUR/JPY and GBP/EUR were not available, so they are not used. PAXG trades on weekends while spot gold does not; weekend candles are not real gold market moves.</p>
+  <p>Data: gold candles come from PAX Gold (PAXG/USDT, a token backed 1:1 by gold) on Binance's public market-data feed, shifted to the XAU spot price from gold-api.com. News sentiment is scored from free public headlines (Google News, FXStreet, Investing.com) by an hourly GitHub job. Cross-market inputs: EUR/USD (EUR/USDT), gold priced in euros (XAU/EUR, derived), BTC as a risk-mood gauge, and order flow (share of buyer-initiated volume). Free browser feeds for intraday EUR/JPY and GBP/EUR were not available, so they are not used. PAXG trades on weekends while spot gold does not; weekend candles are not real gold market moves.</p>
 </footer>
 </div>
 
@@ -279,7 +274,7 @@ function render(){
   $('px').textContent=P(px);
   const k0=keyOf(now),p0=ny(now);let ks=p0.h>=18?k0:addD(k0,-1);const st=at(ks,18),ref=S['15m'].bars.find(b=>b.t>=st)||g.bars.at(-24);
   if(ref){const ch=px-ref.o;$('chg').textContent=(ch>=0?'+':'')+money(ch)+' ('+(ch/ref.o*100).toFixed(2)+'%) today';$('chg').className='chg '+(ch>0?'up':ch<0?'dn':'flat')}
-  $('src').textContent=(spotOk?`Spot-calibrated (PAXG ${spotOff>=0?'+':''}${money(spotOff)})`:'PAXG price (spot calibration unavailable)')+` · updated ${fLoc.format(now)} · refreshes every 30 s`;
+  $('src').textContent=(spotOk?`Spot-calibrated (PAXG ${spotOff>=0?'+':''}${money(spotOff)})`:'PAXG price (spot calibration unavailable)')+` · updated ${fLoc.format(now)} · live ticks, full recalculation every 30 s`;
 
   // which trading day
   let k=k0;if(p0.h>=18)k=addD(k,1);while(wd(k)===0||wd(k)===6)k=addD(k,1);
@@ -386,40 +381,35 @@ function drawLines(lv){
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tf=b.dataset.tf;for(const x of $('tabs').children)x.setAttribute('aria-pressed',x===b);drawChart()});
 
-/* ---------- Alpha Vantage news sentiment ---------- */
-const AK='gnb.avkey',AC='gnb.avcache.v1';let news=null;
-const lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lss=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
-const avTime=ms=>{const d=new Date(ms),z=n=>String(n).padStart(2,'0');return`${d.getUTCFullYear()}${z(d.getUTCMonth()+1)}${z(d.getUTCDate())}T${z(d.getUTCHours())}${z(d.getUTCMinutes())}`};
-function tradingKey(now){const p=ny(now);let k=keyOf(now);if(p.h>=18)k=addD(k,1);while(wd(k)===0||wd(k)===6)k=addD(k,1);return k}
-async function avNews(force){
-  const key=lsg(AK);if(!key){news=null;$('avstat').textContent='No key saved. Add your free key to see news sentiment.';renderNews();return}
-  const now=Date.now(),k=tradingKey(now);let c=null;try{c=JSON.parse(lsg(AC))}catch(e){}
-  const stale=!c||c.k!==k||(now-c.at>2*H&&now<at(k,10)&&c.at<at(k,7));
-  if(c&&c.k===k)news=c;
-  if(!stale&&!force){renderNews();return}
-  const from=avTime(at(addD(k,-1),12));
-  try{
-    const u=t=>`https://www.alphavantage.co/query?function=NEWS_SENTIMENT&${t}&time_from=${from}&sort=LATEST&limit=200&apikey=${encodeURIComponent(key)}`;
-    const [a,b]=await Promise.all([fetch(u('tickers=FOREX:USD')).then(r=>r.json()),fetch(u('topics=economy_monetary,economy_macro')).then(r=>r.json())]);
-    const msg=a.Information||a.Note||a['Error Message']||b.Information||b.Note||b['Error Message'];
-    if(msg&&!a.feed&&!b.feed)throw new Error(msg);
-    let us=0,uw=0,ms=0,mn=0;const heads=[];
-    for(const it of a.feed||[]){for(const t of it.ticker_sentiment||[])if(t.ticker==='FOREX:USD'){const w=+t.relevance_score||0;us+=w*(+t.ticker_sentiment_score||0);uw+=w}}
-    for(const it of b.feed||[]){ms+=+it.overall_sentiment_score||0;mn++;if(heads.length<6)heads.push({t:String(it.title||''),s:+it.overall_sentiment_score||0,src:String(it.source||'')})}
-    const usd=uw?us/uw:0,macro=mn?ms/mn:0;
-    news={k,at:now,usd,macro,n:(a.feed||[]).length,m:mn,gold:clamp(-usd*4,-1,1),heads};
-    lss(AC,JSON.stringify(news));$('avstat').textContent=`Updated ${fLoc.format(now)}. ${news.n} dollar articles and ${mn} economy articles since yesterday noon New York.`;
-  }catch(e){$('avstat').textContent='Alpha Vantage: '+(e.message||e)+(news?' Showing the last saved reading.':'')}
-  renderNews();
-}
+/* ---------- news sentiment (from GitHub job) ---------- */
+let news=null;
+try{localStorage.removeItem('gnb.avkey');localStorage.removeItem('gnb.avcache.v1')}catch(e){}
+async function loadNews(){try{const r=await fetch('log/news.json',{cache:'no-store'});if(r.ok){news=await r.json();renderNews()}}catch(e){}}
 function renderNews(){
-  if(!news){$('news').textContent='';$('avt').innerHTML='';return}
-  const g=news.gold,lab=g>.25?['bullish for gold','up']:g<-.25?['bearish for gold','dn']:['neutral for gold','flat'];
-  $('news').innerHTML=`News sentiment: <b class="${lab[1]}">${lab[0]}</b> (dollar ${news.usd>=0?'+':''}${news.usd.toFixed(2)}, economy ${news.macro>=0?'+':''}${news.macro.toFixed(2)}). Not part of the tested model.`;
-  $('avt').innerHTML='<tr><th>Latest economy headlines</th><th class="r">Tone</th></tr>'+news.heads.map(h=>`<tr><td style="white-space:normal">${esc(h.t)} <span class="note">· ${esc(h.src)}</span></td><td class="r ${h.s>.15?'up':h.s<-.15?'dn':'flat'}">${h.s>=0?'+':''}${h.s.toFixed(2)}</td></tr>`).join('');
+  if(!news||!news.heads){$('news').textContent='';return}
+  const g=news.score,lab=g>.15?['bullish for gold','up']:g<-.15?['bearish for gold','dn']:['neutral for gold','flat'];
+  const age=Math.round((Date.now()-Date.parse(news.updatedAt))/60e3);
+  $('news').innerHTML=`News sentiment: <b class="${lab[1]}">${lab[0]}</b> (${+news.bull||0} bullish vs ${+news.bear||0} bearish headlines, last 24 h). Not part of the tested model.`;
+  $('nsub').textContent=`Free headlines from Google News, FXStreet and Investing.com, scored by a GitHub job every hour for what they mean for gold. Updated ${age<90?age+' min':Math.round(age/60)+' h'} ago. Shown beside the model, not mixed into it, until it has a tested history.`;
+  $('avt').innerHTML='<tr><th>Headline</th><th class="r">For gold</th></tr>'+news.heads.map(h=>`<tr><td style="white-space:normal">${esc(h.t)} <span class="note">· ${esc(h.src)}</span></td><td class="r ${h.s>0?'up':h.s<0?'dn':'flat'}">${h.s>0?'Bullish':h.s<0?'Bearish':'Neutral'}</td></tr>`).join('');
 }
-$('avf').addEventListener('submit',e=>{e.preventDefault();const v=$('avk').value.trim();if(!v)return;lss(AK,v);$('avk').value='';$('avstat').textContent='Key saved. Loading news…';avNews(true)});
-$('avclear').addEventListener('click',()=>{lss(AK,null);lss(AC,null);news=null;avNews()});
+
+/* ---------- live ticks (Binance websocket) ---------- */
+const WSU=['wss://data-stream.binance.vision/stream?streams=','wss://stream.binance.com:9443/stream?streams='];
+let wsi=0,lastHdr=0;
+function upsert(arr,b){if(!arr)return;const L=arr[arr.length-1];if(L&&L.t===b.t)arr[arr.length-1]=b;else if(!L||b.t>L.t)arr.push(b)}
+function openWS(){
+  if(window.GNB_HEADLESS||typeof WebSocket==='undefined')return;
+  let ws;try{ws=new WebSocket(WSU[wsi%WSU.length]+'paxgusdt@kline_5m/paxgusdt@kline_15m/paxgusdt@kline_1h')}catch(e){return}
+  ws.onmessage=ev=>{try{const k=JSON.parse(ev.data).data.k,b={t:k.t,o:+k.o,h:+k.h,l:+k.l,c:+k.c,v:+k.v,tb:+k.V};
+    const key={'5m':'m5','15m':'m15','1h':'g'}[k.i];upsert(raw[key],b);
+    const sTf={'5m':'5m','15m':'15m','1h':'1h'}[k.i];
+    if(cs&&sTf===tf){cs.update({time:(b.t+off(b.t))/1000,open:b.o+spotOff,high:b.h+spotOff,low:b.l+spotOff,close:b.c+spotOff})}
+    if(k.i==='5m'){const n=Date.now();if(n-lastHdr>500){lastHdr=n;$('px').textContent=P(b.c);$('src').dataset.live='1'}}
+  }catch(e){}};
+  ws.onclose=()=>{wsi++;setTimeout(openWS,3000)};
+  ws.onerror=()=>{try{ws.close()}catch(e){}};
+}
 
 /* ---------- loop ---------- */
 const raw={};
@@ -434,7 +424,7 @@ async function boot(){
     await spot();rebuild();$('loadmsg').textContent='Training model on past sessions…';
     await new Promise(r=>setTimeout(r,30));train();trainedFor=report.rows;initChart();drawChart();render();readyRes(true);
     fetch('log/calls.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)){serverLog=j;renderFwd()}}).catch(()=>{});
-    setInterval(refresh,30e3);setInterval(spot,60e3);avNews();setInterval(avNews,15*60e3);
+    setInterval(refresh,30e3);setInterval(spot,60e3);loadNews();setInterval(loadNews,10*60e3);openWS();
   }catch(e){window.GNB.error=String(e&&e.message||e);readyRes(false);$('verdict').textContent='No data';$('prob').innerHTML=`<span class="err">Could not reach the Binance market-data feed (${esc(e.message||e)}). Your network or region may block it; try another network or a VPN.</span>`}
 }
 async function refresh(){

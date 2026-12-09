@@ -1,0 +1,23 @@
+name: Hourly gold news sentiment
+on:
+  schedule:
+    - cron: '50 * * * 0-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: daily-log
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/news.cjs
+      - name: Commit
+        run: |
+          git config user.name "gold-bias-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add log/news.json
+          git diff --cached --quiet || (git commit -m "Update news sentiment" && git pull --rebase -q && git push)

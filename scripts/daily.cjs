@@ -12,6 +12,7 @@ global.window = global;
 global.matchMedia = () => ({ matches: false });
 global.localStorage = { _: {}, getItem(k) { return this._[k] ?? null; }, setItem(k, v) { this._[k] = String(v); }, removeItem(k) { delete this._[k]; } };
 global.setInterval = () => 0;
+global.GNB_HEADLESS = true;
 eval(code);
 
 const LOG = path.join(root, 'log', 'calls.json');
@@ -34,6 +35,7 @@ const ymd = k => new Date(k).toISOString().slice(0, 10);
       if (F) {
         const p = G.pred(model, F.f).p;
         e = { date, p: +p.toFixed(4), call: G.verdictOf(p)[0], rule: Math.round(G.ruleScore(F.f)), price7: +F.c.toFixed(2), loggedAt: new Date(now).toISOString(), late: now > t7 + 40 * 60e3 };
+        try { const nw = JSON.parse(fs.readFileSync(path.join(root, 'log', 'news.json'), 'utf8')); e.news = nw.score; } catch (_) {}
         log.push(e);
         lines.push(`Logged ${date}: ${e.call} (${Math.round(p * 100)}%), indicators ${e.rule}${e.late ? ' [late]' : ''}`);
       } else lines.push('Not enough data for features');
