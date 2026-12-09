@@ -24,6 +24,12 @@ header h1{font-size:18px;margin:0;font-weight:600}
 .px{font-size:clamp(26px,6vw,34px);font-weight:700;letter-spacing:-.01em}
 .chg{font-weight:600}.up{color:var(--up)}.dn{color:var(--dn)}.flat{color:var(--flat)}
 .live{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--flat)}.live.on::before{background:var(--up);animation:pl 1.6s infinite}.live.slow::before{background:var(--gold)}@keyframes pl{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.live.on::before{animation:none}}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.tbar select{font:inherit;font-size:16px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;max-width:100%}
+.tbar button,.tbtn button{font:inherit;font-size:15px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tbar button[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}.tbtn{display:inline-flex;gap:4px}
+.tstat{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mut);margin-bottom:6px}#tps{color:var(--up);font-weight:600}
+#tick{height:max(440px,min(640px,68vh));position:relative}
 .ev td{white-space:normal}.imp{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
 .src{font-size:13px;color:var(--mut);flex-basis:100%}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.4vw,22px);margin-bottom:14px}
@@ -95,9 +101,19 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
   <h2>Chart</h2>
   <p class="sub" id="chsub">Live OANDA spot XAU/USD from TradingView, tick by tick. Use the Levels tabs to see the 7–10 AM windows shaded with Asian, London and previous-day levels drawn.</p>
   <div class="tabs" id="tabs" role="group" aria-label="Timeframe">
-    <button data-tf="tv" aria-pressed="true">Live spot chart</button><button data-tf="15m">Levels 15m</button><button data-tf="1h">Levels 1h</button><button data-tf="4h">Levels 4h</button>
+    <button data-tf="tick" aria-pressed="true">Live ticks</button><button data-tf="tv">TradingView + drawing</button><button data-tf="15m">Levels 15m</button><button data-tf="1h">Levels 1h</button><button data-tf="4h">Levels 4h</button>
   </div>
-  <div id="tvwrap" class="tradingview-widget-container" style="width:100%"><div class="tradingview-widget-container__widget"></div></div>
+  <div id="tickwrap">
+    <div class="tbar">
+      <label class="note" for="tsrc">Feed</label>
+      <select id="tsrc" aria-label="Price feed"><option value="auto">Auto (fastest that works)</option></select>
+      <span class="tbtn" role="group" aria-label="Candle size"><button data-c="1m" aria-pressed="true">1m</button><button data-c="5m">5m</button></span>
+      <button id="drawbtn" aria-pressed="false">Draw line</button><button id="clrbtn">Clear lines</button>
+    </div>
+    <div class="tstat"><span id="tsname">Connecting…</span><span id="tps">— ticks/s</span><span id="tba"></span></div>
+    <div id="tick"></div>
+  </div>
+  <div id="tvwrap" class="tradingview-widget-container" style="width:100%" hidden><div class="tradingview-widget-container__widget"></div></div>
   <div id="chart" hidden></div>
   <div class="key" id="ckey" hidden><span class="sw" style="background:#d9ae3c55"></span>NY 7–10 AM &nbsp; <span class="sw" style="background:#4b8bf5"></span>EMA 20 &nbsp; <span class="sw" style="background:#a35cf0"></span>EMA 50</div>
 </section>
@@ -281,7 +297,7 @@ function verdictOf(p){return p>=.58?['Bullish','up']:p<=.42?['Bearish','dn']:p>=
 function render(){
   const now=Date.now(),g=S.g,last15=S['15m'].bars.at(-1),px=last15?last15.c:g.bars.at(-1).c;
   // header
-  $('px').textContent=P(px);
+  if(!(tk.src&&Date.now()-tk.last<5000))$('px').textContent=P(px);
   const k0=keyOf(now),p0=ny(now);let ks=p0.h>=18?k0:addD(k0,-1);const st=at(ks,18),ref=S['15m'].bars.find(b=>b.t>=st)||g.bars.at(-24);
   if(ref){const ch=px-ref.o;$('chg').textContent=(ch>=0?'+':'')+money(ch)+' ('+(ch/ref.o*100).toFixed(2)+'%) today';$('chg').className='chg '+(ch>0?'up':ch<0?'dn':'flat')}
   $('src').textContent=(spotOk?`Spot-calibrated (PAXG ${spotOff>=0?'+':''}${money(spotOff)})`:'PAXG price (spot calibration unavailable)')+` · updated ${fLoc.format(now)} · live ticks, full recalculation every 30 s`;
@@ -389,8 +405,12 @@ function drawLines(lv){
   [['Asia H',lv.asiaH,'#c9a227'],['Asia L',lv.asiaL,'#c9a227'],['Yday H',lv.pdh,'#8a8d94'],['Yday L',lv.pdl,'#8a8d94'],['VWAP',lv.vwap,'#4b8bf5']].forEach(([t,v,c])=>{
     if(v!=null)plines.push(cs.createPriceLine({price:v+spotOff,color:c,lineWidth:1,lineStyle:2,axisLabelVisible:true,title:t}))});
 }
-function showTv(on){$('tvwrap').hidden=!on;$('chart').hidden=on;$('ckey').hidden=on;
-  $('chsub').textContent=on?'Live OANDA spot XAU/USD from TradingView, tick by tick. Use the Levels tabs to see the 7–10 AM windows shaded with Asian, London and previous-day levels drawn.':'Levels view: 7–10 AM sessions shaded, key levels drawn, New York time. Built from PAX Gold, which trades thinner than spot, so use the live spot chart for tick-level candles.'}
+let tvLoaded=false;
+function setView(v){
+  $('tickwrap').hidden=v!=='tick';$('tvwrap').hidden=v!=='tv';$('chart').hidden=v!=='lv';$('ckey').hidden=v!=='lv';
+  $('chsub').textContent=v==='tick'?'Every price update from a gold perpetual, drawn as it arrives, aligned to spot. Tap Draw line, then tap the chart to mark a level.':v==='tv'?'TradingView chart (OANDA spot, free feed about once a second) with its full drawing toolbar on the left.':'Levels view: 7–10 AM sessions shaded, key levels drawn, New York time. Built from PAX Gold hourly data.';
+  if(v==='tv'&&!tvLoaded){tvLoaded=true;loadTv()}
+}
 function loadTv(){
   if(window.GNB_HEADLESS)return;const dark=matchMedia('(prefers-color-scheme: dark)').matches,sc=document.createElement('script');
   sc.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';sc.async=true;
@@ -398,8 +418,86 @@ function loadTv(){
   $('tvwrap').style.minHeight=hh+'px';$('tvwrap').appendChild(sc);
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('tabs').children)x.setAttribute('aria-pressed',x===b);
-  if(b.dataset.tf==='tv'){tf='tv';showTv(true);return}tf=b.dataset.tf;showTv(false);drawChart()});
-loadTv();
+  const v=b.dataset.tf;if(v==='tick'||v==='tv'){tf='tv';setView(v);return}tf=v;setView('lv');drawChart()});
+
+/* ---------- tick feed: race several free gold perpetual streams ---------- */
+const TS={
+  bnf:{name:'Binance Futures XAUUSDT perp',ws:'wss://fstream.binance.com/stream?streams=xauusdt@bookTicker',
+    parse:m=>m.data&&m.data.b?[+m.data.b,+m.data.a]:null,
+    hist:async i=>(await (await fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT&interval=${i}&limit=500`)).json()).map(a=>({t:+a[0],o:+a[1],h:+a[2],l:+a[3],c:+a[4]}))},
+  byb:{name:'Bybit XAUTUSDT perp',ws:'wss://stream.bybit.com/v5/public/linear',sub:{op:'subscribe',args:['orderbook.1.XAUTUSDT']},ping:{op:'ping'},
+    parse:m=>m.data&&m.topic?[m.data.b&&m.data.b[0]?+m.data.b[0][0]:null,m.data.a&&m.data.a[0]?+m.data.a[0][0]:null]:null,
+    hist:async i=>(await (await fetch(`https://api.bybit.com/v5/market/kline?category=linear&symbol=XAUTUSDT&interval=${i==='1m'?1:5}&limit=500`)).json()).result.list.map(a=>({t:+a[0],o:+a[1],h:+a[2],l:+a[3],c:+a[4]})).reverse()},
+  bnt:{name:'Binance Futures XAUTUSDT perp',ws:'wss://fstream.binance.com/stream?streams=xautusdt@bookTicker',
+    parse:m=>m.data&&m.data.b?[+m.data.b,+m.data.a]:null,
+    hist:async i=>(await (await fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=XAUTUSDT&interval=${i}&limit=500`)).json()).map(a=>({t:+a[0],o:+a[1],h:+a[2],l:+a[3],c:+a[4]}))},
+  hl:{name:'Hyperliquid PAXG perp',ws:'wss://api.hyperliquid.xyz/ws',sub:{method:'subscribe',subscription:{type:'bbo',coin:'PAXG'}},ping:{method:'ping'},
+    parse:m=>m.channel==='bbo'&&m.data&&m.data.bbo?[m.data.bbo[0]?+m.data.bbo[0].px:null,m.data.bbo[1]?+m.data.bbo[1].px:null]:null,
+    hist:async i=>{const n=Date.now(),ms=i==='1m'?60e3:3e5;return(await (await fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'candleSnapshot',req:{coin:'PAXG',interval:i,startTime:n-500*ms,endTime:n}})})).json()).map(a=>({t:+a.t,o:+a.o,h:+a.h,l:+a.l,c:+a.c}))}},
+  bns:{name:'Binance spot PAXG/USDT',ws:'wss://data-stream.binance.vision/stream?streams=paxgusdt@bookTicker',
+    parse:m=>m.data&&m.data.b?[+m.data.b,+m.data.a]:null,
+    hist:async i=>(await kl('PAXGUSDT',i,500)).map(b=>({t:b.t,o:b.o,h:b.h,l:b.l,c:b.c}))}
+};
+const ORDER=['bnf','bnt','byb','hl','bns'];
+for(const k of ORDER){const o=document.createElement('option');o.value=k;o.textContent=TS[k].name;$('tsrc').appendChild(o)}
+let tk={src:null,ws:null,bid:null,ask:null,mid:null,off:null,times:[],last:0,bars:{'1m':[],'5m':[]},c:'1m',dirty:false,fails:0},lc=null,lser=null,ulines=[],drawMode=false;
+const UL='gnb.lines.v1';
+function tickChart(){
+  if(!window.LightweightCharts||lc)return;const dark=matchMedia('(prefers-color-scheme: dark)').matches,ink=dark?'#9a9ca3':'#62656c',ln=dark?'#24252a':'#ecebe5';
+  lc=LightweightCharts.createChart($('tick'),{autoSize:true,layout:{background:{color:'transparent'},textColor:ink,fontFamily:'IBM Plex Sans'},grid:{vertLines:{color:ln},horzLines:{color:ln}},
+    timeScale:{timeVisible:true,secondsVisible:false,borderColor:ln,rightOffset:6},rightPriceScale:{borderColor:ln},localization:{priceFormatter:x=>x.toFixed(2)}});
+  lser=lc.addCandlestickSeries({upColor:'#2fb67c',downColor:'#e5544a',wickUpColor:'#2fb67c',wickDownColor:'#e5544a',borderVisible:false});
+  lc.subscribeClick(p=>{if(!drawMode||!p.point)return;const pr=lser.coordinateToPrice(p.point.y);if(pr==null)return;addLine(pr,true);drawMode=false;$('drawbtn').setAttribute('aria-pressed','false')});
+  try{(JSON.parse(localStorage.getItem(UL))||[]).forEach(v=>addLine(v,false))}catch(e){}
+}
+function addLine(v,save){ulines.push({v,l:lser.createPriceLine({price:v,color:'#d9ae3c',lineWidth:2,lineStyle:0,axisLabelVisible:true,title:''})});if(save)lss2()}
+function lss2(){try{localStorage.setItem(UL,JSON.stringify(ulines.map(x=>x.v)))}catch(e){}}
+$('drawbtn').addEventListener('click',()=>{drawMode=!drawMode;$('drawbtn').setAttribute('aria-pressed',drawMode)});
+$('clrbtn').addEventListener('click',()=>{ulines.forEach(x=>lser&&lser.removePriceLine(x.l));ulines=[];lss2()});
+$('tickwrap').querySelector('.tbtn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);tk.c=b.dataset.c;tickFull()});
+const disp=x=>x+(tk.off||0);
+function tickFull(){if(!lser)return;const B=tk.bars[tk.c],tt=t=>(t+off(t))/1000;lser.setData(B.map(b=>({time:tt(b.t),open:disp(b.o),high:disp(b.h),low:disp(b.l),close:disp(b.c)})))}
+async function tickHist(k){for(const i of ['1m','5m']){try{tk.bars[i]=(await TS[k].hist(i)).filter(b=>isFinite(b.c)).sort((a,b)=>a.t-b.t)}catch(e){tk.bars[i]=[]}}tickFull()}
+function onTick(b,a){
+  if(b!=null)tk.bid=b;if(a!=null)tk.ask=a;if(tk.bid==null||tk.ask==null)return;
+  const m=(tk.bid+tk.ask)/2,n=Date.now();tk.mid=m;if(tk.off==null&&lastSpot!=null)alignTick(lastSpot);tk.times.push(n);tk.last=n;pxLast=n;
+  for(const [i,ms] of [['1m',60e3],['5m',3e5]]){const B=tk.bars[i],t=Math.floor(n/ms)*ms,L=B[B.length-1];
+    if(L&&L.t===t){L.c=m;if(m>L.h)L.h=m;if(m<L.l)L.l=m}else if(!L||t>L.t)B.push({t,o:L?L.c:m,h:m,l:m,c:m})}
+  if(!tk.dirty){tk.dirty=true;requestAnimationFrame(paint)}
+}
+function paint(){tk.dirty=false;if(tk.mid==null)return;$('px').textContent=money(disp(tk.mid));
+  if(lser){const B=tk.bars[tk.c],L=B[B.length-1];if(L)lser.update({time:(L.t+off(L.t))/1000,open:disp(L.o),high:disp(L.h),low:disp(L.l),close:disp(L.c)})}}
+setInterval(()=>{const n=Date.now();tk.times=tk.times.filter(t=>n-t<1000);
+  if(tk.src){$('tps').textContent=`${tk.times.length} ticks/s`;$('tba').textContent=tk.bid!=null?`Bid ${money(disp(tk.bid))} · Ask ${money(disp(tk.ask))} · last update ${n-tk.last} ms ago`:''}},250);
+function connect(k,onFirst){
+  let ws,got=false,pi=null;try{ws=new WebSocket(TS[k].ws)}catch(e){return null}
+  ws.onopen=()=>{if(TS[k].sub)ws.send(JSON.stringify(TS[k].sub));if(TS[k].ping)pi=setInterval(()=>{try{ws.send(typeof TS[k].ping==='string'?TS[k].ping:JSON.stringify(TS[k].ping))}catch(e){}},20000)};
+  ws.onmessage=ev=>{if(ev.data==='pong')return;let m;try{m=JSON.parse(ev.data)}catch(e){return}const r=TS[k].parse(m);if(!r)return;if(!got){got=true;onFirst&&onFirst(k,ws)}if(tk.src===k&&tk.ws===ws)onTick(r[0],r[1])};
+  ws.onclose=()=>{clearInterval(pi);if(tk.src===k&&tk.ws===ws){tk.ws=null;tk.fails++;setTimeout(()=>tk.fails>3?race():use(k),2000)}};
+  ws.onerror=()=>{try{ws.close()}catch(e){}};
+  return ws;
+}
+function use(k,ws){
+  if(tk.ws&&tk.ws!==ws)try{tk.ws.onclose=null;tk.ws.close()}catch(e){}
+  const changed=tk.src!==k;tk.src=k;tk.bid=tk.ask=null;$('tsname').textContent=TS[k].name+(spotOk?' · aligned to spot':'');
+  if(ws){tk.ws=ws}else{tk.ws=connect(k,null)}
+  if(changed){tk.off=null;tickHist(k)}
+}
+function race(){
+  tk.fails=0;const want=(()=>{try{return localStorage.getItem('gnb.src')}catch(e){return null}})();
+  if(want&&TS[want]){$('tsrc').value=want;use(want);return}
+  $('tsname').textContent='Finding the fastest feed…';const ok={},socks={};let done=false;
+  const pick=()=>{if(done)return;const k=ORDER.find(x=>ok[x]);if(!k)return;done=true;for(const x of ORDER)if(x!==k&&socks[x])try{socks[x].onclose=null;socks[x].close()}catch(e){}use(k,socks[k])};
+  for(const k of ORDER)socks[k]=connect(k,kk=>{ok[kk]=true;if(kk===ORDER.find(x=>socks[x]))pick()});
+  setTimeout(pick,3000);setTimeout(()=>{if(!done)pick()},8000);
+}
+$('tsrc').addEventListener('change',()=>{const v=$('tsrc').value;try{v==='auto'?localStorage.removeItem('gnb.src'):localStorage.setItem('gnb.src',v)}catch(e){}if(v==='auto')race();else use(v)});
+let lastSpot=null;
+function alignTick(spotPx){ // spot-aligned offset, smoothed so candles don't jump
+  if(isFinite(spotPx))lastSpot=spotPx;if(tk.mid==null||!isFinite(spotPx))return;const o=spotPx-tk.mid;if(Math.abs(o)>tk.mid*.02)return;
+  const prev=tk.off;tk.off=prev==null?o:prev*.7+o*.3;if(prev==null||Math.abs(tk.off-prev)>.25)tickFull();
+}
+function startTicks(){if(window.GNB_HEADLESS||typeof WebSocket==='undefined')return;tickChart();race()}
 
 /* ---------- news sentiment (from GitHub job) ---------- */
 let news=null;
@@ -456,7 +554,7 @@ function tradingKey(now){const p=ny(now);let k=keyOf(now);if(p.h>=18)k=addD(k,1)
 /* ---------- live ticks (Binance websocket) ---------- */
 const WSU=['wss://data-stream.binance.vision/stream?streams=','wss://stream.binance.com:9443/stream?streams='];
 let wsi=0,lastHdr=0,wsLast=0,pxLast=0,polling=false;
-function tickPx(c){pxLast=Date.now();if(pxLast-lastHdr>400){lastHdr=pxLast;$('px').textContent=P(c)}}
+function tickPx(c){if(tk.src&&Date.now()-tk.last<5000)return;pxLast=Date.now();if(pxLast-lastHdr>400){lastHdr=pxLast;$('px').textContent=P(c)}}
 const TFMS={'1m':60e3,'5m':M5,'15m':M15,'1h':H};
 async function poll(){ // fallback when the stream is blocked: last price every 2 s
   if(Date.now()-wsLast<5000){polling=false;return}
@@ -469,7 +567,7 @@ async function poll(){ // fallback when the stream is blocked: last price every 
   }catch(e){}
 }
 function liveBadge(){const el=$('live'),age=Date.now()-pxLast;
-  if(age<6000){el.className='live on';el.textContent=Date.now()-wsLast<5000?'Live':'Live (2 s updates)'}
+  if(age<6000){el.className='live on';el.textContent=tk.src&&Date.now()-tk.last<3000?'Live ticks':Date.now()-wsLast<5000?'Live':'Live (2 s updates)'}
   else if(age<60000){el.className='live slow';el.textContent='Delayed'}else{el.className='live';el.textContent='Reconnecting'}}
 
 function upsert(arr,b){if(!arr)return;const L=arr[arr.length-1];if(L&&L.t===b.t)arr[arr.length-1]=b;else if(!L||b.t>L.t)arr.push(b)}
@@ -488,7 +586,7 @@ function openWS(){
 
 /* ---------- loop ---------- */
 const raw={};
-async function spot(){try{const r=await fetch('https://api.gold-api.com/price/XAU');const j=await r.json();const last=raw.g.at(-1).c,o=+j.price-last;if(isFinite(o)&&Math.abs(o)<last*.02){spotOff=o;spotOk=true}}catch(e){}}
+async function spot(){try{const r=await fetch('https://api.gold-api.com/price/XAU');const j=await r.json();alignTick(+j.price);const last=raw.g.at(-1).c,o=+j.price-last;if(isFinite(o)&&Math.abs(o)<last*.02){spotOff=o;spotOk=true}}catch(e){}}
 function rebuild(){S.g=prep(raw.g,H);S.e=prep(raw.e,H);S.b=prep(raw.b,H);S['4h']=prep(to4h(raw.g),4*H);S['15m']=prep(raw.m15,M15);S['5m']=prep(raw.m5,M5);S['1m']=prep(raw.m1,60e3)}
 let trainedFor=0;
 async function boot(){
@@ -499,7 +597,7 @@ async function boot(){
     await spot();rebuild();$('loadmsg').textContent='Training model on past sessions…';
     await new Promise(r=>setTimeout(r,30));train();trainedFor=report.rows;initChart();drawChart();render();readyRes(true);
     fetch('log/calls.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)){serverLog=j;renderFwd()}}).catch(()=>{});
-    setInterval(refresh,30e3);setInterval(spot,60e3);loadNews();setInterval(loadNews,10*60e3);openWS();setInterval(poll,2000);setInterval(liveBadge,1000);loadCal();setInterval(loadCal,15*60e3);setInterval(renderCal,60e3);
+    setInterval(refresh,30e3);setInterval(spot,60e3);loadNews();setInterval(loadNews,10*60e3);openWS();setInterval(poll,2000);startTicks();setInterval(liveBadge,1000);loadCal();setInterval(loadCal,15*60e3);setInterval(renderCal,60e3);
   }catch(e){window.GNB.error=String(e&&e.message||e);readyRes(false);$('verdict').textContent='No data';$('prob').innerHTML=`<span class="err">Could not reach the Binance market-data feed (${esc(e.message||e)}). Your network or region may block it; try another network or a VPN.</span>`}
 }
 async function refresh(){
