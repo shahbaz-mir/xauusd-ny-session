@@ -37,6 +37,12 @@ header h1{font-size:18px;margin:0;font-weight:600}
 .tvtf button[aria-pressed=true]{background:var(--line);font-weight:600}.tvb{border:1px solid var(--line)}
 .tvfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mut);padding:8px 2px 0}.tvfoot a{color:var(--mut)}
 #tvbox:fullscreen{background:var(--bg);padding:10px;overflow:auto}
+.viewbar{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap}
+.viewbar button,.shbtn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.viewbar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2.sh{display:flex;justify-content:space-between;align-items:center;gap:10px}.shbtn{min-height:36px;font-weight:500;flex:none}
+.card.collapsed{padding-bottom:12px}.card.collapsed>:not(.sh){display:none}
+footer.minimal p+p{display:none}
 .ev td{white-space:normal}.imp{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
 .src{font-size:13px;color:var(--mut);flex-basis:100%}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.4vw,22px);margin-bottom:14px}
@@ -85,6 +91,7 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
   <h1>Gold · XAU/USD</h1>
   <span class="px" id="px">—</span><span class="chg" id="chg"></span><span class="live" id="live">Connecting</span>
   <div class="src" id="src">Connecting to price feed…</div>
+  <div class="viewbar"><button id="minbtn" aria-pressed="false">Minimal view</button><button id="allbtn">Show all sections</button></div>
 </header>
 
 <section class="card hero" id="hero">
@@ -150,7 +157,7 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
   </div>
 </section>
 
-<section class="card">
+<section class="card" id="chartsec" data-core="1">
   <h2>Chart</h2>
   <p class="sub" id="chsub">Live OANDA spot XAU/USD from TradingView, tick by tick. Use the Levels tabs to see the 7–10 AM windows shaded with Asian, London and previous-day levels drawn.</p>
   <div class="tabs" id="tabs" role="group" aria-label="Timeframe">
@@ -863,6 +870,34 @@ let readyRes;
 window.GNB={ready:new Promise(r=>readyRes=r),S,ictAt,ictReport:()=>ictRep,ictModel:()=>ictModel,ictModelReport:()=>ictMRep,feats,pred,outcome,ruleScore,at,keyOf,addD,wd,verdictOf,model:()=>model,report:()=>report};
 boot();
 }
+</script>
+<script>
+/* hide / show sections, remembered on this device */
+(function(){
+  const K='gnb.view.v1';let st={min:false,col:{}};
+  try{Object.assign(st,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+  const secs=[...document.querySelectorAll('section.card')],foot=document.querySelector('footer');
+  const slug=t=>'sec-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  secs.forEach(s=>{
+    if(s.id==='hero')return;
+    const h=[...s.children].find(c=>c.tagName==='H2');if(!h)return;
+    if(!s.id)s.id=slug(h.textContent);
+    h.classList.add('sh');const b=document.createElement('button');b.type='button';b.className='shbtn';h.appendChild(b);
+    b.addEventListener('click',()=>{st.col[s.id]=!st.col[s.id];save();apply()});
+    s._btn=b;
+  });
+  function apply(){
+    secs.forEach(s=>{const c=!!st.col[s.id];s.classList.toggle('collapsed',c);if(s._btn){s._btn.textContent=c?'Show':'Hide';s._btn.setAttribute('aria-expanded',!c)}
+      s.hidden=st.min&&s.id!=='hero'&&s.dataset.core!=='1'});
+    document.querySelectorAll('.grid2').forEach(g=>{if(g.closest('section'))return;g.hidden=[...g.children].every(c=>c.hidden)});
+    if(foot)foot.classList.toggle('minimal',st.min);
+    document.getElementById('minbtn').setAttribute('aria-pressed',st.min);
+  }
+  document.getElementById('minbtn').addEventListener('click',()=>{st.min=!st.min;save();apply()});
+  document.getElementById('allbtn').addEventListener('click',()=>{st.min=false;st.col={};save();apply()});
+  apply();
+})();
 </script>
 </body>
 </html>
