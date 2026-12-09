@@ -2,6 +2,7 @@
 //  - COMEX gold positioning: CFTC Commitments of Traders (disaggregated, futures only), weekly, public Socrata API.
 //  - Gold options: CBOE delayed (15 min) GLD option chain, public JSON. Open interest and gamma per strike are
 //    turned into call wall, put wall, max pain and a gamma flip, then converted to XAU/USD with the GLD/XAU ratio.
+//    If CBOE refuses (it blocks some servers), a free Tradier developer token in the TRADIER_TOKEN secret is used instead.
 //  - Retail positioning: Myfxbook community outlook, only if MYFXBOOK_EMAIL and MYFXBOOK_PASSWORD secrets are set
 //    (Myfxbook's API needs an account; it is skipped otherwise).
 // Each source is independent: one failing leaves the others and keeps the last good copy.
@@ -36,10 +37,47 @@ async function cot() {
   return `COT ${rows.length} weeks, latest ${rows.at(-1).d}`;
 }
 
-async function options() {
+// CBOE public delayed chain (no key). Returns GLD price and rows {exp, cp, k, oi, g, iv}.
+async function cboeChain(today) {
   const j = await getJSON('https://cdn.cboe.com/api/global/delayed_quotes/options/GLD.json');
-  const d = j.data || {}, S = +(d.current_price || d.close), list = d.options || [];
+  const d = j.data || {}, S = +(d.current_price || d.close), list = d.options || [], rows = [];
   if (!(S > 0) || !list.length) throw new Error('no chain');
+  for (const o of list) {
+    const m = /^([A-Z]+)(\d{6})([CP])(\d{8})$/.exec(o.option || '');
+    if (!m) continue;
+    const exp = `20${m[2].slice(0, 2)}-${m[2].slice(2, 4)}-${m[2].slice(4, 6)}`;
+    if (exp >= today) rows.push({ exp, cp: m[3], k: +m[4] / 1000, oi: +o.open_interest || 0, g: +o.gamma || 0, iv: +o.iv || 0 });
+  }
+  return { S, rows, src: 'CBOE delayed GLD option chain (15 min delay)' };
+}
+// Tradier API (free developer account, token in the TRADIER_TOKEN secret): used when CBOE refuses the download.
+async function tradierChain(today) {
+  const tok = process.env.TRADIER_TOKEN;
+  if (!tok) throw new Error('no TRADIER_TOKEN secret');
+  const base = process.env.TRADIER_BASE || 'https://sandbox.tradier.com/v1', h = { headers: { ...UA, authorization: 'Bearer ' + tok } };
+  const q = await getJSON(base + '/markets/quotes?symbols=GLD', h), qq = q.quotes && q.quotes.quote, S = +(qq && (qq.last || qq.close || qq.prevclose));
+  if (!(S > 0)) throw new Error('no GLD quote');
+  const ex = await getJSON(base + '/markets/options/expirations?symbol=GLD', h);
+  const lim = new Date(Date.parse(today) + 31 * 864e5).toISOString().slice(0, 10);
+  const exps = [].concat((ex.expirations && ex.expirations.date) || []).filter(d => d >= today && d <= lim);
+  const rows = [];
+  for (const e of exps) {
+    const c = await getJSON(`${base}/markets/options/chains?symbol=GLD&expiration=${e}&greeks=true`, h);
+    for (const o of [].concat((c.options && c.options.option) || [])) {
+      const g = o.greeks || {};
+      rows.push({ exp: o.expiration_date || e, cp: o.option_type === 'call' ? 'C' : 'P', k: +o.strike, oi: +o.open_interest || 0, g: +g.gamma || 0, iv: +(g.mid_iv || g.smv_vol) || 0 });
+    }
+  }
+  if (!rows.length) throw new Error('empty chain');
+  return { S, rows, src: 'Tradier GLD option chain' };
+}
+
+async function options() {
+  const today = new Date().toISOString().slice(0, 10);
+  let ch, why = [];
+  for (const f of [cboeChain, tradierChain]) { try { ch = await f(today); break; } catch (e) { why.push(`${f === cboeChain ? 'CBOE' : 'Tradier'}: ${e.message || e}`); } }
+  if (!ch) throw new Error(why.join('; '));
+  const { S, rows } = ch, list = rows;
   const sp = await getJSON('https://api.gold-api.com/price/XAU');
   const xau = +sp.price;
   if (!(xau > 0)) throw new Error('no XAU spot');
@@ -47,15 +85,7 @@ async function options() {
   const et = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: 'numeric', weekday: 'short', hourCycle: 'h23' }).formatToParts(new Date());
   const pt = n => (et.find(x => x.type === n) || {}).value, mins = +pt('hour') * 60 + +pt('minute');
   const open = !['Sat', 'Sun'].includes(pt('weekday')) && mins >= 575 && mins <= 955;
-  const ratio = open || !(prev.options && prev.options.ratio) ? xau / S : prev.options.ratio, today = new Date().toISOString().slice(0, 10);
-  const rows = [];
-  for (const o of list) {
-    const m = /^([A-Z]+)(\d{6})([CP])(\d{8})$/.exec(o.option || '');
-    if (!m) continue;
-    const exp = `20${m[2].slice(0, 2)}-${m[2].slice(2, 4)}-${m[2].slice(4, 6)}`;
-    if (exp < today) continue;
-    rows.push({ exp, cp: m[3], k: +m[4] / 1000, oi: +o.open_interest || 0, g: +o.gamma || 0, iv: +o.iv || 0 });
-  }
+  const ratio = open || !(prev.options && prev.options.ratio) ? xau / S : prev.options.ratio;
   const exps = [...new Set(rows.map(r => r.exp))].sort();
   if (!exps.length) throw new Error('no live expiries');
   const lim = new Date(Date.parse(today) + 31 * 864e5).toISOString().slice(0, 10);
@@ -73,11 +103,11 @@ async function options() {
   if (!ks.length) throw new Error('no strikes near price');
   const callWall = ks.reduce((a, b) => b.coi > a.coi ? b : a), putWall = ks.reduce((a, b) => b.poi > a.poi ? b : a);
   // max pain for the nearest expiry: strike where option holders lose the most
-  const e0 = exps[0], ch = rows.filter(r => r.exp === e0), strikes = [...new Set(ch.map(r => r.k))].sort((a, b) => a - b);
+  const e0 = exps[0], ch0 = rows.filter(r => r.exp === e0), strikes = [...new Set(ch0.map(r => r.k))].sort((a, b) => a - b);
   let mp = null, best = Infinity;
   for (const x of strikes) {
     let pay = 0;
-    for (const r of ch) pay += r.oi * (r.cp === 'C' ? Math.max(x - r.k, 0) : Math.max(r.k - x, 0));
+    for (const r of ch0) pay += r.oi * (r.cp === 'C' ? Math.max(x - r.k, 0) : Math.max(r.k - x, 0));
     if (pay < best) { best = pay; mp = x; }
   }
   // gamma flip: the price where dealers' total gamma changes sign, re-pricing every contract's gamma
@@ -106,7 +136,7 @@ async function options() {
     totCallOI: ks.reduce((t, s) => t + s.coi, 0), totPutOI: ks.reduce((t, s) => t + s.poi, 0),
     strikes: ks.map(s => ({ k: s.k, x: X(s.k), coi: s.coi, poi: s.poi, gm: +(s.gex / 1e6).toFixed(2) })),
   };
-  out.options = { src: 'CBOE delayed GLD option chain (15 min delay), converted to XAU/USD by the GLD/XAU ratio', ...lv };
+  out.options = { src: ch.src + ', converted to XAU/USD by the GLD/XAU ratio', ...lv };
   // one snapshot per day, so a backtest becomes possible once enough days are logged
   const snap = { d: today, asof, callWall: lv.callWall, putWall: lv.putWall, maxPain: lv.maxPain, flip: lv.flip, netGammaM: lv.netGammaM, ratio: lv.ratio };
   out.optHist = out.optHist.filter(s => s.d !== today).concat(snap).slice(-400);

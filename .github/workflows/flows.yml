@@ -21,6 +21,7 @@ jobs:
         env:
           MYFXBOOK_EMAIL: ${{ secrets.MYFXBOOK_EMAIL }}
           MYFXBOOK_PASSWORD: ${{ secrets.MYFXBOOK_PASSWORD }}
+          TRADIER_TOKEN: ${{ secrets.TRADIER_TOKEN }}
       - name: Commit
         run: |
           git config user.name "gold-bias-bot"
