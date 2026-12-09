@@ -159,7 +159,7 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
 
 <section class="card" id="liq">
   <h2>Liquidity map</h2>
-  <p class="sub" id="liqsub">Buy-side (blue, above) and sell-side (red, below) liquidity marked on 1h, 15m and 5m: previous day and week highs/lows, Asian and London ranges, swing highs/lows, equal highs/lows, unfilled FVGs, plus reference levels (VWAP, midnight open, volume node, $50 round numbers). Grey dotted = already swept or run.</p>
+  <p class="sub" id="liqsub">Buy-side (blue, above) and sell-side (red, below) liquidity marked on 1h, 15m and 5m: previous day and week highs/lows, Asian and London ranges, swing highs/lows, equal highs/lows, unfilled FVGs, plus reference levels (VWAP, midnight open, volume node, $50 round numbers). The chart shows only the draw on liquidity: the untaken pool price is most likely drawn to.</p>
   <div class="tbar"><span class="tbtn" id="liqtf" role="group" aria-label="Candles"><button data-t="5m" aria-pressed="false">5m</button><button data-t="15m" aria-pressed="true">15m</button><button data-t="1h" aria-pressed="false">1h</button></span>
     <span class="tbtn" id="liqlv" role="group" aria-label="Levels"><button data-l="all" aria-pressed="true">All levels</button><button data-l="1h" aria-pressed="false">1h</button><button data-l="15m" aria-pressed="false">15m</button><button data-l="5m" aria-pressed="false">5m</button></span></div>
   <div id="liqchart" style="height:min(480px,62vh);min-height:320px;position:relative"></div>
@@ -641,14 +641,24 @@ function renderLiq(){
     .concat(R.map(([n,p])=>({n,p,cls:'',st:'Reference'})),QL.fv.filter(g=>Math.abs(g.ce-c)<=3*a&&(liqLvF==='all'||liqLvF==='15m')).map(g=>({n:`15m ${g.d>0?'bullish':'bearish'} FVG midpoint`,p:g.ce,cls:g.d>0?'up':'dn',st:'Unfilled'})))
     .concat([{n:'Now',p:c,now:1,st:''}]).sort((x,y)=>y.p-x.p);
   $('liqtab').innerHTML='<tr><th>Level</th><th class="r">Price</th><th>Status</th></tr>'+rows.map(r=>`<tr class="${r.now?'now':''}"><td class="${r.cls||''}">${esc(r.n)}</td><td class="r">${P(r.p)}</td><td class="note">${esc(r.st)}</td></tr>`).join('');
-  const up=L.filter(l=>!l.taken&&l.side>0&&l.p>c).sort((x,y)=>x.p-y.p)[0],dn=L.filter(l=>!l.taken&&l.side<0&&l.p<c).sort((x,y)=>y.p-x.p)[0];
-  $('liqnear').innerHTML=`Nearest buy-side liquidity: <b class="up">${up?P(up.p)+' ('+up.tf+' '+up.kind.toLowerCase()+')':'none within range'}</b>. Nearest sell-side: <b class="dn">${dn?P(dn.p)+' ('+dn.tf+' '+dn.kind.toLowerCase()+')':'none within range'}</b>.`;
   // stats
   const Rp=liqRep,pc=x=>isFinite(x)?Math.round(x*100)+'%':'—';
   if(Rp&&Rp.n){$('liqbtsub').textContent=`Walk-forward on ${Rp.n} sessions (about ${Math.round(Rp.rows/21)} months of 15-minute history): each day predicted only from days before it. The last three use the same ${Rp.same} days.`;
     $('liqstats').innerHTML=[[pc(Rp.acc),`Liquidity model, all ${Rp.n} days`],[pc(Rp.cacc),`Liquidity model, ${Rp.conf} confident days`],[pc(Rp.sl),'Liquidity model, same days'],[pc(Rp.si),'ICT model, same days'],[pc(Rp.sm),'Main model, same days'],[pc(Rp.base),'Always pick the common side']]
       .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('')}
-  drawLiq(QL,L);
+  const pq=liqModel?pred(liqModel,Q.x).p:null,DL=dolOf(QL,c,pq);
+  $('liqnear').innerHTML=DL.show.length?DL.show.map(l=>`Draw on liquidity ${l.side>0?'▲':'▼'} <b class="${l.side>0?'up':'dn'}">${esc(dolName(l))} ${P(l.p)}</b>`).join(' · ')+(DL.pr?'':DL.show.length>1?' (no lean from the liquidity model, so both sides are shown)':` (no untaken ${DL.up?'sell':'buy'}-side pool within range)`):'No untaken liquidity pool within range.';
+  drawLiq(QL,DL);
+}
+const DOLN={'Previous day high':'Previous Day High (PDH)','Previous day low':'Previous Day Low (PDL)','Previous week high':'Previous Week High (PWH)','Previous week low':'Previous Week Low (PWL)',
+'Asian high':'Asian High','Asian low':'Asian Low','London high (2–5 AM)':'London High','London low (2–5 AM)':'London Low'};
+function dolName(l){return l.key?DOLN[l.kind]||l.kind:l.eq?`${l.tf} ${l.side>0?'Equal Highs (EQH)':'Equal Lows (EQL)'}`:`${l.tf} ${l.side>0?'Swing High':'Swing Low'}`}
+function dolOf(QL,c,p){ // draw on liquidity: nearest untaken strong pool (key level or equal highs/lows) on each side, else nearest swing
+  const a=QL.a,ok=l=>!l.taken&&(liqLvF==='all'||l.tf===liqLvF)&&Math.abs(l.p-c)<=3*a;
+  const pick=sd=>{const cs=QL.lv.filter(l=>ok(l)&&l.side===sd&&(sd>0?l.p>c:l.p<c)).sort((x,y)=>Math.abs(x.p-c)-Math.abs(y.p-c));return cs.find(l=>l.key||l.eq)||cs[0]||null};
+  const up=pick(1),dn=pick(-1);let pr=null;
+  if(p!=null&&p>=.53)pr=up;else if(p!=null&&p<=.47)pr=dn;
+  return{up,dn,pr,show:pr?[pr]:[up,dn].filter(Boolean)};
 }
 function drawLiq(QL,L){
   if(!window.LightweightCharts||!$('liqchart'))return;
@@ -657,10 +667,9 @@ function drawLiq(QL,L){
     liqCS=liqChart.addCandlestickSeries({upColor:'#2fb67c',downColor:'#e5544a',wickUpColor:'#2fb67c',wickDownColor:'#e5544a',borderVisible:false})}
   const sr=liqTF==='1h'?S.g:liqTF==='5m'?S.m5l:S.l15,show={'5m':288,'15m':192,'1h':120}[liqTF],B=sr.bars.slice(-show);
   liqCS.setData(B.map(b=>({time:(b.t+off(b.t))/1000,open:b.o+spotOff,high:b.h+spotOff,low:b.l+spotOff,close:b.c+spotOff})));
-  const sig=liqTF+liqLvF+L.map(l=>l.p.toFixed(1)+(l.taken?1:0)).join(',')+Math.round(spotOff);
+  const sig=liqTF+liqLvF+L.show.map(l=>l.p.toFixed(1)).join(',')+Math.round(spotOff);
   if(sig!==liqSig){liqLines.forEach(x=>liqCS.removePriceLine(x));liqLines=[];liqSig=sig;
-    L.forEach(l=>liqLines.push(liqCS.createPriceLine({price:l.p+spotOff,color:l.taken?'#8a8d94':l.side>0?'#2f8cf0':'#e5544a',lineWidth:l.key||l.eq?2:1,lineStyle:l.taken?1:l.key||l.eq?0:2,axisLabelVisible:!!(l.key||l.eq),title:(l.taken?'swept ':'')+l.tf+' '+(l.key?l.kind.replace(/Previous day/,'PD').replace(/Previous week/,'PW').replace(/ \(2–5 AM\)/,''):l.eq?(l.side>0?'EQH':'EQL'):l.side>0?'SH':'SL')})));
-    QL.ref.forEach(([n,p])=>{if(p!=null&&Math.abs(p-QL.c)<=3*QL.a)liqLines.push(liqCS.createPriceLine({price:p+spotOff,color:'#d9ae3c',lineWidth:1,lineStyle:3,axisLabelVisible:false,title:n.replace(/ \(from 6 PM\)/,'').replace("Yesterday's highest-volume hour",'Vol node')}))})}
+    L.show.forEach(l=>liqLines.push(liqCS.createPriceLine({price:l.p+spotOff,color:l.side>0?'#2f8cf0':'#e5544a',lineWidth:3,lineStyle:0,axisLabelVisible:true,title:`DOL ${l.side>0?'▲':'▼'} ${dolName(l)} ${P(l.p)}`})))}
 }
 function liqUI(){
   document.querySelectorAll('#liqtf button').forEach(b=>b.addEventListener('click',()=>{liqTF=b.dataset.t;document.querySelectorAll('#liqtf button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLiq()}));
