@@ -157,6 +157,31 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
   </div>
 </section>
 
+<section class="card" id="liq">
+  <h2>Liquidity map</h2>
+  <p class="sub" id="liqsub">Buy-side (blue, above) and sell-side (red, below) liquidity marked on 1h, 15m and 5m: previous day and week highs/lows, Asian and London ranges, swing highs/lows, equal highs/lows, unfilled FVGs, plus reference levels (VWAP, midnight open, volume node, $50 round numbers). Grey dotted = already swept or run.</p>
+  <div class="tbar"><span class="tbtn" id="liqtf" role="group" aria-label="Candles"><button data-t="5m" aria-pressed="false">5m</button><button data-t="15m" aria-pressed="true">15m</button><button data-t="1h" aria-pressed="false">1h</button></span>
+    <span class="tbtn" id="liqlv" role="group" aria-label="Levels"><button data-l="all" aria-pressed="true">All levels</button><button data-l="1h" aria-pressed="false">1h</button><button data-l="15m" aria-pressed="false">15m</button><button data-l="5m" aria-pressed="false">5m</button></span></div>
+  <div id="liqchart" style="height:min(480px,62vh);min-height:320px;position:relative"></div>
+  <p class="when" id="liqnear"></p>
+  <div class="grid2" style="margin-top:10px">
+    <div>
+      <h2>Liquidity model</h2>
+      <p class="sub">One logistic model combining all three timeframes: which side has more untaken liquidity and how close, what got swept before 7:00, equal highs/lows, FVGs, VWAP, round numbers. Trained in your browser.</p>
+      <div class="verdict flat" id="liqverdict" style="font-size:clamp(30px,7vw,42px)">Loading</div>
+      <p class="prob" id="liqprob">Loading about a year of 15-minute history…</p>
+      <div class="meter"><i id="liqneedle" style="left:50%"></i></div>
+      <div class="mlab"><span>Bearish</span><span>Neutral</span><span>Bullish</span></div>
+      <p class="note" style="margin-top:14px">What the liquidity model leans on today (right = bullish)</p>
+      <div class="drv" id="liqdrv"></div>
+    </div>
+    <div class="scroll"><table class="t" id="liqtab"></table></div>
+  </div>
+  <p class="sub" id="liqbtsub" style="margin-top:14px"></p>
+  <div class="stats" id="liqstats"></div>
+  <p class="note">5m levels come from about 3.5 days of PAXG 5-minute candles, so they are used on the map only; the model uses 1h and 15m, where there is enough history to test it. PAXG is a gold-backed token, shifted to the spot price; its levels can differ by a few dollars from your broker's.</p>
+</section>
+
 <section class="card" id="chartsec" data-core="1">
   <h2>Chart</h2>
   <p class="sub" id="chsub">Live OANDA spot XAU/USD from TradingView, tick by tick. Use the Levels tabs to see the 7–10 AM windows shaded with Asian, London and previous-day levels drawn.</p>
@@ -513,6 +538,135 @@ function renderICTrep(){
   $('ictbt').innerHTML='<tr><th>Session</th><th>ICT call</th><th class="r">Actual 7–10</th><th>Result</th></tr>'+rows.join('');
 }
 
+/* ---------- Liquidity map + liquidity model (1h, 15m, 5m) ---------- */
+let liqModel=null,liqRep=null,liqChart=null,liqCS=null,liqLines=[],liqTF='15m',liqLvF='all',liqSig='',liqRes;
+const liqReady=new Promise(r=>liqRes=r);
+const LIQX=['Nearer untaken pool (below minus above distance)','Pools within 1.5 ATR, above minus below','Last 15m sweep 2–7 AM (sell-side = up)','Last 1h sweep overnight (sell-side = up)',
+'Liquidity already run since 6 PM (above minus below)','Equal highs above vs equal lows below','Position between $50 round numbers','Price vs session VWAP','Price vs yesterday\'s volume node',
+'Position in last week\'s range','Unfilled 15m FVGs (bull minus bear)','15m move 5–7 AM'];
+function swingsOf(Sr,from,T,L=2){
+  const B=Sr.bars,out=[],j1=lastClosed(Sr,T);let j0=firstAt(Sr,from);if(j0<0||j1<0)return out;j0=Math.max(j0,L);
+  for(let j=j0;j<=j1-L;j++){let hi=true,lo=true;for(let q=1;q<=L;q++){if(!(B[j].h>B[j-q].h&&B[j].h>=B[j+q].h))hi=false;if(!(B[j].l<B[j-q].l&&B[j].l<=B[j+q].l))lo=false}
+    if(hi)out.push({side:1,p:B[j].h,t:B[j].t,j});if(lo)out.push({side:-1,p:B[j].l,t:B[j].t,j})}
+  for(const s of out)for(let q=s.j+1;q<=j1;q++){const b=B[q];if(s.side>0?b.h>s.p:b.l<s.p){s.taken=b.t;s.swept=s.side>0?b.c<s.p:b.c>s.p;break}}
+  return out;
+}
+function eqOf(sw,tol){ // equal highs/lows among untaken swings
+  const out=[];[1,-1].forEach(sd=>{const a=sw.filter(s=>s.side===sd&&!s.taken).sort((x,y)=>x.p-y.p);
+    for(let i=1;i<a.length;i++)if(a[i].p-a[i-1].p<=tol){out.push({side:sd,p:sd>0?a[i].p:a[i-1].p,t:Math.max(a[i].t,a[i-1].t)});i++}});return out;
+}
+function fvgOf(Sr,from,T){
+  const B=Sr.bars,j1=lastClosed(Sr,T),out=[];let j0=firstAt(Sr,from);if(j0<0)return out;
+  for(let i=Math.max(j0,2);i<=j1;i++){let g=null;if(B[i-2].h<B[i].l)g={d:1,lo:B[i-2].h,hi:B[i].l};else if(B[i-2].l>B[i].h)g={d:-1,lo:B[i].h,hi:B[i-2].l};if(!g)continue;
+    g.ce=(g.lo+g.hi)/2;g.t=B[i].t;let f=false;for(let q=i+1;q<=j1;q++)if(B[q].l<=g.ce&&B[q].h>=g.ce){f=true;break}if(!f)out.push(g)}
+  return out;
+}
+function taken(G,p,side,from,T,fine){const r=agg(fine||G,from,T);if(!r)return false;return side>0?r.h>p:r.l<p}
+function liqAt(k,T,full){ // all liquidity at time T for trading day k; full=true also returns 5m levels and swept ones
+  const G=S.g,L15=S.l15,i=lastClosed(G,T);if(i<24*25||!L15||!L15.bars.length||L15.bars[0].t>at(k,0)-3*D)return null;
+  const c=G.bars[i].c,a=G.atr[i];if(!(a>0))return null;
+  const pk=prevTD(k),dw=wd(k),so=at(addD(k,-1),18),lv=[];
+  const pd=agg(G,at(addD(pk,-1),18),at(pk,17)),asia=agg(G,at(addD(k,-1),20),at(k,0)),lon=T>=at(k,5)?agg(G,at(k,2),at(k,5)):null,sess=agg(G,so,T);
+  let wk=addD(k,-dw-6);const pw=agg(G,at(wk,18),at(addD(wk,6),17));if(!pd||!asia||!sess)return null;
+  const fine=full&&S.m5l&&S.m5l.bars.length&&S.m5l.bars[0].t<so?S.m5l:L15,key=(n,p,side,t0)=>{if(p==null)return;const tk=taken(G,p,side,t0??so,T,fine);lv.push({tf:'1h',kind:n,p,side,key:1,taken:tk})};
+  key('Previous day high',pd.h,1);key('Previous day low',pd.l,-1);if(pw){key('Previous week high',pw.h,1);key('Previous week low',pw.l,-1)}
+  key('Asian high',asia.h,1,at(k,0));key('Asian low',asia.l,-1,at(k,0));
+  if(lon){key('London high (2–5 AM)',lon.h,1,at(k,5));key('London low (2–5 AM)',lon.l,-1,at(k,5))}
+  // 1h swings (5 days), 15m swings (3 days) + equal highs/lows, 5m swings (1 day, display only)
+  const sw1=swingsOf(G,T-5*D,T),sw15=swingsOf(L15,T-3*D,T),a15=L15.atr[lastClosed(L15,T)]||a/2;
+  sw1.forEach(s=>lv.push({tf:'1h',kind:s.side>0?'Swing high':'Swing low',p:s.p,side:s.side,taken:!!s.taken,swept:s.swept,tt:s.taken,t0:s.t+3*H}));
+  sw15.forEach(s=>lv.push({tf:'15m',kind:s.side>0?'Swing high':'Swing low',p:s.p,side:s.side,taken:!!s.taken,swept:s.swept,tt:s.taken,t0:s.t+3*M15}));
+  eqOf(sw15,.1*a15*1.5).forEach(e=>lv.push({tf:'15m',kind:e.side>0?'Equal highs':'Equal lows',p:e.p,side:e.side,eq:1,taken:false}));
+  if(full&&S.m5l&&S.m5l.bars.length&&S.m5l.bars[0].t<T-6*H){const sw5=swingsOf(S.m5l,T-D,T),a5=S.m5l.atr[lastClosed(S.m5l,T)]||a/4;
+    sw5.forEach(s=>lv.push({tf:'5m',kind:s.side>0?'Swing high':'Swing low',p:s.p,side:s.side,taken:!!s.taken,swept:s.swept,tt:s.taken}));
+    eqOf(sw5,.15*a5).forEach(e=>lv.push({tf:'5m',kind:e.side>0?'Equal highs':'Equal lows',p:e.p,side:e.side,eq:1,taken:false}))}
+  if(full&&fine!==L15)lv.forEach(l=>{if(l.taken||l.t0==null)return;const B=fine.bars;for(let q=firstAt(fine,l.t0);q>=0&&q<B.length&&B[q].t+fine.tf<=T;q++){const b=B[q];
+    if(l.side>0?b.h>l.p:b.l<l.p){l.taken=true;l.tt=b.t;l.swept=l.side>0?b.c<l.p:b.c>l.p;break}}});
+  // institutional reference levels
+  const vwap=sess.v>0?sess.pv/sess.v:c,mo=(G.bars[firstAt(G,at(k,0))]||{}).o;
+  let vn=null,vm=-1;{const j0=firstAt(G,at(addD(pk,-1),18)),j1=lastClosed(G,at(pk,17));for(let j=j0;j>=0&&j<=j1;j++)if(G.bars[j].v>vm){vm=G.bars[j].v;vn=(G.bars[j].h+G.bars[j].l+G.bars[j].c)/3}}
+  const r50=Math.floor(c/50)*50;
+  const ref=[['Session VWAP (from 6 PM)',vwap],['Midnight open',mo],['Yesterday\'s highest-volume hour',vn],['Round number $'+(r50+50),r50+50],['Round number $'+r50,r50]];
+  const fv=fvgOf(L15,so,T);
+  // model inputs
+  const un=lv.filter(l=>!l.taken),up=un.filter(l=>l.side>0&&l.p>c),dn=un.filter(l=>l.side<0&&l.p<c);
+  const du=up.length?Math.min(...up.map(l=>l.p-c))/a:3,dd=dn.length?Math.min(...dn.map(l=>c-l.p))/a:3;
+  const wt=l=>l.eq?2:l.key?1.5:1,dens=up.filter(l=>l.p-c<=1.5*a).reduce((t,l)=>t+wt(l),0)-dn.filter(l=>c-l.p<=1.5*a).reduce((t,l)=>t+wt(l),0);
+  const lastSweep=(arr,from)=>{const s=arr.filter(x=>x.swept&&x.taken>=from).sort((x,y)=>y.taken-x.taken)[0];return s?-s.side:0};
+  const runs=lv.filter(l=>l.taken&&(l.tt==null||l.tt>=so)),ran=runs.filter(l=>l.side>0).length-runs.filter(l=>l.side<0).length;
+  const eqx=(un.some(l=>l.eq&&l.side>0&&l.p>c&&l.p-c<=a)?1:0)-(un.some(l=>l.eq&&l.side<0&&l.p<c&&c-l.p<=a)?1:0);
+  const b5=L15.bars[lastClosed(L15,Math.min(T,at(k,5)))];
+  const x=[dd-du,dens/3,lastSweep(sw15,at(k,2)),lastSweep(sw1,so),ran/3,eqx,((c-r50)/50-.5)*2,(c-vwap)/a,vn!=null?(c-vn)/a:0,
+    pw&&pw.h>pw.l?((c-pw.l)/(pw.h-pw.l)-.5)*2:0,fv.reduce((t,g)=>t+g.d,0)/2,b5?(c-b5.c)/a:0].map(z=>clamp(isFinite(z)?z:0));
+  return{k,T,c,a,x,lv,ref,fv};
+}
+function liqTrain(){
+  const g=S.g.bars,first=Math.max(keyOf(g[0].t)+30*D,keyOf(S.l15.bars[0].t)+4*D),last=keyOf(Date.now()),rows=[];
+  const mainP=new Map((report&&report.bt||[]).map(r=>[r.k,r.p])),ictP=new Map((ictMRep&&ictMRep.wf||[]).map(r=>[r.k,r.p]));
+  for(let k=first;k<=last;k=addD(k,1)){if(wd(k)===0||wd(k)===6||at(k,10)>Date.now())continue;const Q=liqAt(k,at(k,7)),mv=outcome(k);if(Q&&mv!=null&&mv!==0)rows.push({k,x:Q.x,mv})}
+  const MIN=40,wf=[],hit=(x,m)=>sgn(x)===sgn(m);
+  for(let n=MIN;n<rows.length;n++){const tr=rows.slice(0,n),m=fit(tr.map(r=>r.x),tr.map(r=>r.mv>0?1:0)),r=rows[n];wf.push({k:r.k,mv:r.mv,p:pred(m,r.x).p,pm:mainP.get(r.k),pi:ictP.get(r.k)})}
+  liqModel=rows.length>=MIN?fit(rows.map(r=>r.x),rows.map(r=>r.mv>0?1:0)):null;
+  const both=wf.filter(r=>r.pm!=null&&r.pi!=null),cf=wf.filter(r=>Math.abs(r.p-.5)>=.08),u=wf.filter(r=>r.mv>0).length/(wf.length||1),rt=(a,f)=>a.length?a.filter(f).length/a.length:NaN;
+  liqRep={rows:rows.length,n:wf.length,acc:rt(wf,r=>hit(r.p-.5,r.mv)),conf:cf.length,cacc:rt(cf,r=>hit(r.p-.5,r.mv)),same:both.length,
+    sl:rt(both,r=>hit(r.p-.5,r.mv)),sm:rt(both,r=>hit(r.pm-.5,r.mv)),si:rt(both,r=>hit(r.pi-.5,r.mv)),base:Math.max(u,1-u),wf};
+}
+async function liqBoot(){
+  try{
+    let out=[],end;for(let n=0;n<35;n++){const b=await kl('PAXGUSDT','15m',1000,end);if(!b.length)break;out=b.concat(out.filter(x=>x.t>b[b.length-1].t));end=b[0].t-1}
+    raw.l15=out;raw.l5=await kl('PAXGUSDT','5m',1000);liqPrep();liqTrain();renderLiq();liqRes(true);
+  }catch(e){$('liqsub').textContent='Could not load 15-minute history for the liquidity map ('+(e.message||e)+').';liqRes(false)}
+}
+function liqPrep(){if(!raw.l15)return;S.l15=prep(merge(raw.l15,raw.m15||[]),M15);S.m5l=prep(merge(raw.l5||[],raw.m5||[]),M5)}
+function renderLiq(){
+  if(!S.l15)return;liqPrep();
+  const now=Date.now(),p0=ny(now);let k=keyOf(now);if(p0.h>=18)k=addD(k,1);while(wd(k)===0||wd(k)===6)k=addD(k,1);
+  const t7=at(k,7),t10=at(k,10),T=Math.min(now,Math.max(t7,now<t7?now:t7)),Tm=now<t7?now:t7,Q=liqAt(k,Tm),QL=liqAt(k,now,true);
+  if(!Q||!QL){$('liqverdict').textContent='Not enough data';return}
+  if(liqModel){const pr=pred(liqModel,Q.x),p=pr.p,[v,cl]=verdictOf(p);$('liqverdict').textContent=v;$('liqverdict').className='verdict '+cl;$('liqneedle').style.left=Math.round(clamp(p,0,1)*100)+'%';
+    let t=`Liquidity model: <b>${Math.round(p*100)}%</b> chance gold closes 10:00 above its 7:00 price${now<t7?' (early read, firms up at 7:00)':''}.`;
+    if(now>=t10+5*60e3){const mv=outcome(k);if(mv!=null&&cl!=='flat')t+=` Result 7–10: ${mv>=0?'+':''}${money(mv)}, ${sgn(mv)===sgn(p-.5)?'<span class="up">right</span>':'<span class="dn">wrong</span>'}.`}
+    $('liqprob').innerHTML=t;const mx=Math.max(...pr.c.map(Math.abs),.01);
+    $('liqdrv').innerHTML=LIQX.map((n,i)=>({n,c:pr.c[i]})).sort((x,y)=>Math.abs(y.c)-Math.abs(x.c)).slice(0,6).map(({n,c})=>{const w=Math.abs(c)/mx*50;
+      return`<span>${esc(n)}</span><div class="bar"><b style="${c>=0?`left:50%;width:${w}%;background:var(--up)`:`right:50%;width:${w}%;background:var(--dn)`}"></b></div>`}).join('')}
+  // level table: untaken within ±3 ATR, plus the most recent sweeps since 6 PM; same price on several timeframes is merged
+  const a=QL.a,so=at(addD(k,-1),18),c=(S.m5l.bars.at(-1)||{}).c??QL.c,tfo={'1h':0,'15m':1,'5m':2};
+  let L0=QL.lv.filter(l=>liqLvF==='all'||l.tf===liqLvF),U=L0.filter(l=>!l.taken&&Math.abs(l.p-c)<=3*a&&(l.side>0?l.p>c:l.p<c)),W=L0.filter(l=>l.taken&&l.tt!=null&&l.tt>=so).sort((x,y)=>y.tt-x.tt);
+  const grp=arr=>{const out=[];arr.slice().sort((x,y)=>x.p-y.p).forEach(l=>{const g=out.find(o=>o.side===l.side&&Math.abs(o.p-l.p)<=.05*a);
+    if(g){if(!g.tfs.includes(l.tf))g.tfs.push(l.tf);if(l.key||l.eq){g.kind=l.kind;g.key=l.key;g.eq=l.eq;g.p=l.p}if(l.tt>(g.tt||0))g.tt=l.tt}else out.push({...l,tfs:[l.tf]})});
+    out.forEach(g=>{g.tfs.sort((x,y)=>tfo[x]-tfo[y]);g.tf=g.tfs.join(' + ')});return out};
+  const L=grp(U).concat(grp(W).sort((x,y)=>y.tt-x.tt).slice(0,6));
+  const R=QL.ref.filter(r=>r[1]!=null&&Math.abs(r[1]-c)<=3*a);
+  const rows=L.map(l=>({n:`${l.tf} ${l.kind}`,p:l.p,cls:l.taken?'flat':l.side>0?'up':'dn',st:l.taken?(l.swept?`Swept ${fLoc.format(l.tt)}, closed back`:`Run through ${fLoc.format(l.tt)}`):l.side>0?'Buy-side, untaken':'Sell-side, untaken'}))
+    .concat(R.map(([n,p])=>({n,p,cls:'',st:'Reference'})),QL.fv.filter(g=>Math.abs(g.ce-c)<=3*a&&(liqLvF==='all'||liqLvF==='15m')).map(g=>({n:`15m ${g.d>0?'bullish':'bearish'} FVG midpoint`,p:g.ce,cls:g.d>0?'up':'dn',st:'Unfilled'})))
+    .concat([{n:'Now',p:c,now:1,st:''}]).sort((x,y)=>y.p-x.p);
+  $('liqtab').innerHTML='<tr><th>Level</th><th class="r">Price</th><th>Status</th></tr>'+rows.map(r=>`<tr class="${r.now?'now':''}"><td class="${r.cls||''}">${esc(r.n)}</td><td class="r">${P(r.p)}</td><td class="note">${esc(r.st)}</td></tr>`).join('');
+  const up=L.filter(l=>!l.taken&&l.side>0&&l.p>c).sort((x,y)=>x.p-y.p)[0],dn=L.filter(l=>!l.taken&&l.side<0&&l.p<c).sort((x,y)=>y.p-x.p)[0];
+  $('liqnear').innerHTML=`Nearest buy-side liquidity: <b class="up">${up?P(up.p)+' ('+up.tf+' '+up.kind.toLowerCase()+')':'none within range'}</b>. Nearest sell-side: <b class="dn">${dn?P(dn.p)+' ('+dn.tf+' '+dn.kind.toLowerCase()+')':'none within range'}</b>.`;
+  // stats
+  const Rp=liqRep,pc=x=>isFinite(x)?Math.round(x*100)+'%':'—';
+  if(Rp&&Rp.n){$('liqbtsub').textContent=`Walk-forward on ${Rp.n} sessions (about ${Math.round(Rp.rows/21)} months of 15-minute history): each day predicted only from days before it. The last three use the same ${Rp.same} days.`;
+    $('liqstats').innerHTML=[[pc(Rp.acc),`Liquidity model, all ${Rp.n} days`],[pc(Rp.cacc),`Liquidity model, ${Rp.conf} confident days`],[pc(Rp.sl),'Liquidity model, same days'],[pc(Rp.si),'ICT model, same days'],[pc(Rp.sm),'Main model, same days'],[pc(Rp.base),'Always pick the common side']]
+      .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('')}
+  drawLiq(QL,L);
+}
+function drawLiq(QL,L){
+  if(!window.LightweightCharts||!$('liqchart'))return;
+  if(!liqChart){const dark=matchMedia('(prefers-color-scheme: dark)').matches,ink=dark?'#9a9ca3':'#62656c',ln=dark?'#24252a':'#ecebe5';
+    liqChart=LightweightCharts.createChart($('liqchart'),{autoSize:true,layout:{background:{color:'transparent'},textColor:ink,fontFamily:'IBM Plex Sans'},grid:{vertLines:{color:ln},horzLines:{color:ln}},timeScale:{timeVisible:true,secondsVisible:false,borderColor:ln},rightPriceScale:{borderColor:ln},crosshair:{mode:0}});
+    liqCS=liqChart.addCandlestickSeries({upColor:'#2fb67c',downColor:'#e5544a',wickUpColor:'#2fb67c',wickDownColor:'#e5544a',borderVisible:false})}
+  const sr=liqTF==='1h'?S.g:liqTF==='5m'?S.m5l:S.l15,show={'5m':288,'15m':192,'1h':120}[liqTF],B=sr.bars.slice(-show);
+  liqCS.setData(B.map(b=>({time:(b.t+off(b.t))/1000,open:b.o+spotOff,high:b.h+spotOff,low:b.l+spotOff,close:b.c+spotOff})));
+  const sig=liqTF+liqLvF+L.map(l=>l.p.toFixed(1)+(l.taken?1:0)).join(',')+Math.round(spotOff);
+  if(sig!==liqSig){liqLines.forEach(x=>liqCS.removePriceLine(x));liqLines=[];liqSig=sig;
+    L.forEach(l=>liqLines.push(liqCS.createPriceLine({price:l.p+spotOff,color:l.taken?'#8a8d94':l.side>0?'#2f8cf0':'#e5544a',lineWidth:l.key||l.eq?2:1,lineStyle:l.taken?1:l.key||l.eq?0:2,axisLabelVisible:!!(l.key||l.eq),title:(l.taken?'swept ':'')+l.tf+' '+(l.key?l.kind.replace(/Previous day/,'PD').replace(/Previous week/,'PW').replace(/ \(2–5 AM\)/,''):l.eq?(l.side>0?'EQH':'EQL'):l.side>0?'SH':'SL')})));
+    QL.ref.forEach(([n,p])=>{if(p!=null&&Math.abs(p-QL.c)<=3*QL.a)liqLines.push(liqCS.createPriceLine({price:p+spotOff,color:'#d9ae3c',lineWidth:1,lineStyle:3,axisLabelVisible:false,title:n.replace(/ \(from 6 PM\)/,'').replace("Yesterday's highest-volume hour",'Vol node')}))})}
+}
+function liqUI(){
+  document.querySelectorAll('#liqtf button').forEach(b=>b.addEventListener('click',()=>{liqTF=b.dataset.t;document.querySelectorAll('#liqtf button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLiq()}));
+  document.querySelectorAll('#liqlv button').forEach(b=>b.addEventListener('click',()=>{liqLvF=b.dataset.l;document.querySelectorAll('#liqlv button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLiq()}));
+}
+
 /* ---------- forward log (this device) ---------- */
 const LK='gnb.fwd.v1';
 function lget(){try{return JSON.parse(localStorage.getItem(LK))||{}}catch(e){return{}}}
@@ -570,7 +724,7 @@ function render(){
       return`<span>${esc(n)}</span><div class="bar"><b style="${c>=0?`left:50%;width:${w}%;background:var(--up)`:`right:50%;width:${w}%;background:var(--dn)`}"></b></div>`}).join('');
     drawLines(lv);
   }
-  renderMTF();renderReport();renderFwd();renderICT();
+  renderMTF();renderReport();renderFwd();renderICT();if(S.l15)renderLiq();
 }
 function renderMTF(){
   const rows=[['1m',S['1m']],['5m',S['5m']],['15m',S['15m']],['1h',S.g],['4h',S['4h']]].map(([n,s])=>{const i=s.bars.length-1,c=s.bars[i].c;
@@ -847,12 +1001,13 @@ async function spot(){try{const r=await fetch('https://api.gold-api.com/price/XA
 function rebuild(){S.g=prep(raw.g,H);S.e=prep(raw.e,H);S.b=prep(raw.b,H);S['4h']=prep(to4h(raw.g),4*H);S['15m']=prep(raw.m15,M15);S['5m']=prep(raw.m5,M5);S['1m']=prep(raw.m1,60e3)}
 let trainedFor=0;
 async function boot(){
+  liqUI();
   try{
     let done=0;const tot=27,tick=()=>{done++;$('loadmsg').textContent=`Fetching about 1 year of hourly history… ${Math.round(done/tot*100)}%`};
     [raw.g,raw.e,raw.b]=await Promise.all([hist('PAXGUSDT',9,tick),hist('EURUSDT',9,tick),hist('BTCUSDT',9,tick)]);
     [raw.m15,raw.m5,raw.m1]=await Promise.all([kl('PAXGUSDT','15m',1000),kl('PAXGUSDT','5m',1000),kl('PAXGUSDT','1m',1000)]);
     await spot();rebuild();$('loadmsg').textContent='Training model on past sessions…';
-    await new Promise(r=>setTimeout(r,30));train();trainedFor=report.rows;initChart();drawChart();render();readyRes(true);
+    await new Promise(r=>setTimeout(r,30));train();trainedFor=report.rows;initChart();drawChart();render();readyRes(true);liqBoot();
     fetch('log/calls.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)){serverLog=j;renderFwd()}}).catch(()=>{});
     setInterval(refresh,30e3);setInterval(spot,60e3);loadNews();setInterval(loadNews,10*60e3);openWS();setInterval(poll,2000);setInterval(liveBadge,1000);loadCal();setInterval(loadCal,15*60e3);setInterval(renderCal,60e3);
   }catch(e){window.GNB.error=String(e&&e.message||e);readyRes(false);$('verdict').textContent='No data';$('prob').innerHTML=`<span class="err">Could not reach the Binance market-data feed (${esc(e.message||e)}). Your network or region may block it; try another network or a VPN.</span>`}
@@ -861,13 +1016,13 @@ async function refresh(){
   try{
     const [g,e,b,m15,m5,m1]=await Promise.all([kl('PAXGUSDT','1h',5),kl('EURUSDT','1h',5),kl('BTCUSDT','1h',5),kl('PAXGUSDT','15m',5),kl('PAXGUSDT','5m',5),kl('PAXGUSDT','1m',5)]);
     raw.g=merge(raw.g,g);raw.e=merge(raw.e,e);raw.b=merge(raw.b,b);raw.m15=merge(raw.m15,m15);raw.m5=merge(raw.m5,m5);raw.m1=merge(raw.m1,m1);rebuild();
-    if(Date.now()-(window.__tr||0)>30*60e3){train();window.__tr=Date.now()}
+    if(Date.now()-(window.__tr||0)>30*60e3){train();if(S.l15){liqPrep();liqTrain()}window.__tr=Date.now()}
     drawChart();render();
   }catch(e){$('src').textContent='Feed interrupted, retrying…'}
 }
 window.__tr=Date.now();
 let readyRes;
-window.GNB={ready:new Promise(r=>readyRes=r),S,ictAt,ictReport:()=>ictRep,ictModel:()=>ictModel,ictModelReport:()=>ictMRep,feats,pred,outcome,ruleScore,at,keyOf,addD,wd,verdictOf,model:()=>model,report:()=>report};
+window.GNB={ready:new Promise(r=>readyRes=r),S,liqReady,liqAt,liqModel:()=>liqModel,liqReport:()=>liqRep,ictAt,ictReport:()=>ictRep,ictModel:()=>ictModel,ictModelReport:()=>ictMRep,feats,pred,outcome,ruleScore,at,keyOf,addD,wd,verdictOf,model:()=>model,report:()=>report};
 boot();
 }
 </script>
