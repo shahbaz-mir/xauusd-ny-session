@@ -164,6 +164,12 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
     <span class="tbtn" id="liqlv" role="group" aria-label="Levels"><button data-l="all" aria-pressed="true">All levels</button><button data-l="1h" aria-pressed="false">1h</button><button data-l="15m" aria-pressed="false">15m</button><button data-l="5m" aria-pressed="false">5m</button></span></div>
   <div id="liqchart" style="height:min(480px,62vh);min-height:320px;position:relative"></div>
   <p class="when" id="liqnear"></p>
+  <h2 style="margin-top:14px">Common liquidity draw</h2>
+  <p class="sub">Zones where several liquidity methods agree (purple dashed lines on the chart), ranked by how often zones like them were reached between 7:00 and 10:00 AM New York.</p>
+  <div class="scroll"><table class="t" id="conftab"><tr><td class="note">Loading…</td></tr></table></div>
+  <p class="sub" id="confsub" style="margin-top:12px"></p>
+  <div class="scroll"><table class="t" id="confgrid"></table></div>
+  <p class="note">Methods used: ICT session pools (previous day/week, Asian, London highs and lows), 1h/15m swing and equal highs/lows, NDOG/NWOG midpoints, yesterday's volume profile (POC, VAH, VAL from PAXG volume), floor pivots (P, R1–R2, S1–S2), 50% of yesterday's and the overnight range, ADR projection, $25 round numbers, unfilled 15m FVGs, session VWAP and midnight open. Not included because there is no free live data for them: COMEX futures volume and open interest, options gamma / max pain, order-book order flow, broker retail positioning. Wyckoff and order blocks are left out because they need judgment that can't be coded reliably.</p>
   <div class="scroll" style="margin-top:10px"><table class="t" id="liqtab"></table></div>
   <p class="sub" id="liqbtsub" style="margin-top:14px"></p>
   <div class="stats" id="liqstats"></div>
@@ -602,7 +608,7 @@ function liqTrain(){
 async function liqBoot(){
   try{
     let out=[],end;for(let n=0;n<35;n++){const b=await kl('PAXGUSDT','15m',1000,end);if(!b.length)break;out=b.concat(out.filter(x=>x.t>b[b.length-1].t));end=b[0].t-1}
-    raw.l15=out;raw.l5=await kl('PAXGUSDT','5m',1000);liqPrep();liqTrain();renderLiq();liqRes(true);
+    raw.l15=out;raw.l5=await kl('PAXGUSDT','5m',1000);liqPrep();liqTrain();confTrain();renderLiq();liqRes(true);
   }catch(e){$('liqsub').textContent='Could not load 15-minute history for the liquidity map ('+(e.message||e)+').';liqRes(false)}
 }
 function liqPrep(){if(!raw.l15)return;S.l15=prep(merge(raw.l15,raw.m15||[]),M15);S.m5l=prep(merge(raw.l5||[],raw.m5||[]),M5)}
@@ -636,7 +642,7 @@ function renderLiq(){
       .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('')}
   const pq=liqModel?pred(liqModel,Q.x).p:null,DL=dolOf(QL,c,pq);
   $('liqnear').innerHTML=DL.show.length?DL.show.map(l=>`Draw on liquidity ${l.side>0?'▲':'▼'} <b class="${l.side>0?'up':'dn'}">${esc(dolName(l))} ${P(l.p)}</b>`).join(' · ')+(DL.pr?'':DL.show.length>1?' (no lean from the liquidity model, so both sides are shown)':` (no untaken ${DL.up?'sell':'buy'}-side pool within range)`):'No untaken liquidity pool within range.';
-  QL.L=L;drawLiq(QL,DL);
+  QL.L=L;QL.cz=renderConf(k,c);drawLiq(QL,DL);
 }
 const DOLN={'Previous day high':'Previous Day High (PDH)','Previous day low':'Previous Day Low (PDL)','Previous week high':'Previous Week High (PWH)','Previous week low':'Previous Week Low (PWL)',
 'Asian high':'Asian High','Asian low':'Asian Low','London high (2–5 AM)':'London High','London low (2–5 AM)':'London Low'};
@@ -656,16 +662,70 @@ function drawLiq(QL,L){
   const sr=liqTF==='1h'?S.g:liqTF==='5m'?S.m5l:liqTF==='1m'?S['1m']:liqTF==='2m'?m2():S.l15,show={'1m':300,'2m':300,'5m':288,'15m':192,'1h':120}[liqTF],B=sr.bars.slice(-show);
   liqCS.setData(B.map(b=>({time:(b.t+off(b.t))/1000,open:b.o+spotOff,high:b.h+spotOff,low:b.l+spotOff,close:b.c+spotOff})));
   const lvls=(QL.L||[]).filter(l=>!L.show.some(d=>Math.abs(d.p-l.p)<.05*QL.a&&d.side===l.side));
-  const sig=liqTF+liqLvF+L.show.map(l=>l.p.toFixed(1)).join(',')+'|'+lvls.map(l=>l.p.toFixed(1)+(l.taken?1:0)).join(',')+Math.round(spotOff);
+  const sig=liqTF+liqLvF+(QL.cz||[]).map(z=>z.p.toFixed(1)).join(',')+L.show.map(l=>l.p.toFixed(1)).join(',')+'|'+lvls.map(l=>l.p.toFixed(1)+(l.taken?1:0)).join(',')+Math.round(spotOff);
   if(sig!==liqSig){liqLines.forEach(x=>liqCS.removePriceLine(x));liqLines=[];liqSig=sig;
     lvls.forEach(l=>liqLines.push(liqCS.createPriceLine({price:l.p+spotOff,color:l.taken?'#8a8d94':l.side>0?'#2f8cf0':'#e5544a',lineWidth:l.key||l.eq?2:1,lineStyle:l.taken?1:l.key||l.eq?0:2,axisLabelVisible:true,
       title:(l.taken?(l.swept?'Swept ':'Run ')+'':'')+dolName(l)})));
+    (QL.cz||[]).forEach(z=>liqLines.push(liqCS.createPriceLine({price:z.p+spotOff,color:'#a35cf0',lineWidth:2,lineStyle:2,axisLabelVisible:true,title:`Common draw ${Math.round(z.pr.p*100)}% · ${z.score} methods`})));
     L.show.forEach(l=>liqLines.push(liqCS.createPriceLine({price:l.p+spotOff,color:l.side>0?'#2f8cf0':'#e5544a',lineWidth:3,lineStyle:0,axisLabelVisible:true,title:`DOL ${l.side>0?'▲':'▼'} ${dolName(l)} ${P(l.p)}`})))}
 }
 function m2(){const B=S['1m'].bars,o=[];for(const b of B){const t=Math.floor(b.t/12e4)*12e4,y=o.at(-1);if(y&&y.t===t){y.h=Math.max(y.h,b.h);y.l=Math.min(y.l,b.l);y.c=b.c}else o.push({t,o:b.o,h:b.h,l:b.l,c:b.c})}return{bars:o}}
 function liqUI(){
   document.querySelectorAll('#liqtf button').forEach(b=>b.addEventListener('click',()=>{liqTF=b.dataset.t;document.querySelectorAll('#liqtf button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLiq()}));
   document.querySelectorAll('#liqlv button').forEach(b=>b.addEventListener('click',()=>{liqLvF=b.dataset.l;document.querySelectorAll('#liqlv button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLiq()}));
+}
+
+/* ---------- Confluence: common liquidity draw (levels several methods agree on) ---------- */
+const CONFM=['ICT session pools','Swing / equal highs-lows','Opening gaps (NDOG/NWOG)','Volume profile','Floor pivots','Fibonacci 50%','ADR projection','Round number','15m FVG','VWAP / midnight open'];
+const CDB=[[.25,.5],[.5,1],[1,1.5],[1.5,2.5]],CSB=s=>s>=4?3:s-1; // distance buckets (ATR), score buckets 1,2,3,4+
+let confRep=null,confLines=[];
+function vprof(Sr,a0,a1){ // volume profile from 15m candles: POC, value area high/low (70%)
+  const j0=firstAt(Sr,a0),j1=lastClosed(Sr,a1);if(j0<0||j1<j0)return null;const m=new Map();
+  for(let j=j0;j<=j1;j++){const b=Sr.bars[j],lo=Math.floor(b.l),hi=Math.ceil(b.h),n=Math.max(hi-lo,1);for(let x=lo;x<hi||x===lo;x++){m.set(x,(m.get(x)||0)+b.v/n);if(x>=hi)break}}
+  const ks=[...m.keys()].sort((x,y)=>x-y);if(!ks.length)return null;let tot=0,pi=0;ks.forEach((x,i)=>{tot+=m.get(x);if(m.get(x)>m.get(ks[pi]))pi=i});
+  let lo=pi,hi=pi,acc=m.get(ks[pi]);while(acc<tot*.7&&(lo>0||hi<ks.length-1)){const dl=lo>0?m.get(ks[lo-1]):-1,dh=hi<ks.length-1?m.get(ks[hi+1]):-1;if(dh>=dl){hi++;acc+=dh}else{lo--;acc+=dl}}
+  return{poc:ks[pi]+.5,vah:ks[hi]+1,val:ks[lo]};
+}
+function confAt(k,T){
+  const Q=liqAt(k,T);if(!Q)return null;const G=S.g,L15=S.l15,c=Q.c,a=Q.a,pk=prevTD(k),src=[];
+  const add=(m,n,p)=>{if(p!=null&&isFinite(p)&&Math.abs(p-c)<=2.5*a&&Math.abs(p-c)>=.05*a)src.push({m,n,p,side:p>c?1:-1})};
+  Q.lv.forEach(l=>{if(l.taken)return;if(l.key)add(0,l.kind.replace(/ \(2–5 AM\)/,''),l.p);else add(1,`${l.tf} ${l.eq?(l.side>0?'equal highs':'equal lows'):(l.side>0?'swing high':'swing low')}`,l.p)});
+  const I=ictAt(k,T);if(I){const L=I.lv;if(L.ndog&&!L.ndog.touched)add(2,'NDOG midpoint',L.ndog.ce);L.nwog.forEach(g=>add(2,'NWOG midpoint',g.ce))}
+  const vp=vprof(L15,at(addD(pk,-1),18),at(pk,17));if(vp){add(3,'Yesterday POC',vp.poc);add(3,'Yesterday VAH',vp.vah);add(3,'Yesterday VAL',vp.val)}
+  const pd=agg(G,at(addD(pk,-1),18),at(pk,17));if(pd){const P0=(pd.h+pd.l+pd.c)/3;add(4,'Pivot',P0);add(4,'Pivot R1',2*P0-pd.l);add(4,'Pivot S1',2*P0-pd.h);add(4,'Pivot R2',P0+pd.h-pd.l);add(4,'Pivot S2',P0-(pd.h-pd.l));add(5,'Yesterday 50%',(pd.h+pd.l)/2)}
+  const on=agg(G,at(addD(k,-1),18),T);if(on)add(5,'Overnight 50%',(on.h+on.l)/2);
+  let ar=0,an=0,d2=pk;for(let j=0;j<10;j++){const x=agg(G,at(addD(d2,-1),18),at(d2,17));if(x){ar+=x.h-x.l;an++}d2=prevTD(d2)}
+  if(an&&on){const adr=ar/an;add(6,'ADR high (low + ADR)',on.l+adr);add(6,'ADR low (high − ADR)',on.h-adr)}
+  const r=Math.floor(c/25)*25;[r-25,r,r+25,r+50].forEach(x=>add(7,'$'+x,x));
+  Q.fv.forEach(g=>add(8,`15m ${g.d>0?'bullish':'bearish'} FVG midpoint`,g.ce));
+  const sess=agg(G,at(addD(k,-1),18),T);if(sess&&sess.v>0)add(9,'Session VWAP',sess.pv/sess.v);const mo=(G.bars[firstAt(G,at(k,0))]||{}).o;add(9,'Midnight open',mo);
+  // cluster within 0.15 ATR, same side
+  const band=.15*a,zs=[];src.sort((x,y)=>x.p-y.p).forEach(s=>{const z=zs.at(-1);if(z&&z.side===s.side&&s.p-z.lo<=band){z.items.push(s);z.hi=s.p}else zs.push({side:s.side,lo:s.p,hi:s.p,items:[s]})});
+  zs.forEach(z=>{z.p=z.items.reduce((t,s)=>t+s.p,0)/z.items.length;z.ms=[...new Set(z.items.map(s=>s.m))];z.score=z.ms.length;z.dist=Math.abs(z.p-c)/a});
+  return{c,a,zones:zs};
+}
+function confTrain(){
+  const g=S.g.bars,first=Math.max(keyOf(g[0].t)+30*D,keyOf(S.l15.bars[0].t)+4*D),last=keyOf(Date.now());
+  const N=[...Array(4)].map(()=>[...Array(4)].map(()=>({n:0,h:0})));let days=0;
+  for(let k=first;k<=last;k=addD(k,1)){if(wd(k)===0||wd(k)===6||at(k,10)>Date.now())continue;const C=confAt(k,at(k,7)),r=agg(S.g,at(k,7),at(k,10));if(!C||!r)continue;days++;
+    C.zones.forEach(z=>{const di=CDB.findIndex(([x,y])=>z.dist>=x&&z.dist<y);if(di<0)return;const hit=z.side>0?r.h>=z.p:r.l<=z.p,cell=N[CSB(z.score)][di];cell.n++;if(hit)cell.h++})}
+  const base=CDB.map((_,di)=>{let n=0,h=0;N.forEach(row=>{n+=row[di].n;h+=row[di].h});return n?h/n:NaN});
+  confRep={days,N,base};
+}
+function confProb(z){if(!confRep)return null;const di=CDB.findIndex(([x,y])=>z.dist>=x&&z.dist<y);if(di<0)return null;const c=confRep.N[CSB(z.score)][di],b=confRep.base[di],m=10;return{p:(c.h+m*b)/(c.n+m),n:c.n}}
+function renderConf(k,c){
+  if(!confRep||!$('conftab'))return [];const now=Date.now(),t7=at(k,7),t10=at(k,10),C=confAt(k,Math.min(now,t7));if(!C)return [];
+  const r=now>t7?agg(S.g,t7,Math.min(now,t10)):null;
+  const zs=C.zones.map(z=>({...z,pr:confProb(z)})).filter(z=>z.pr&&z.score>=2);
+  const top=[1,-1].flatMap(sd=>zs.filter(z=>z.side===sd).sort((x,y)=>y.pr.p-x.pr.p||y.score-x.score).slice(0,2));
+  const pc=x=>isFinite(x)?Math.round(x*100)+'%':'—';
+  $('conftab').innerHTML='<tr><th>Zone</th><th class="r">Price</th><th>Methods agreeing</th><th class="r">Distance</th><th class="r">Reached 7–10 in the past</th></tr>'+
+    top.sort((x,y)=>y.p-x.p).map(z=>{const got=r?(z.side>0?r.h>=z.p:r.l<=z.p):null;return`<tr><td class="${z.side>0?'up':'dn'}"><b>${z.side>0?'▲ Above':'▼ Below'}</b>${got?' <span class="note">(reached)</span>':''}</td><td class="r">${P(z.p)}</td><td style="white-space:normal">${z.score} · ${esc(z.items.map(s=>s.n).join(', '))}</td><td class="r">${z.dist.toFixed(1)} ATR</td><td class="r"><b>${pc(z.pr.p)}</b> <span class="note">(n=${z.pr.n})</span></td></tr>`}).join('');
+  const R=confRep,lab=['1 method','2 methods','3 methods','4+ methods'];
+  $('confgrid').innerHTML=`<tr><th>Methods agreeing</th>${CDB.map(([x,y])=>`<th class="r">${x}–${y} ATR away</th>`).join('')}</tr>`+R.N.map((row,i)=>`<tr><td>${lab[i]}</td>${row.map(cl=>`<td class="r">${cl.n?pc(cl.h/cl.n):'—'} <span class="note">(${cl.n})</span></td>`).join('')}</tr>`).join('')+
+    `<tr><td><b>All zones</b></td>${R.base.map(b=>`<td class="r"><b>${pc(b)}</b></td>`).join('')}</tr>`;
+  $('confsub').textContent=`Every level from 10 methods is grouped into zones (levels within 0.15 ATR of each other). A zone's score is how many different methods put a level there. Hit rates below are measured on ${R.days} past sessions: did price touch the zone between 7:00 and 10:00 AM New York? Compare down a column to see whether more agreement means more hits at the same distance.`;
+  return top;
 }
 
 /* ---------- forward log (this device) ---------- */
@@ -1017,13 +1077,13 @@ async function refresh(){
   try{
     const [g,e,b,m15,m5,m1]=await Promise.all([kl('PAXGUSDT','1h',5),kl('EURUSDT','1h',5),kl('BTCUSDT','1h',5),kl('PAXGUSDT','15m',5),kl('PAXGUSDT','5m',5),kl('PAXGUSDT','1m',5)]);
     raw.g=merge(raw.g,g);raw.e=merge(raw.e,e);raw.b=merge(raw.b,b);raw.m15=merge(raw.m15,m15);raw.m5=merge(raw.m5,m5);raw.m1=merge(raw.m1,m1);rebuild();
-    if(Date.now()-(window.__tr||0)>30*60e3){train();if(S.l15){liqPrep();liqTrain()}window.__tr=Date.now()}
+    if(Date.now()-(window.__tr||0)>30*60e3){train();if(S.l15){liqPrep();liqTrain();confTrain()}window.__tr=Date.now()}
     drawChart();render();
   }catch(e){$('src').textContent='Feed interrupted, retrying…'}
 }
 window.__tr=Date.now();
 let readyRes;
-window.GNB={ready:new Promise(r=>readyRes=r),S,liqReady,liqAt,liqModel:()=>liqModel,liqReport:()=>liqRep,ictAt,ictReport:()=>ictRep,ictModel:()=>ictModel,ictModelReport:()=>ictMRep,feats,pred,outcome,ruleScore,at,keyOf,addD,wd,verdictOf,model:()=>model,report:()=>report};
+window.GNB={ready:new Promise(r=>readyRes=r),S,confAt,confReport:()=>confRep,liqReady,liqAt,liqModel:()=>liqModel,liqReport:()=>liqRep,ictAt,ictReport:()=>ictRep,ictModel:()=>ictModel,ictModelReport:()=>ictMRep,feats,pred,outcome,ruleScore,at,keyOf,addD,wd,verdictOf,model:()=>model,report:()=>report};
 boot();
 }
 </script>
