@@ -25,6 +25,7 @@ const ymd = k => new Date(k).toISOString().slice(0, 10);
   const G = window.GNB;
   const ok = await G.ready;
   if (!ok) { console.error('Data load failed:', G.error); process.exit(1); }
+  const liqOk = await Promise.race([G.liqReady, new Promise(r => setTimeout(() => r(false), 180000))]);
   const now = Date.now(), k = G.keyOf(now), day = G.wd(k);
   const log = JSON.parse(fs.readFileSync(LOG, 'utf8'));
   const R = G.report(), model = G.model();
@@ -34,6 +35,8 @@ const ymd = k => new Date(k).toISOString().slice(0, 10);
   if (IR) lines.push(`ICT backtest: ${IR.calls} calls in ${IR.days} days, ${Math.round(IR.acc * 100)}% right (clean days ${Math.round(IR.cacc * 100)}% of ${IR.clean})`);
   const IMR = G.ictModelReport();
   if (IMR && IMR.n) lines.push(`ICT model walk-forward: ${IMR.n} days, ${Math.round(IMR.acc * 100)}% (confident ${Math.round(IMR.cacc * 100)}% of ${IMR.conf}), main model on same days ${Math.round(IMR.macc * 100)}%`);
+  const LR = G.liqReport();
+  if (LR && LR.n) lines.push(`Liquidity model walk-forward: ${LR.n} days, ${Math.round(LR.acc * 100)}%; same ${LR.same} days: liquidity ${Math.round(LR.sl * 100)}%, ICT model ${Math.round(LR.si * 100)}%, main ${Math.round(LR.sm * 100)}%`);
   if (R) lines.push(`Walk-forward: ${R.all} days, model ${Math.round(R.acc * 100)}%, confident ${Math.round(R.cacc * 100)}% of ${R.conf}, indicators ${Math.round(R.racc * 100)}% of ${R.rc}, common-side baseline ${Math.round(R.base * 100)}%`);
   if (day > 0 && day < 6 && model) {
     const t7 = G.at(k, 7), t10 = G.at(k, 10), date = ymd(k);
@@ -45,6 +48,8 @@ const ymd = k => new Date(k).toISOString().slice(0, 10);
         e = { date, p: +p.toFixed(4), call: G.verdictOf(p)[0], rule: Math.round(G.ruleScore(F.f)), price7: +F.c.toFixed(2), loggedAt: new Date(now).toISOString(), late: now > t7 + 40 * 60e3 };
         const I = G.ictAt(k, t7);
         if (I) { e.ict = I.call; e.ictScore = +I.sc.toFixed(2); if (I.flags.length) e.ictFlags = I.flags; }
+        const LQ = liqOk && G.liqModel() ? G.liqAt(k, t7) : null;
+        if (LQ) { const lp = G.pred(G.liqModel(), LQ.x).p; e.liqP = +lp.toFixed(4); e.liqModel = G.verdictOf(lp)[0]; }
         const IM = G.ictModel();
         if (I && IM) { const ip = G.pred(IM, I.x).p; e.ictP = +ip.toFixed(4); e.ictModel = G.verdictOf(ip)[0]; }
         try { const nw = JSON.parse(fs.readFileSync(path.join(root, 'log', 'news.json'), 'utf8')); e.news = nw.score; } catch (_) {}
@@ -58,6 +63,7 @@ const ymd = k => new Date(k).toISOString().slice(0, 10);
         e.mv = +mv.toFixed(2);
         const flat = G.verdictOf(e.p)[1] === 'flat';
         e.result = flat ? 'no call' : (Math.sign(mv) === Math.sign(e.p - 0.5) ? 'right' : 'wrong');
+        if (e.liqP != null) e.liqModelResult = G.verdictOf(e.liqP)[1] === 'flat' ? 'no call' : (Math.sign(mv) === Math.sign(e.liqP - 0.5) ? 'right' : 'wrong');
         if (e.ictP != null) e.ictModelResult = G.verdictOf(e.ictP)[1] === 'flat' ? 'no call' : (Math.sign(mv) === Math.sign(e.ictP - 0.5) ? 'right' : 'wrong');
         if (e.ict) e.ictResult = e.ictScore >= 1.5 || e.ictScore <= -1.5 ? (Math.sign(mv) === Math.sign(e.ictScore) ? 'right' : 'wrong') : 'no call';
         lines.push(`Scored ${date}: move ${e.mv}, ${e.result}`);

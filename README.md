@@ -6,4 +6,6 @@
 
 The ICT read is a second, separate call made only from rules in the ICT 2024 Mentorship (NDOG/NWOG gaps, London Judas sweep, overnight range quarter, liquidity pools, Friday retrace, 7 AM fade), with fixed weights and no training. The page backtests it on the same history, shows each rule's own hit rate and ICT's stand-aside days, and the daily job logs and scores it next to the model. The ICT model is a logistic regression trained in the browser on 17 ICT inputs, tested walk-forward against the ICT rules and the main model on the same days.
 
+The Liquidity map marks buy-side and sell-side liquidity on 1h, 15m and 5m (previous day/week highs and lows, Asian and London ranges, swing and equal highs/lows, unfilled FVGs, sweeps) plus VWAP, midnight open, volume node and $50 round numbers, drawn on a chart. The liquidity model combines 1h and 15m liquidity features in one logistic model, walk-forward tested against the ICT and main models on the same days, and logged by the daily job.
+
 Indicator and statistics readings only. Not financial advice.
