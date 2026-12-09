@@ -394,7 +394,7 @@ function showTv(on){$('tvwrap').hidden=!on;$('chart').hidden=on;$('ckey').hidden
 function loadTv(){
   if(window.GNB_HEADLESS)return;const dark=matchMedia('(prefers-color-scheme: dark)').matches,sc=document.createElement('script');
   sc.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';sc.async=true;
-  const hh=Math.round(Math.max(440,Math.min(640,innerHeight*.68)));sc.textContent=JSON.stringify({width:'100%',height:hh,symbol:'OANDA:XAUUSD',interval:'1',timezone:'America/New_York',theme:dark?'dark':'light',style:'1',locale:'en',allow_symbol_change:false,hide_volume:true,save_image:false,support_host:'https://www.tradingview.com'});
+  const hh=Math.round(Math.max(440,Math.min(640,innerHeight*.68)));sc.textContent=JSON.stringify({width:'100%',height:hh,symbol:'OANDA:XAUUSD',interval:'1',timezone:'America/New_York',theme:dark?'dark':'light',style:'1',locale:'en',allow_symbol_change:true,hide_volume:true,hide_side_toolbar:false,hide_top_toolbar:false,withdateranges:true,save_image:true,calendar:false,support_host:'https://www.tradingview.com'});
   $('tvwrap').style.minHeight=hh+'px';$('tvwrap').appendChild(sc);
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('tabs').children)x.setAttribute('aria-pressed',x===b);
