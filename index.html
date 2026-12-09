@@ -93,11 +93,11 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
 
 <section class="card">
   <h2>Chart</h2>
-  <p class="sub" id="chsub">Live OANDA spot XAU/USD from TradingView, tick by tick. Use the Levels tabs to see the 7–10 AM windows shaded with Asian, London and yesterday's levels drawn.</p>
+  <p class="sub" id="chsub">Live OANDA spot XAU/USD from TradingView, tick by tick. Use the Levels tabs to see the 7–10 AM windows shaded with Asian, London and previous-day levels drawn.</p>
   <div class="tabs" id="tabs" role="group" aria-label="Timeframe">
     <button data-tf="tv" aria-pressed="true">Live spot chart</button><button data-tf="15m">Levels 15m</button><button data-tf="1h">Levels 1h</button><button data-tf="4h">Levels 4h</button>
   </div>
-  <div id="tvwrap" class="tradingview-widget-container" style="height:min(520px,68vh);min-height:340px"><div class="tradingview-widget-container__widget" style="height:100%"></div></div>
+  <div id="tvwrap" class="tradingview-widget-container" style="width:100%"><div class="tradingview-widget-container__widget"></div></div>
   <div id="chart" hidden></div>
   <div class="key" id="ckey" hidden><span class="sw" style="background:#d9ae3c55"></span>NY 7–10 AM &nbsp; <span class="sw" style="background:#4b8bf5"></span>EMA 20 &nbsp; <span class="sw" style="background:#a35cf0"></span>EMA 50</div>
 </section>
@@ -394,8 +394,8 @@ function showTv(on){$('tvwrap').hidden=!on;$('chart').hidden=on;$('ckey').hidden
 function loadTv(){
   if(window.GNB_HEADLESS)return;const dark=matchMedia('(prefers-color-scheme: dark)').matches,sc=document.createElement('script');
   sc.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';sc.async=true;
-  sc.textContent=JSON.stringify({autosize:true,symbol:'OANDA:XAUUSD',interval:'1',timezone:'America/New_York',theme:dark?'dark':'light',style:'1',locale:'en',allow_symbol_change:false,hide_volume:true,save_image:false,support_host:'https://www.tradingview.com'});
-  $('tvwrap').appendChild(sc);
+  const hh=Math.round(Math.max(440,Math.min(640,innerHeight*.68)));sc.textContent=JSON.stringify({width:'100%',height:hh,symbol:'OANDA:XAUUSD',interval:'1',timezone:'America/New_York',theme:dark?'dark':'light',style:'1',locale:'en',allow_symbol_change:false,hide_volume:true,save_image:false,support_host:'https://www.tradingview.com'});
+  $('tvwrap').style.minHeight=hh+'px';$('tvwrap').appendChild(sc);
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('tabs').children)x.setAttribute('aria-pressed',x===b);
   if(b.dataset.tf==='tv'){tf='tv';showTv(true);return}tf=b.dataset.tf;showTv(false);drawChart()});
