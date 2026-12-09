@@ -1,1 +1,13 @@
-[]
+[
+ {
+  "date": "2026-12-09",
+  "p": 0.5182,
+  "call": "Neutral",
+  "rule": 40,
+  "price7": 3755.97,
+  "loggedAt": "2026-12-09T17:22:32.606Z",
+  "late": true,
+  "mv": 14.38,
+  "result": "no call"
+ }
+]
