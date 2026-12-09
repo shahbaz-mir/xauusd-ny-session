@@ -93,12 +93,13 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
 
 <section class="card">
   <h2>Chart</h2>
-  <p class="sub">Times on the axis are New York time. Shaded columns are the 7–10 AM sessions.</p>
+  <p class="sub" id="chsub">Live OANDA spot XAU/USD from TradingView, tick by tick. Switch to 1m–4h for the session chart with the 7–10 AM window shaded and key levels drawn.</p>
   <div class="tabs" id="tabs" role="group" aria-label="Timeframe">
-    <button data-tf="1m">1m</button><button data-tf="5m">5m</button><button data-tf="15m" aria-pressed="true">15m</button><button data-tf="1h">1h</button><button data-tf="4h">4h</button>
+    <button data-tf="tv" aria-pressed="true">Live spot</button><button data-tf="1m">1m</button><button data-tf="5m">5m</button><button data-tf="15m">15m</button><button data-tf="1h">1h</button><button data-tf="4h">4h</button>
   </div>
-  <div id="chart"></div>
-  <div class="key"><span class="sw" style="background:#d9ae3c55"></span>NY 7–10 AM &nbsp; <span class="sw" style="background:#4b8bf5"></span>EMA 20 &nbsp; <span class="sw" style="background:#a35cf0"></span>EMA 50</div>
+  <div id="tvwrap" class="tradingview-widget-container" style="height:min(520px,68vh);min-height:340px"><div class="tradingview-widget-container__widget" style="height:100%"></div></div>
+  <div id="chart" hidden></div>
+  <div class="key" id="ckey" hidden><span class="sw" style="background:#d9ae3c55"></span>NY 7–10 AM &nbsp; <span class="sw" style="background:#4b8bf5"></span>EMA 20 &nbsp; <span class="sw" style="background:#a35cf0"></span>EMA 50</div>
 </section>
 
 <section class="card">
@@ -141,7 +142,7 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
 
 <footer class="card">
   <p><b>Not financial advice.</b> These are indicator and statistics readings, not trade signals. Intraday gold is noisy; even a good edge is wrong often. Size small and use stops.</p>
-  <p>Data: gold candles come from PAX Gold (PAXG/USDT, a token backed 1:1 by gold) on Binance's public market-data feed, shifted to the XAU spot price from gold-api.com. News sentiment is scored from free public headlines (Google News) by an hourly GitHub job. Cross-market inputs: EUR/USD (EUR/USDT), gold priced in euros (XAU/EUR, derived), BTC as a risk-mood gauge, and order flow (share of buyer-initiated volume). Free browser feeds for intraday EUR/JPY and GBP/EUR were not available, so they are not used. PAXG trades on weekends while spot gold does not; weekend candles are not real gold market moves.</p>
+  <p>Live chart: TradingView widget, OANDA XAU/USD spot. Data for the call: gold candles come from PAX Gold (PAXG/USDT, a token backed 1:1 by gold) on Binance's public market-data feed, shifted to the XAU spot price from gold-api.com. News sentiment is scored from free public headlines (Google News) by an hourly GitHub job. Cross-market inputs: EUR/USD (EUR/USDT), gold priced in euros (XAU/EUR, derived), BTC as a risk-mood gauge, and order flow (share of buyer-initiated volume). Free browser feeds for intraday EUR/JPY and GBP/EUR were not available, so they are not used. PAXG trades on weekends while spot gold does not; weekend candles are not real gold market moves.</p>
 </footer>
 </div>
 
@@ -151,7 +152,7 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
 const H=3600e3, M15=900e3, M5=300e3, D=864e5;
 const $=id=>document.getElementById(id);
 const HOSTS=['https://data-api.binance.vision','https://api.binance.com','https://api1.binance.com'];
-let host=0, spotOff=0, spotOk=false, tf='15m', chart=null, cs=null, e20s=null, e50s=null, sess=null, plines=[];
+let host=0, spotOff=0, spotOk=false, tf='tv', ctf='15m', chart=null, cs=null, e20s=null, e50s=null, sess=null, plines=[];
 const S={};           // prepared series
 let model=null, report=null, today=null;
 
@@ -376,7 +377,7 @@ function initChart(){
 }
 let lastTf=null;
 function drawChart(){
-  if(!chart)return;const s=tf==='1h'?S.g:S[tf];if(!s)return;
+  if(!chart||tf==='tv')return;const s=tf==='1h'?S.g:S[tf];if(!s)return;
   const tt=t=>(t+off(t))/1000;
   cs.setData(s.bars.map(b=>({time:tt(b.t),open:b.o+spotOff,high:b.h+spotOff,low:b.l+spotOff,close:b.c+spotOff})));
   e20s.setData(s.bars.map((b,i)=>({time:tt(b.t),value:s.e20[i]+spotOff})));e50s.setData(s.bars.map((b,i)=>({time:tt(b.t),value:s.e50[i]+spotOff})));
@@ -388,7 +389,17 @@ function drawLines(lv){
   [['Asia H',lv.asiaH,'#c9a227'],['Asia L',lv.asiaL,'#c9a227'],['Yday H',lv.pdh,'#8a8d94'],['Yday L',lv.pdl,'#8a8d94'],['VWAP',lv.vwap,'#4b8bf5']].forEach(([t,v,c])=>{
     if(v!=null)plines.push(cs.createPriceLine({price:v+spotOff,color:c,lineWidth:1,lineStyle:2,axisLabelVisible:true,title:t}))});
 }
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tf=b.dataset.tf;for(const x of $('tabs').children)x.setAttribute('aria-pressed',x===b);drawChart()});
+function showTv(on){$('tvwrap').hidden=!on;$('chart').hidden=on;$('ckey').hidden=on;
+  $('chsub').textContent=on?'Live OANDA spot XAU/USD from TradingView, tick by tick. Switch to 1m–4h for the session chart with the 7–10 AM window shaded and key levels drawn.':'Session chart: New York time on the axis, 7–10 AM sessions shaded, key levels drawn. Prices calibrated to spot.'}
+function loadTv(){
+  if(window.GNB_HEADLESS)return;const dark=matchMedia('(prefers-color-scheme: dark)').matches,sc=document.createElement('script');
+  sc.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';sc.async=true;
+  sc.textContent=JSON.stringify({autosize:true,symbol:'OANDA:XAUUSD',interval:'1',timezone:'America/New_York',theme:dark?'dark':'light',style:'1',locale:'en',allow_symbol_change:false,hide_volume:true,save_image:false,support_host:'https://www.tradingview.com'});
+  $('tvwrap').appendChild(sc);
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('tabs').children)x.setAttribute('aria-pressed',x===b);
+  if(b.dataset.tf==='tv'){tf='tv';showTv(true);return}tf=b.dataset.tf;showTv(false);drawChart()});
+loadTv();
 
 /* ---------- news sentiment (from GitHub job) ---------- */
 let news=null;
