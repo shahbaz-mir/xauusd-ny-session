@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-09T17:40:10.504Z",
- "score": -0.174,
- "n": 188,
- "scored": 61,
- "bull": 22,
- "bear": 39,
+ "updatedAt": "2026-12-10T07:08:49.224Z",
+ "score": -0.113,
+ "n": 176,
+ "scored": 67,
+ "bull": 29,
+ "bear": 38,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Stocks near flat, US yields ease ahead of Fed",
-   "src": "شبكة تواصل الإخبارية",
-   "time": "2026-12-09T17:31:48.000Z",
-   "s": 0.5
-  },
-  {
-   "t": "U.S. Dollar Moves Lower Ahead Of Fed Decision: Analysis For EUR/USD, GBP/USD, USD/CAD, USD/JPY",
-   "src": "FXEmpire",
-   "time": "2026-12-09T17:22:59.000Z",
-   "s": 0.7
-  },
-  {
-   "t": "European stocks climb; US Treasury yields fall before Fed rate decision",
-   "src": "Business Post",
-   "time": "2026-12-09T17:19:57.000Z",
-   "s": 0.5
-  },
-  {
-   "t": "Gold rises 0.70% as Treasury yields dip below 5% and the dollar pulls back ahead of the Fed decision.",
-   "src": "Pluang",
-   "time": "2026-12-09T17:01:16.000Z",
-   "s": 1
-  },
-  {
-   "t": "Trump Tells the Fed \"There Is No Inflation\" Before Expected Rate Hike",
-   "src": "24/7 Wall St.",
-   "time": "2026-12-09T16:27:00.000Z",
+   "t": "Analysis-Investors brace for growth risks as Fed signals more rate hikes",
+   "src": "Bradenton Herald",
+   "time": "2026-12-10T06:41:06.000Z",
    "s": -0.7
   },
   {
-   "t": "Here’s what a likely Fed rate hike means for agricultural markets",
-   "src": "Pro Farmer",
-   "time": "2026-12-09T16:17:04.000Z",
+   "t": "Silver Price Forecast: XAG/USD tumbles to near $45.50 as Fed signals two rate hikes for 2027",
+   "src": "www.tmgm.com",
+   "time": "2026-12-10T06:21:56.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold Price Forecast: Gold Rebounds as Treasury Yields Ease",
-   "src": "FXEmpire",
-   "time": "2026-12-09T16:09:20.000Z",
+   "t": "Global Gold Prices Fall Nearly 2% After US Fed Rate Hike",
+   "src": "https://www.businesstimes-bd.com/",
+   "time": "2026-12-10T06:07:38.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold Price Forecast: FED Rate Decision Not As Hawkish, XAU Rebounds Toward $4,000 Level",
+   "src": "FXLeaders",
+   "time": "2026-12-10T06:04:31.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "Gold and silver prices rise",
+   "src": "OnlineKhabar English News",
+   "time": "2026-12-10T06:01:00.000Z",
    "s": 1
   },
   {
-   "t": "Gold climbs toward $3,800 as Fed rate decision takes center stage",
-   "src": "FXStreet",
-   "time": "2026-12-09T16:01:11.000Z",
+   "t": "Golds Holds Gain as Traders Assess Fed Signals on Rate Hikes",
+   "src": "Bloomberg",
+   "time": "2026-12-10T05:52:00.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "Gold price rises by Rs 400 per tola in Nepali market",
+   "src": "myRepublica",
+   "time": "2026-12-10T05:20:04.000Z",
    "s": 1
   },
   {
-   "t": "Dollar steadies ahead of expected Fed hike",
-   "src": "Reuters",
-   "time": "2026-12-09T17:14:44.000Z",
+   "t": "Japanese bond yields rise ahead of five-year debt auction; BOJ rate outlook in focus",
+   "src": "The Economic Times",
+   "time": "2026-12-10T05:01:46.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "Gold price forecast ahead of the US consumer inflation report: can it hit $4,000?",
+   "src": "Invezz",
+   "time": "2026-12-10T07:01:02.000Z",
    "s": 0
   },
   {
-   "t": "Gold Price Forecast — XAU/USD ($3,788) $3,870 Upside Target on Fed Hike and 2027 Dots",
-   "src": "TradingNEWS",
-   "time": "2026-12-09T17:14:17.000Z",
+   "t": "Gold Rate Today in India, 10 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
+   "src": "Kotak Neo",
+   "time": "2026-12-10T06:38:13.000Z",
    "s": 0
   }
  ]
