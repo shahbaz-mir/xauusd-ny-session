@@ -39,6 +39,8 @@ header h1{font-size:18px;margin:0;font-weight:600}
 #tvbox:fullscreen{background:var(--bg);padding:10px;overflow:auto}
 .viewbar{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap}
 .viewbar button,.shbtn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+[hidden]{display:none!important}
+.pagelink{display:inline-flex;align-items:center;font-size:14px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
 .viewbar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 h2.sh{display:flex;justify-content:space-between;align-items:center;gap:10px}.shbtn{min-height:36px;font-weight:500;flex:none}
 .card.collapsed{padding-bottom:12px}.card.collapsed>:not(.sh){display:none}
@@ -91,7 +93,8 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
   <h1>Gold · XAU/USD</h1>
   <span class="px" id="px">—</span><span class="chg" id="chg"></span><span class="live" id="live">Connecting</span>
   <div class="src" id="src">Connecting to price feed…</div>
-  <div class="viewbar"><button id="minbtn" aria-pressed="false">Minimal view</button><button id="allbtn">Show all sections</button></div>
+  <div class="viewbar" id="viewbar"><button id="minbtn" aria-pressed="false">Minimal view</button><button id="allbtn">Show all sections</button><a class="pagelink" href="liquidity.html">Liquidity page</a></div>
+  <div class="viewbar" id="liqbar" hidden><a class="pagelink" href="./">← Back to main page</a></div>
 </header>
 
 <section class="card hero" id="hero">
@@ -1199,6 +1202,8 @@ boot();
 /* hide / show sections, remembered on this device */
 (function(){
   const K='gnb.view.v1';let st={min:false,col:{}};
+  const LIQP=new URLSearchParams(location.search).get('page')==='liquidity'; // the separate Liquidity page shows only the Liquidity map
+  if(LIQP){document.title='Gold liquidity map';document.querySelector('header h1').textContent='Gold · Liquidity';document.getElementById('viewbar').hidden=true;document.getElementById('liqbar').hidden=false}
   try{Object.assign(st,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
   const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
   const secs=[...document.querySelectorAll('section.card')],foot=document.querySelector('footer');
@@ -1212,10 +1217,10 @@ boot();
     s._btn=b;
   });
   function apply(){
-    secs.forEach(s=>{const c=!!st.col[s.id];s.classList.toggle('collapsed',c);if(s._btn){s._btn.textContent=c?'Show':'Hide';s._btn.setAttribute('aria-expanded',!c)}
+    secs.forEach(s=>{if(LIQP){s.hidden=s.id!=='liq';s.classList.remove('collapsed');if(s._btn)s._btn.hidden=true;return}const c=!!st.col[s.id];s.classList.toggle('collapsed',c);if(s._btn){s._btn.textContent=c?'Show':'Hide';s._btn.setAttribute('aria-expanded',!c)}
       s.hidden=st.min&&s.id!=='hero'&&s.dataset.core!=='1'});
     document.querySelectorAll('.grid2').forEach(g=>{if(g.closest('section'))return;g.hidden=[...g.children].every(c=>c.hidden)});
-    if(foot)foot.classList.toggle('minimal',st.min);
+    if(foot)foot.classList.toggle('minimal',st.min||LIQP);
     document.getElementById('minbtn').setAttribute('aria-pressed',st.min);
   }
   document.getElementById('minbtn').addEventListener('click',()=>{st.min=!st.min;save();apply()});
