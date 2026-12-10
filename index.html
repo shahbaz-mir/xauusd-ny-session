@@ -164,7 +164,9 @@ footer{font-size:13px;color:var(--mut);line-height:1.5}
     <span class="tbtn" id="liqlv" role="group" aria-label="Levels"><button data-l="all" aria-pressed="true">All levels</button><button data-l="1h" aria-pressed="false">1h</button><button data-l="15m" aria-pressed="false">15m</button><button data-l="5m" aria-pressed="false">5m</button></span></div>
   <div id="liqchart" style="height:min(480px,62vh);min-height:320px;position:relative"></div>
   <p class="when" id="liqnear"></p>
-  <div id="h1box"><div class="scroll"><table class="t" id="h1tab"><tr><td class="note">Loading…</td></tr></table></div>
+  <div id="h1box"><div class="scroll"><table class="t" id="h1common"></table></div>
+  <p class="note" style="margin:4px 0 12px">Purple dashed lines on the chart are these live common zones, named by the methods that agree. They are recalculated from the current price every 30 seconds.</p>
+  <div class="scroll"><table class="t" id="h1tab"><tr><td class="note">Loading…</td></tr></table></div>
   <p class="sub" id="h1sub" style="margin-top:12px"></p>
   <div class="scroll"><table class="t" id="h1grid"></table></div></div>
   <h2 style="margin-top:14px">Common liquidity draw</h2>
@@ -588,7 +590,7 @@ function liqAt(k,T,full){ // all liquidity at time T for trading day k; full=tru
   const vwap=sess.v>0?sess.pv/sess.v:c,mo=(G.bars[firstAt(G,at(k,0))]||{}).o;
   let vn=null,vm=-1;{const j0=firstAt(G,at(addD(pk,-1),18)),j1=lastClosed(G,at(pk,17));for(let j=j0;j>=0&&j<=j1;j++)if(G.bars[j].v>vm){vm=G.bars[j].v;vn=(G.bars[j].h+G.bars[j].l+G.bars[j].c)/3}}
   const r50=Math.floor(c/50)*50;
-  const ref=[['Session VWAP (from 6 PM)',vwap],['Midnight open',mo],['Yesterday\'s highest-volume hour',vn],['Round number $'+(r50+50),r50+50],['Round number $'+r50,r50]];
+  const ref=[['Session VWAP (from 6 PM)',vwap],['Midnight open',mo],['Yesterday\'s highest-volume hour',vn],...(s50=>[['Round number $'+(s50+50),s50+50-spotOff],['Round number $'+s50,s50-spotOff]])(Math.floor((c+spotOff)/50)*50)];
   const fv=fvgOf(L15,so,T);
   // model inputs
   const un=lv.filter(l=>!l.taken),up=un.filter(l=>l.side>0&&l.p>c),dn=un.filter(l=>l.side<0&&l.p<c);
@@ -652,7 +654,7 @@ function renderLiq(){
   $('liqnear').innerHTML=DL.show.length?DL.show.map(l=>`Draw on liquidity ${l.side>0?'▲':'▼'} <b class="${l.side>0?'up':'dn'}">${esc(dolName(l))} ${P(l.p)}</b>`).join(' · ')+(DL.pr?'':DL.show.length>1?' (no lean from the liquidity model, so both sides are shown)':` (no untaken ${DL.up?'sell':'buy'}-side pool within range)`):'No untaken liquidity pool within range.';
   QL.L=L;QL.cz=renderConf(k,c);renderFlows(k);QL.op=optAt(now);
   $('h1box').hidden=liqMode!=='h';
-  if(liqMode==='h'){const H1=renderH1(QL,c,now,grp);QL.cz=[];drawLiq(QL,H1);return}
+  if(liqMode==='h'){const H1=renderH1(QL,c,now,grp);QL.cz=H1.cz;drawLiq(QL,H1);return}
   drawLiq(QL,DL);
 }
 const DOLN={'Previous day high':'Previous Day High (PDH)','Previous day low':'Previous Day Low (PDL)','Previous week high':'Previous Week High (PWH)','Previous week low':'Previous Week Low (PWL)',
@@ -660,7 +662,7 @@ const DOLN={'Previous day high':'Previous Day High (PDH)','Previous day low':'Pr
 function dolName(l){return l.key?DOLN[l.kind]||l.kind:l.eq?`${l.tf} ${l.side>0?'Equal Highs (EQH)':'Equal Lows (EQL)'}`:`${l.tf} ${l.side>0?'Swing High':'Swing Low'}`}
 function renderH1(QL,c,now,grp){ // next 60 minutes from now, any time of day
   const pc=x=>isFinite(x)?Math.round(x*100)+'%':'—',a=QL.a,end=now+H,si=h1Sess(now);
-  if(h1Key(now)==null){$('liqnear').innerHTML='Gold is closed right now (5–6 PM New York break or the weekend). The next-hour draw starts again when it reopens.';$('h1tab').innerHTML='';h1Grid(si);return{show:[]}}
+  if(h1Key(now)==null){$('liqnear').innerHTML='Gold is closed right now (5–6 PM New York break or the weekend). The next-hour draw starts again when it reopens.';$('h1tab').innerHTML='';$('h1common').innerHTML='';h1Grid(si);return{show:[]}}
   const lv=grp(h1Levels(QL,c).filter(l=>liqLvF==='all'||l.tf===liqLvF)).map(l=>{const d=Math.abs(l.p-c)/a,x={...l,d};x.pr=h1Prob(x,now);return x}).filter(l=>l.pr);
   const pick=sd=>{const cs=lv.filter(l=>l.side===sd).sort((x,y)=>x.d-y.d),st=cs.filter(l=>(l.key||l.eq)&&l.pr.p>=.2);return st[0]||cs[0]||null};
   const show=[pick(1),pick(-1)].filter(Boolean).sort((x,y)=>y.pr.p-x.pr.p);
@@ -672,7 +674,14 @@ function renderH1(QL,c,now,grp){ // next 60 minutes from now, any time of day
   const rows=lv.map(l=>({l,now:0})).concat([{now:1,l:{p:c}}]).sort((x,y)=>y.l.p-x.l.p);
   $('h1tab').innerHTML='<tr><th>Level</th><th class="r">Price</th><th class="r">Distance</th><th class="r">Chance it is hit in the next 60 min</th></tr>'+rows.map(({l,now:n})=>n?`<tr class="now"><td>Now</td><td class="r">${P(l.p)}</td><td></td><td></td></tr>`:
     `<tr><td class="${l.side>0?'up':'dn'}">${show.includes(l)?'<b>':''}${esc(`${l.tf} ${l.kind}`)}${show.includes(l)?'</b>':''}</td><td class="r">${P(l.p)}</td><td class="r">$${money(Math.abs(l.p-c))} · ${l.d.toFixed(2)} ATR</td><td class="r"><b>${pc(l.pr.p)}</b></td></tr>`).join('');
-  h1Grid(si);return{show};
+  // common liquidity right now: zones where several methods agree, from the live price
+  const C=confAt(QL.k,now),short=n=>n.replace('Previous day','Prev day').replace('Previous week','Prev week');
+  const zs=C?C.zones.filter(z=>z.score>=2&&(z.side>0?z.p>c:z.p<c)).map(z=>{const d=Math.abs(z.p-c)/a,pr=h1Prob({d},now);return{...z,side:z.p>c?1:-1,d,pr}}).filter(z=>z.pr):[];
+  const cz=[1,-1].flatMap(sd=>zs.filter(z=>z.side===sd).sort((x,y)=>y.score-x.score||x.d-y.d).slice(0,2));
+  cz.forEach(z=>{const nm=[...new Set(z.items.map(i=>short(i.n)))];z.names=nm;z.title=`Common ${z.side>0?'▲':'▼'} ${nm.slice(0,3).join(' + ')}${nm.length>3?` +${nm.length-3}`:''} · ${pc(z.pr.p)}`});
+  $('h1common').innerHTML=cz.length?'<tr><th>Common liquidity (live)</th><th class="r">Price</th><th>Methods agreeing</th><th class="r">Distance</th><th class="r">Chance hit in next 60 min</th></tr>'+cz.slice().sort((x,y)=>y.p-x.p).map(z=>
+    `<tr><td class="${z.side>0?'up':'dn'}"><b>${z.side>0?'▲ Above':'▼ Below'}</b></td><td class="r">${P(z.p)}</td><td style="white-space:normal">${z.score} · ${esc(z.names.join(', '))}</td><td class="r">$${money(Math.abs(z.p-c))} · ${z.d.toFixed(2)} ATR</td><td class="r"><b>${pc(z.pr.p)}</b></td></tr>`).join(''):'<tr><td class="note">No zone where two or more methods agree within 2.5 ATR of price right now.</td></tr>';
+  h1Grid(si);return{show,cz};
 }
 function h1Grid(si){
   const R=h1Rep,pc=x=>isFinite(x)?Math.round(x*100)+'%':'—';if(!R)return;
@@ -697,11 +706,11 @@ function drawLiq(QL,L){
   liqCS.setData(B.map(b=>({time:(b.t+off(b.t))/1000,open:b.o+spotOff,high:b.h+spotOff,low:b.l+spotOff,close:b.c+spotOff})));
   liqDS.setData(B.filter(b=>b.tb!=null).map(b=>{const d=2*b.tb-b.v;return{time:(b.t+off(b.t))/1000,value:d,color:d>=0?'rgba(47,182,124,.55)':'rgba(229,84,74,.55)'}}));
   const lvls=(QL.L||[]).filter(l=>!L.show.some(d=>Math.abs(d.p-l.p)<.05*QL.a&&d.side===l.side));
-  const sig=liqTF+liqLvF+(QL.cz||[]).map(z=>z.p.toFixed(1)).join(',')+L.show.map(l=>l.p.toFixed(1)+(l.title||'')).join(',')+'|'+lvls.map(l=>l.p.toFixed(1)+(l.taken?1:0)).join(',')+Math.round(spotOff)+(QL.op?QL.op.asof:'');
+  const sig=liqTF+liqLvF+(QL.cz||[]).map(z=>z.p.toFixed(1)+(z.title||'')).join(',')+L.show.map(l=>l.p.toFixed(1)+(l.title||'')).join(',')+'|'+lvls.map(l=>l.p.toFixed(1)+(l.taken?1:0)).join(',')+Math.round(spotOff)+(QL.op?QL.op.asof:'');
   if(sig!==liqSig){liqLines.forEach(x=>liqCS.removePriceLine(x));liqLines=[];liqSig=sig;
     lvls.forEach(l=>liqLines.push(liqCS.createPriceLine({price:l.p+spotOff,color:l.taken?'#8a8d94':l.side>0?'#2f8cf0':'#e5544a',lineWidth:l.key||l.eq?2:1,lineStyle:l.taken?1:l.key||l.eq?0:2,axisLabelVisible:true,
       title:(l.taken?(l.swept?'Swept ':'Run ')+'':'')+dolName(l)})));
-    (QL.cz||[]).forEach(z=>liqLines.push(liqCS.createPriceLine({price:z.p+spotOff,color:'#a35cf0',lineWidth:2,lineStyle:2,axisLabelVisible:true,title:`Common draw ${Math.round(z.pr.p*100)}% · ${z.score} methods`})));
+    (QL.cz||[]).forEach(z=>liqLines.push(liqCS.createPriceLine({price:z.p+spotOff,color:'#a35cf0',lineWidth:2,lineStyle:2,axisLabelVisible:true,title:z.title||`Common draw ${Math.round(z.pr.p*100)}% · ${z.score} methods`})));
     const op=QL.op;if(op)[['callWall','Options call wall'],['putWall','Options put wall'],['maxPain','Max pain '+(op.expiry||'').slice(5)],['flip','Gamma flip']].forEach(([f,t])=>{if(op[f])liqLines.push(liqCS.createPriceLine({price:op[f],color:'#e08a1e',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:t}))});
     L.show.forEach(l=>liqLines.push(liqCS.createPriceLine({price:l.p+spotOff,color:l.side>0?'#2f8cf0':'#e5544a',lineWidth:3,lineStyle:0,axisLabelVisible:true,title:l.title||`DOL ${l.side>0?'▲':'▼'} ${dolName(l)} ${P(l.p)}`})))}
 }
@@ -750,7 +759,7 @@ function confAt(k,T){
   const on=agg(G,at(addD(k,-1),18),T);if(on)add(5,'Overnight 50%',(on.h+on.l)/2);
   let ar=0,an=0,d2=pk;for(let j=0;j<10;j++){const x=agg(G,at(addD(d2,-1),18),at(d2,17));if(x){ar+=x.h-x.l;an++}d2=prevTD(d2)}
   if(an&&on){const adr=ar/an;add(6,'ADR high (low + ADR)',on.l+adr);add(6,'ADR low (high − ADR)',on.h-adr)}
-  const r=Math.floor(c/25)*25;[r-25,r,r+25,r+50].forEach(x=>add(7,'$'+x,x));
+  const r=Math.floor((c+spotOff)/25)*25;[r-25,r,r+25,r+50].forEach(x=>add(7,'$'+x,x-spotOff)); // round numbers in spot terms
   Q.fv.forEach(g=>add(8,`15m ${g.d>0?'bullish':'bearish'} FVG midpoint`,g.ce));
   const sess=agg(G,at(addD(k,-1),18),T);if(sess&&sess.v>0)add(9,'Session VWAP',sess.pv/sess.v);const mo=(G.bars[firstAt(G,at(k,0))]||{}).o;add(9,'Midnight open',mo);
   const op=optAt(T);if(op){add(10,'Options call wall',op.callWall-spotOff);add(10,'Options put wall',op.putWall-spotOff);add(10,'Options max pain',op.maxPain-spotOff);add(10,'Options gamma flip',op.flip-spotOff)}
