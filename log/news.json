@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-10T07:08:49.224Z",
- "score": -0.113,
- "n": 176,
- "scored": 67,
- "bull": 29,
- "bear": 38,
+ "updatedAt": "2026-12-11T00:44:52.635Z",
+ "score": -0.536,
+ "n": 189,
+ "scored": 73,
+ "bull": 13,
+ "bear": 60,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Analysis-Investors brace for growth risks as Fed signals more rate hikes",
-   "src": "Bradenton Herald",
-   "time": "2026-12-10T06:41:06.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "Silver Price Forecast: XAG/USD tumbles to near $45.50 as Fed signals two rate hikes for 2027",
-   "src": "www.tmgm.com",
-   "time": "2026-12-10T06:21:56.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "Global Gold Prices Fall Nearly 2% After US Fed Rate Hike",
-   "src": "https://www.businesstimes-bd.com/",
-   "time": "2026-12-10T06:07:38.000Z",
+   "t": "Gold holds decline as stubborn US inflation fuels rate hike bets",
+   "src": "The Business Times",
+   "time": "2026-12-11T00:38:00.000Z",
    "s": -1
   },
   {
-   "t": "Gold Price Forecast: FED Rate Decision Not As Hawkish, XAU Rebounds Toward $4,000 Level",
-   "src": "FXLeaders",
-   "time": "2026-12-10T06:04:31.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "Gold and silver prices rise",
-   "src": "OnlineKhabar English News",
-   "time": "2026-12-10T06:01:00.000Z",
+   "t": "Gold's Rebound Still Leaves 'Return to Prior High' in Doubt: Daishin Securities Cites 'Liquidity Limits'",
+   "src": "BigGo Finance",
+   "time": "2026-12-11T00:35:00.000Z",
    "s": 1
   },
   {
-   "t": "Golds Holds Gain as Traders Assess Fed Signals on Rate Hikes",
+   "t": "US Treasury yields fall amid persistent inflation concerns.",
+   "src": "Vietnam.vn",
+   "time": "2026-12-11T00:34:15.000Z",
+   "s": 0.5
+  },
+  {
+   "t": "Gold Holds Decline as Stubborn US Inflation Fuels Rate-Hike Bets",
    "src": "Bloomberg",
-   "time": "2026-12-10T05:52:00.000Z",
-   "s": -0.7
+   "time": "2026-12-10T23:35:47.000Z",
+   "s": -1
   },
   {
-   "t": "Gold price rises by Rs 400 per tola in Nepali market",
-   "src": "myRepublica",
-   "time": "2026-12-10T05:20:04.000Z",
-   "s": 1
+   "t": "Gold tumbles below $3,700 as Fed raises rates and signals more increases next year",
+   "src": "FXStreet",
+   "time": "2026-12-10T23:20:42.000Z",
+   "s": -1
   },
   {
-   "t": "Japanese bond yields rise ahead of five-year debt auction; BOJ rate outlook in focus",
-   "src": "The Economic Times",
-   "time": "2026-12-10T05:01:46.000Z",
-   "s": -0.5
+   "t": "Gold plunges nearly 4%, silver drops 8% amid Fed fears and equity selloff – Kitco PM Report",
+   "src": "Kitco",
+   "time": "2026-12-10T23:19:28.000Z",
+   "s": -1
   },
   {
-   "t": "Gold price forecast ahead of the US consumer inflation report: can it hit $4,000?",
-   "src": "Invezz",
-   "time": "2026-12-10T07:01:02.000Z",
+   "t": "Stocks sell off with AI shares, bonds get safe-haven bid",
+   "src": "Reuters",
+   "time": "2026-12-10T23:00:59.000Z",
+   "s": 0.5
+  },
+  {
+   "t": "Dollar jumps 1.00% as gold slides 2.58% and euro falls to $1.0765",
+   "src": "CEO Economy",
+   "time": "2026-12-10T22:22:46.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold (XAUUSD), Silver, Platinum Forecasts – Gold Dives 2.5% As Dollar Tests Yearly Highs",
+   "src": "FXEmpire",
+   "time": "2026-12-11T00:27:37.000Z",
    "s": 0
   },
   {
-   "t": "Gold Rate Today in India, 10 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
-   "src": "Kotak Neo",
-   "time": "2026-12-10T06:38:13.000Z",
+   "t": "A 67-Year-Old Moved $100,000 of Her IRA Into Gold the Day It Hit a Record. It's Worth $71,125 Now, and Selling Would Lock In the Loss",
+   "src": "24/7 Wall St.",
+   "time": "2026-12-11T00:13:00.000Z",
    "s": 0
   }
  ]
