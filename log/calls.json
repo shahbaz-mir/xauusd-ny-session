@@ -9,5 +9,26 @@
   "late": true,
   "mv": 14.38,
   "result": "no call"
+ },
+ {
+  "date": "2026-12-10",
+  "p": 0.5435,
+  "call": "Leaning bullish",
+  "rule": 0,
+  "price7": 3761.83,
+  "loggedAt": "2026-12-11T04:12:52.479Z",
+  "late": true,
+  "ict": "No ICT edge",
+  "ictScore": -0.5,
+  "liqP": 0.4862,
+  "liqModel": "Neutral",
+  "ictP": 0.4934,
+  "ictModel": "Neutral",
+  "news": -0.536,
+  "mv": -14.36,
+  "result": "wrong",
+  "liqModelResult": "no call",
+  "ictModelResult": "no call",
+  "ictResult": "no call"
  }
 ]
