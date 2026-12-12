@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-11T15:51:33.987Z",
- "score": -0.383,
+ "updatedAt": "2026-12-12T08:28:59.815Z",
+ "score": -0.015,
  "n": 182,
- "scored": 72,
- "bull": 21,
- "bear": 51,
+ "scored": 54,
+ "bull": 27,
+ "bear": 27,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Gold could rebound 20% in 2027: World Gold Council",
-   "src": "The Northern Miner",
-   "time": "2026-12-11T15:19:30.000Z",
-   "s": 1
+   "t": "Gold Prices Fall to JD 76.10 per Gram Locally...",
+   "src": "Jordan News",
+   "time": "2026-12-12T07:48:16.000Z",
+   "s": -1
   },
   {
-   "t": "BofA's Hartnett Says Wait For Fed Rate Cuts Before Buying Risk Assets — Flags AI Debt Crisis Risk",
-   "src": "TradingView",
-   "time": "2026-12-11T14:57:36.000Z",
-   "s": 0.7
-  },
-  {
-   "t": "US Dollar and Gold Outlook 2027: What the Fed Rate Hike and CPI Reveal",
-   "src": "VT Markets",
-   "time": "2026-12-11T14:48:05.000Z",
+   "t": "Gold Survey Shows Wall Street Split After Fed Rate Hike",
+   "src": "Demokratis.co.id",
+   "time": "2026-12-12T07:44:45.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold Price Forecast: I Remain Bearish as Dollar Strength Caps Gains",
-   "src": "FXEmpire",
-   "time": "2026-12-11T14:44:18.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "Gold Holds Decline as Stubborn US Inflation Fuels Rate-Hike Bets",
-   "src": "Bloomberg.com",
-   "time": "2026-12-11T13:58:26.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold and silver rebound as crude oil, U.S. dollar and Treasury yields retreat – Kitco AM Report",
-   "src": "Kitco",
-   "time": "2026-12-11T13:51:20.000Z",
+   "t": "Gold rebounds as dollar and U.S. Treasury yields decline",
+   "src": "سانا",
+   "time": "2026-12-12T06:40:04.000Z",
    "s": 1
   },
   {
-   "t": "Could Lundin Gold remain a standout even if gold prices retreat? | 2026-12-11 | Investing News",
-   "src": "Stockhouse",
-   "time": "2026-12-11T13:35:47.000Z",
+   "t": "Gold Could Gain Up to 20% Next Year, Industry Body Says",
+   "src": "WSJ",
+   "time": "2026-12-12T06:11:35.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold prices rebound but can momentum last? Here's what factors can impact rates and investors should keep in mind",
+   "src": "Livemint",
+   "time": "2026-12-12T04:17:14.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold Prices Slide 2% as Hawkish Fed Rate Hike and 21-Month High Dollar Crush Bullion’s Three-Week Rally",
+   "src": "HDFC Sky",
+   "time": "2026-12-12T03:50:18.000Z",
    "s": -1
   },
   {
-   "t": "Infographic: Domestic and global gold prices fall sharply on December 11",
-   "src": "Nhan Dan Online",
-   "time": "2026-12-11T13:27:42.000Z",
-   "s": -1
+   "t": "Antam gold price in Indonesia's Palembang rises by IDR 10,000, buyback jumps IDR 28,000 per gram",
+   "src": "BigGo Finance",
+   "time": "2026-12-12T02:55:00.000Z",
+   "s": 1
   },
   {
-   "t": "Gold Price Forecast – A Brief Pullback Before Heading Higher",
+   "t": "Gold (XAUUSD), Silver, Platinum Forecasts – Gold Rebounds As Oil Dives 5%",
    "src": "FXEmpire",
-   "time": "2026-12-11T15:45:27.000Z",
+   "time": "2026-12-12T02:29:00.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold price forecast 2027: How stronger dollar, US Fed rates, geopolitical risks and inflation could shape your returns",
+   "src": "Livemint",
+   "time": "2026-12-12T08:01:51.000Z",
    "s": 0
   },
   {
-   "t": "Texas taps rainy-day fund for $500M gold buy",
-   "src": "www.northernminer.com",
-   "time": "2026-12-11T15:44:22.000Z",
+   "t": "Gold and silver prices in India, 12 December: Domestic rates fall amid selling pressure",
+   "src": "India News Network",
+   "time": "2026-12-12T07:35:24.000Z",
    "s": 0
   }
  ]
