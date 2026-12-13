@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-12T08:28:59.815Z",
- "score": -0.015,
- "n": 182,
- "scored": 54,
- "bull": 27,
- "bear": 27,
+ "updatedAt": "2026-12-13T13:55:23.453Z",
+ "score": -0.215,
+ "n": 149,
+ "scored": 34,
+ "bull": 13,
+ "bear": 21,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 100"
+  "Google News: Fed and dollar: 50"
  ],
  "heads": [
   {
-   "t": "Gold Prices Fall to JD 76.10 per Gram Locally...",
-   "src": "Jordan News",
-   "time": "2026-12-12T07:48:16.000Z",
-   "s": -1
+   "t": "Gold Price Today: Bullion Rebounds to $3,732 as Markets Weigh Fed Policy and 2027 Outlook",
+   "src": "Aktualita.co",
+   "time": "2026-12-13T13:47:51.000Z",
+   "s": 1
   },
   {
-   "t": "Gold Survey Shows Wall Street Split After Fed Rate Hike",
-   "src": "Demokratis.co.id",
-   "time": "2026-12-12T07:44:45.000Z",
+   "t": "India’s Gold Loan Boom Was Built On Rising Prices, Not New Borrowers: Here’s The Proof",
+   "src": "NDTV Profit",
+   "time": "2026-12-13T11:12:02.000Z",
+   "s": 1
+  },
+  {
+   "t": "Indian Markets Show Resilience Amid Global Pressure and US Rate Hike",
+   "src": "India News Network",
+   "time": "2026-12-13T10:01:35.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold rebounds as dollar and U.S. Treasury yields decline",
-   "src": "سانا",
-   "time": "2026-12-12T06:40:04.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold Could Gain Up to 20% Next Year, Industry Body Says",
-   "src": "WSJ",
-   "time": "2026-12-12T06:11:35.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold prices rebound but can momentum last? Here's what factors can impact rates and investors should keep in mind",
-   "src": "Livemint",
-   "time": "2026-12-12T04:17:14.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold Prices Slide 2% as Hawkish Fed Rate Hike and 21-Month High Dollar Crush Bullion’s Three-Week Rally",
-   "src": "HDFC Sky",
-   "time": "2026-12-12T03:50:18.000Z",
+   "t": "Shafaq News..Gold prices stabilize in Baghdad, fall in Erbil",
+   "src": "شفق نيوز",
+   "time": "2026-12-13T09:45:44.000Z",
    "s": -1
   },
   {
-   "t": "Antam gold price in Indonesia's Palembang rises by IDR 10,000, buyback jumps IDR 28,000 per gram",
-   "src": "BigGo Finance",
-   "time": "2026-12-12T02:55:00.000Z",
+   "t": "The World Gold Council forecasts that gold prices in 2027 could increase by up to 20%",
+   "src": "Laodong.vn",
+   "time": "2026-12-13T08:14:09.000Z",
    "s": 1
   },
   {
-   "t": "Gold (XAUUSD), Silver, Platinum Forecasts – Gold Rebounds As Oil Dives 5%",
-   "src": "FXEmpire",
-   "time": "2026-12-12T02:29:00.000Z",
+   "t": "Gold Prices Fall 30% From Record, Wedding Jewellery Demand Revives in Odisha",
+   "src": "Industry Odisha",
+   "time": "2026-12-13T07:00:05.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold rises Rs 4,300 per tola to Rs 252,700 in Nepal",
+   "src": "myRepublica",
+   "time": "2026-12-13T06:44:13.000Z",
    "s": 1
   },
   {
-   "t": "Gold price forecast 2027: How stronger dollar, US Fed rates, geopolitical risks and inflation could shape your returns",
+   "t": "Gold price drops again by Tk 2,217",
+   "src": "New Age BD",
+   "time": "2026-12-13T06:25:16.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold and silver hit key downside targets, but prices may fall further: Key support levels investors should watch",
    "src": "Livemint",
-   "time": "2026-12-12T08:01:51.000Z",
+   "time": "2026-12-13T13:47:15.000Z",
    "s": 0
   },
   {
-   "t": "Gold and silver prices in India, 12 December: Domestic rates fall amid selling pressure",
-   "src": "India News Network",
-   "time": "2026-12-12T07:35:24.000Z",
+   "t": "Gold & Silver Volatility: US Inflation & Fed Guidance Awaited",
+   "src": "Rediff MoneyWiz",
+   "time": "2026-12-13T13:34:31.000Z",
    "s": 0
   }
  ]
