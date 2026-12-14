@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T05:20:55.763Z",
+ "updatedAt": "2026-12-14T23:31:58.117Z",
  "events": [
   {
    "title": "Core PPI m/m",
@@ -14,7 +14,7 @@
    "country": "USD",
    "date": "2026-12-15T08:30:00-05:00",
    "impact": "High",
-   "forecast": "-0.2%",
+   "forecast": "-0.1%",
    "previous": "0.3%"
   },
   {
@@ -22,7 +22,7 @@
    "country": "EUR",
    "date": "2026-12-16T03:15:00-05:00",
    "impact": "Medium",
-   "forecast": "48.0",
+   "forecast": "47.9",
    "previous": "47.9"
   },
   {
@@ -46,7 +46,7 @@
    "country": "EUR",
    "date": "2026-12-16T03:30:00-05:00",
    "impact": "Medium",
-   "forecast": "54.7",
+   "forecast": "54.6",
    "previous": "54.0"
   },
   {
@@ -94,7 +94,7 @@
    "country": "USD",
    "date": "2026-12-17T08:30:00-05:00",
    "impact": "Medium",
-   "forecast": "11.8",
+   "forecast": "12.3",
    "previous": "6.3"
   },
   {

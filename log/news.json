@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-14T05:20:54.627Z",
- "score": -0.326,
- "n": 133,
- "scored": 31,
- "bull": 10,
- "bear": 21,
+ "updatedAt": "2026-12-14T23:31:56.549Z",
+ "score": -0.336,
+ "n": 186,
+ "scored": 58,
+ "bull": 18,
+ "bear": 40,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 47"
+  "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "$3,700: Gold retreats as Fed rate-hike bets and USD strength continue to limit upside",
+   "t": "Gold slumps to near $3,650 on hawkish Fed stance, US PPI data looms",
    "src": "www.tmgm.com",
-   "time": "2026-12-14T05:12:22.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold Price Today: 24K Gold Rises ₹1,260 to ₹1,28,460",
-   "src": "HDFC Sky",
-   "time": "2026-12-14T05:01:18.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold slides back to $3,700 as Fed hike bets and bullish USD continue to cap upside",
-   "src": "FXStreet",
-   "time": "2026-12-14T04:54:27.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold slips as stronger dollar, hawkish Fed outlook weigh By Investing.com",
-   "src": "Investing.com India",
-   "time": "2026-12-14T04:13:12.000Z",
-   "s": -1
-  },
-  {
-   "t": "Silver Price Forecast: XAG/USD slips below $43.50 amid hawkish Fed outlook",
-   "src": "www.tmgm.com",
-   "time": "2026-12-14T04:12:00.000Z",
+   "time": "2026-12-14T23:30:23.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold slips on Fed rate-hike fears; inflation data in focus",
-   "src": "Reuters",
-   "time": "2026-12-14T04:03:17.000Z",
+   "t": "Gold Futures Fall for Third Straight Session as Dollar Nears 21-Month High",
+   "src": "www.tokenpost.com",
+   "time": "2026-12-14T22:48:50.000Z",
    "s": -1
   },
   {
-   "t": "Gold Rebounds as Retail Traders Turn Bullish and Wall Street Stays Cautious Ahead of Three Central Bank Decisions",
-   "src": "www.tmgm.com",
-   "time": "2026-12-14T03:47:50.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold Rate Today: Yellow Metal Falls Below Rs 1,27,000, Silver Prices Drop By Rs 1,500; What Should Investors Do?",
-   "src": "NDTV Profit",
-   "time": "2026-12-14T03:43:06.000Z",
+   "t": "Gold price extends retreat on strong dollar, outlook for more Fed rate hikes",
+   "src": "TradingView",
+   "time": "2026-12-14T22:40:04.000Z",
    "s": -1
   },
   {
-   "t": "Gold holds steady with inflation data in focus",
-   "src": "CNBC",
-   "time": "2026-12-14T05:07:28.000Z",
+   "t": "Gold price extends retreat on strong dollar, outlook for more Fed rate hikes (GLD:NYSEARCA)",
+   "src": "Seeking Alpha",
+   "time": "2026-12-14T22:40:04.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold slides 1.63% and copper drops 1.60% as dollar index climbs 0.40%",
+   "src": "CEO Economy",
+   "time": "2026-12-14T22:09:46.000Z",
+   "s": -1
+  },
+  {
+   "t": "US Dollar Index Hits 21-Month High as January Fed Rate Hike Odds Surge Above 80%",
+   "src": "Coinpaper",
+   "time": "2026-12-14T22:06:11.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "Gold and silver prices slide as U.S. dollar rallies ahead of PPI – Kitco PM Report",
+   "src": "Kitco",
+   "time": "2026-12-14T21:54:55.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold News: Dollar Hits 20-Month High as Gold Prices Fall Ahead of PPI",
+   "src": "FXEmpire",
+   "time": "2026-12-14T21:13:41.000Z",
+   "s": -1
+  },
+  {
+   "t": "In rare move, Australia's central bank sells 36 metric tons of gold reserves",
+   "src": "StreetInsider",
+   "time": "2026-12-14T23:28:54.000Z",
    "s": 0
   },
   {
-   "t": "Hong Kong advances gold hub ambitions with LBMA standards",
-   "src": "Mining.com.au",
-   "time": "2026-12-14T05:02:51.000Z",
+   "t": "“If the Yield Spread Inverts, It Could Be an Opportunity”... Expert Who Flagged KOSPI’s June Peak Names Conditions for a Rebound",
+   "src": "파이낸셜뉴스",
+   "time": "2026-12-14T23:13:23.000Z",
    "s": 0
   }
  ]
