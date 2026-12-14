@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-13T13:55:23.453Z",
- "score": -0.215,
- "n": 149,
- "scored": 34,
- "bull": 13,
+ "updatedAt": "2026-12-14T05:20:54.627Z",
+ "score": -0.326,
+ "n": 133,
+ "scored": 31,
+ "bull": 10,
  "bear": 21,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 50"
+  "Google News: Fed and dollar: 47"
  ],
  "heads": [
   {
-   "t": "Gold Price Today: Bullion Rebounds to $3,732 as Markets Weigh Fed Policy and 2027 Outlook",
-   "src": "Aktualita.co",
-   "time": "2026-12-13T13:47:51.000Z",
+   "t": "$3,700: Gold retreats as Fed rate-hike bets and USD strength continue to limit upside",
+   "src": "www.tmgm.com",
+   "time": "2026-12-14T05:12:22.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold Price Today: 24K Gold Rises ₹1,260 to ₹1,28,460",
+   "src": "HDFC Sky",
+   "time": "2026-12-14T05:01:18.000Z",
    "s": 1
   },
   {
-   "t": "India’s Gold Loan Boom Was Built On Rising Prices, Not New Borrowers: Here’s The Proof",
-   "src": "NDTV Profit",
-   "time": "2026-12-13T11:12:02.000Z",
-   "s": 1
+   "t": "Gold slides back to $3,700 as Fed hike bets and bullish USD continue to cap upside",
+   "src": "FXStreet",
+   "time": "2026-12-14T04:54:27.000Z",
+   "s": -1
   },
   {
-   "t": "Indian Markets Show Resilience Amid Global Pressure and US Rate Hike",
-   "src": "India News Network",
-   "time": "2026-12-13T10:01:35.000Z",
+   "t": "Gold slips as stronger dollar, hawkish Fed outlook weigh By Investing.com",
+   "src": "Investing.com India",
+   "time": "2026-12-14T04:13:12.000Z",
+   "s": -1
+  },
+  {
+   "t": "Silver Price Forecast: XAG/USD slips below $43.50 amid hawkish Fed outlook",
+   "src": "www.tmgm.com",
+   "time": "2026-12-14T04:12:00.000Z",
    "s": -0.7
   },
   {
-   "t": "Shafaq News..Gold prices stabilize in Baghdad, fall in Erbil",
-   "src": "شفق نيوز",
-   "time": "2026-12-13T09:45:44.000Z",
+   "t": "Gold slips on Fed rate-hike fears; inflation data in focus",
+   "src": "Reuters",
+   "time": "2026-12-14T04:03:17.000Z",
    "s": -1
   },
   {
-   "t": "The World Gold Council forecasts that gold prices in 2027 could increase by up to 20%",
-   "src": "Laodong.vn",
-   "time": "2026-12-13T08:14:09.000Z",
+   "t": "Gold Rebounds as Retail Traders Turn Bullish and Wall Street Stays Cautious Ahead of Three Central Bank Decisions",
+   "src": "www.tmgm.com",
+   "time": "2026-12-14T03:47:50.000Z",
    "s": 1
   },
   {
-   "t": "Gold Prices Fall 30% From Record, Wedding Jewellery Demand Revives in Odisha",
-   "src": "Industry Odisha",
-   "time": "2026-12-13T07:00:05.000Z",
+   "t": "Gold Rate Today: Yellow Metal Falls Below Rs 1,27,000, Silver Prices Drop By Rs 1,500; What Should Investors Do?",
+   "src": "NDTV Profit",
+   "time": "2026-12-14T03:43:06.000Z",
    "s": -1
   },
   {
-   "t": "Gold rises Rs 4,300 per tola to Rs 252,700 in Nepal",
-   "src": "myRepublica",
-   "time": "2026-12-13T06:44:13.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold price drops again by Tk 2,217",
-   "src": "New Age BD",
-   "time": "2026-12-13T06:25:16.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold and silver hit key downside targets, but prices may fall further: Key support levels investors should watch",
-   "src": "Livemint",
-   "time": "2026-12-13T13:47:15.000Z",
+   "t": "Gold holds steady with inflation data in focus",
+   "src": "CNBC",
+   "time": "2026-12-14T05:07:28.000Z",
    "s": 0
   },
   {
-   "t": "Gold & Silver Volatility: US Inflation & Fed Guidance Awaited",
-   "src": "Rediff MoneyWiz",
-   "time": "2026-12-13T13:34:31.000Z",
+   "t": "Hong Kong advances gold hub ambitions with LBMA standards",
+   "src": "Mining.com.au",
+   "time": "2026-12-14T05:02:51.000Z",
    "s": 0
   }
  ]
