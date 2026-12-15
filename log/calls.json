@@ -51,5 +51,24 @@
   "liqModelResult": "no call",
   "ictModelResult": "wrong",
   "ictResult": "wrong"
+ },
+ {
+  "date": "2026-12-15",
+  "p": 0.382,
+  "call": "Bearish",
+  "rule": -9,
+  "price7": 3681.86,
+  "loggedAt": "2026-12-15T12:05:05.456Z",
+  "late": false,
+  "ict": "No ICT edge",
+  "ictScore": 0,
+  "ictFlags": [
+   "Very quiet London (possible high-resistance, choppy day)"
+  ],
+  "liqP": 0.5296,
+  "liqModel": "Neutral",
+  "ictP": 0.6149,
+  "ictModel": "Bullish",
+  "news": -0.336
  }
 ]
