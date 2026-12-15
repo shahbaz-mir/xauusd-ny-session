@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-14T23:31:56.549Z",
- "score": -0.336,
- "n": 186,
+ "updatedAt": "2026-12-15T17:04:37.746Z",
+ "score": -0.178,
+ "n": 187,
  "scored": 58,
- "bull": 18,
- "bear": 40,
+ "bull": 22,
+ "bear": 36,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Gold slumps to near $3,650 on hawkish Fed stance, US PPI data looms",
-   "src": "www.tmgm.com",
-   "time": "2026-12-14T23:30:23.000Z",
+   "t": "Gold loses its shine: Odds of a $3,700 finish in 2026 fall as Australia reveals massive sale",
+   "src": "Kalshi News",
+   "time": "2026-12-15T15:38:58.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold prices rise again in global market",
+   "src": "Daily Observer",
+   "time": "2026-12-15T14:51:44.000Z",
+   "s": 1
+  },
+  {
+   "t": "Kevin Warsh’s Interest Rate Hikes Just Pushed Wall Street’s Most Famous Recession Indicator to a 2-Year Extreme",
+   "src": "24/7 Wall St.",
+   "time": "2026-12-15T14:49:00.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold Futures Fall for Third Straight Session as Dollar Nears 21-Month High",
-   "src": "www.tokenpost.com",
-   "time": "2026-12-14T22:48:50.000Z",
+   "t": "Gold pares gains as inflation fears keep Fed hike bets alive",
+   "src": "Reuters",
+   "time": "2026-12-15T14:29:39.000Z",
+   "s": 1
+  },
+  {
+   "t": "Infographic: SJC gold prices drop by 500,000 VND/tael on December 15",
+   "src": "Nhan Dan Online",
+   "time": "2026-12-15T14:18:53.000Z",
    "s": -1
   },
   {
-   "t": "Gold price extends retreat on strong dollar, outlook for more Fed rate hikes",
-   "src": "TradingView",
-   "time": "2026-12-14T22:40:04.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold price extends retreat on strong dollar, outlook for more Fed rate hikes (GLD:NYSEARCA)",
-   "src": "Seeking Alpha",
-   "time": "2026-12-14T22:40:04.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold slides 1.63% and copper drops 1.60% as dollar index climbs 0.40%",
-   "src": "CEO Economy",
-   "time": "2026-12-14T22:09:46.000Z",
-   "s": -1
-  },
-  {
-   "t": "US Dollar Index Hits 21-Month High as January Fed Rate Hike Odds Surge Above 80%",
-   "src": "Coinpaper",
-   "time": "2026-12-14T22:06:11.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "Gold and silver prices slide as U.S. dollar rallies ahead of PPI – Kitco PM Report",
+   "t": "Gold and silver prices rebound despite hotter-than-expected core PPI – Kitco AM Report",
    "src": "Kitco",
-   "time": "2026-12-14T21:54:55.000Z",
-   "s": -1
+   "time": "2026-12-15T14:04:24.000Z",
+   "s": 1
   },
   {
-   "t": "Gold News: Dollar Hits 20-Month High as Gold Prices Fall Ahead of PPI",
+   "t": "Gold holds modest gains as US PPI data do little to alter Fed outlook",
+   "src": "FXStreet",
+   "time": "2026-12-15T13:50:18.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold and Silver Ease as Hotter Core PPI Pushes Treasury Yields Higher",
    "src": "FXEmpire",
-   "time": "2026-12-14T21:13:41.000Z",
-   "s": -1
+   "time": "2026-12-15T13:48:13.000Z",
+   "s": -0.5
   },
   {
-   "t": "In rare move, Australia's central bank sells 36 metric tons of gold reserves",
-   "src": "StreetInsider",
-   "time": "2026-12-14T23:28:54.000Z",
+   "t": "Era of Cheap Government Borrowing Faces Setback as One-Year Treasury Bill Yield Nears Double Digits",
+   "src": "Birr Metrics",
+   "time": "2026-12-15T17:00:47.000Z",
    "s": 0
   },
   {
-   "t": "“If the Yield Spread Inverts, It Could Be an Opportunity”... Expert Who Flagged KOSPI’s June Peak Names Conditions for a Rebound",
-   "src": "파이낸셜뉴스",
-   "time": "2026-12-14T23:13:23.000Z",
+   "t": "Gold Rate Today, Dec 15: Precious Metal Near ₹1.26 Lakh, Silver",
+   "src": "APAC Media",
+   "time": "2026-12-15T16:06:21.000Z",
    "s": 0
   }
  ]
