@@ -69,6 +69,11 @@
   "liqModel": "Neutral",
   "ictP": 0.6149,
   "ictModel": "Bullish",
-  "news": -0.336
+  "news": -0.336,
+  "mv": -2.52,
+  "result": "right",
+  "liqModelResult": "no call",
+  "ictModelResult": "wrong",
+  "ictResult": "no call"
  }
 ]
