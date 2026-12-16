@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-15T17:04:37.746Z",
- "score": -0.178,
- "n": 187,
- "scored": 58,
- "bull": 22,
- "bear": 36,
+ "updatedAt": "2026-12-16T08:10:21.883Z",
+ "score": -0.02,
+ "n": 185,
+ "scored": 51,
+ "bull": 25,
+ "bear": 26,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Gold loses its shine: Odds of a $3,700 finish in 2026 fall as Australia reveals massive sale",
-   "src": "Kalshi News",
-   "time": "2026-12-15T15:38:58.000Z",
+   "t": "Gold Slips on Fed Rate-Hike Bets",
+   "src": "ASHARQ AL-AWSAT English",
+   "time": "2026-12-16T07:58:53.000Z",
    "s": -1
   },
   {
-   "t": "Gold prices rise again in global market",
-   "src": "Daily Observer",
-   "time": "2026-12-15T14:51:44.000Z",
-   "s": 1
+   "t": "All that glitters: BOK, other central banks ramp up gold purchases despite price slump",
+   "src": "Korea JoongAng Daily",
+   "time": "2026-12-16T07:08:19.000Z",
+   "s": 0.5
   },
   {
-   "t": "Kevin Warsh’s Interest Rate Hikes Just Pushed Wall Street’s Most Famous Recession Indicator to a 2-Year Extreme",
-   "src": "24/7 Wall St.",
-   "time": "2026-12-15T14:49:00.000Z",
+   "t": "Gold Price Fall: JPMorgan downgrades Manappuram, prefers fellow financiers beyond near-term headwinds - CNBC TV18",
+   "src": "LinkedIn",
+   "time": "2026-12-16T06:21:01.000Z",
+   "s": -1
+  },
+  {
+   "t": "Euro futures rebound to 1.082 as Treasury yields move lower.",
+   "src": "CME Group",
+   "time": "2026-12-16T06:00:00.000Z",
+   "s": 0.5
+  },
+  {
+   "t": "Ringgit seen steady in 2027, but hawkish Fed poses risks — MARC Ratings",
+   "src": "KLSE Screener",
+   "time": "2026-12-16T05:57:53.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold pares gains as inflation fears keep Fed hike bets alive",
-   "src": "Reuters",
-   "time": "2026-12-15T14:29:39.000Z",
+   "t": "Gold price rises moderately in Nepali market today",
+   "src": "Khabarhub",
+   "time": "2026-12-16T05:47:28.000Z",
    "s": 1
   },
   {
-   "t": "Infographic: SJC gold prices drop by 500,000 VND/tael on December 15",
-   "src": "Nhan Dan Online",
-   "time": "2026-12-15T14:18:53.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold and silver prices rebound despite hotter-than-expected core PPI – Kitco AM Report",
-   "src": "Kitco",
-   "time": "2026-12-15T14:04:24.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold holds modest gains as US PPI data do little to alter Fed outlook",
-   "src": "FXStreet",
-   "time": "2026-12-15T13:50:18.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold and Silver Ease as Hotter Core PPI Pushes Treasury Yields Higher",
-   "src": "FXEmpire",
-   "time": "2026-12-15T13:48:13.000Z",
+   "t": "Indian bonds tiptoe as oil, US yields turn higher",
+   "src": "The Economic Times",
+   "time": "2026-12-16T05:33:26.000Z",
    "s": -0.5
   },
   {
-   "t": "Era of Cheap Government Borrowing Faces Setback as One-Year Treasury Bill Yield Nears Double Digits",
-   "src": "Birr Metrics",
-   "time": "2026-12-15T17:00:47.000Z",
+   "t": "Rupee gives up nine-month high, slips 11 paise against dollar as crude prices rise",
+   "src": "The Times of India",
+   "time": "2026-12-16T05:22:00.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "U.S. Treasury yields steady ahead of retail sales data",
+   "src": "Traders Union",
+   "time": "2026-12-16T07:55:31.000Z",
    "s": 0
   },
   {
-   "t": "Gold Rate Today, Dec 15: Precious Metal Near ₹1.26 Lakh, Silver",
-   "src": "APAC Media",
-   "time": "2026-12-15T16:06:21.000Z",
+   "t": "U.S. Treasury yields held steady as investors s...",
+   "src": "Pluang",
+   "time": "2026-12-16T07:54:53.000Z",
    "s": 0
   }
  ]
