@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-16T08:10:21.883Z",
- "score": -0.02,
- "n": 185,
- "scored": 51,
- "bull": 25,
- "bear": 26,
+ "updatedAt": "2026-12-16T19:10:02.822Z",
+ "score": -0.245,
+ "n": 192,
+ "scored": 56,
+ "bull": 20,
+ "bear": 36,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Gold Slips on Fed Rate-Hike Bets",
-   "src": "ASHARQ AL-AWSAT English",
-   "time": "2026-12-16T07:58:53.000Z",
+   "t": "Gold, silver extend slide: Four developments investors need to watch",
+   "src": "Livemint",
+   "time": "2026-12-16T19:02:44.000Z",
    "s": -1
   },
   {
-   "t": "All that glitters: BOK, other central banks ramp up gold purchases despite price slump",
-   "src": "Korea JoongAng Daily",
-   "time": "2026-12-16T07:08:19.000Z",
-   "s": 0.5
-  },
-  {
-   "t": "Gold Price Fall: JPMorgan downgrades Manappuram, prefers fellow financiers beyond near-term headwinds - CNBC TV18",
-   "src": "LinkedIn",
-   "time": "2026-12-16T06:21:01.000Z",
-   "s": -1
-  },
-  {
-   "t": "Euro futures rebound to 1.082 as Treasury yields move lower.",
-   "src": "CME Group",
-   "time": "2026-12-16T06:00:00.000Z",
-   "s": 0.5
-  },
-  {
-   "t": "Ringgit seen steady in 2027, but hawkish Fed poses risks — MARC Ratings",
-   "src": "KLSE Screener",
-   "time": "2026-12-16T05:57:53.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "Gold price rises moderately in Nepali market today",
-   "src": "Khabarhub",
-   "time": "2026-12-16T05:47:28.000Z",
+   "t": "Gold Slumps As USD Advances Following A Surge In Crude Oil Prices",
+   "src": "Nasdaq",
+   "time": "2026-12-16T18:41:00.000Z",
    "s": 1
   },
   {
-   "t": "Indian bonds tiptoe as oil, US yields turn higher",
-   "src": "The Economic Times",
-   "time": "2026-12-16T05:33:26.000Z",
-   "s": -0.5
+   "t": "Gold Slides As Much As 2.5%, Silver Below $42 On US Rate Hike Bets",
+   "src": "Forbes Middle East",
+   "time": "2026-12-16T18:38:02.000Z",
+   "s": -1
   },
   {
-   "t": "Rupee gives up nine-month high, slips 11 paise against dollar as crude prices rise",
-   "src": "The Times of India",
-   "time": "2026-12-16T05:22:00.000Z",
-   "s": -0.7
+   "t": "Gold (XAUUSD), Silver, Platinum Forecasts – Gold Retreats As Dollar Tests New Highs",
+   "src": "FXEmpire",
+   "time": "2026-12-16T18:35:55.000Z",
+   "s": -1
   },
   {
-   "t": "U.S. Treasury yields steady ahead of retail sales data",
-   "src": "Traders Union",
-   "time": "2026-12-16T07:55:31.000Z",
+   "t": "Gold Slips on Fed Rate-Hike Bets",
+   "src": "ASHARQ AL-AWSAT English",
+   "time": "2026-12-16T18:21:54.000Z",
+   "s": -1
+  },
+  {
+   "t": "47 Trump $2,026 gold coins fetch up to $440K each: Here is what they sold for in total",
+   "src": "AL.com",
+   "time": "2026-12-16T17:33:00.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold Price Today: Gold Falls 1.94% on December 16, 2026",
+   "src": "USA Today",
+   "time": "2026-12-16T17:10:00.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold dips to two-week low as dollar, yields rise; Fed hike concerns loom",
+   "src": "Reuters",
+   "time": "2026-12-16T16:56:42.000Z",
+   "s": -0.19999999999999996
+  },
+  {
+   "t": "World gold prices fell by $90 per ounce due to the strengthening US dollar.",
+   "src": "Vietnam.vn",
+   "time": "2026-12-16T19:04:07.000Z",
    "s": 0
   },
   {
-   "t": "U.S. Treasury yields held steady as investors s...",
-   "src": "Pluang",
-   "time": "2026-12-16T07:54:53.000Z",
+   "t": "US stocks inch higher with tech, longer-dated US Treasury yields up",
+   "src": "Kitco",
+   "time": "2026-12-16T18:49:02.000Z",
    "s": 0
   }
  ]
