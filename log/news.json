@@ -1,25 +1,49 @@
 {
- "updatedAt": "2026-12-17T19:23:38.315Z",
- "score": -0.148,
+ "updatedAt": "2026-12-17T23:07:04.652Z",
+ "score": -0.07,
  "n": 185,
- "scored": 61,
- "bull": 23,
- "bear": 38,
+ "scored": 57,
+ "bull": 24,
+ "bear": 33,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
+   "t": "Gold and silver rebound as U.S. dollar eases, Wall Street surges despite elevated Treasury yields – Kitco PM Report",
+   "src": "Kitco",
+   "time": "2026-12-17T21:55:17.000Z",
+   "s": 1
+  },
+  {
    "t": "Gold (XAUUSD), Silver, Platinum Forecasts – Gold Rebounds As BoE Leaves Interest Rate Unchanged",
    "src": "FXEmpire",
-   "time": "2026-12-17T19:08:02.000Z",
+   "time": "2026-12-17T21:32:53.000Z",
    "s": 1
+  },
+  {
+   "t": "US yields rise as risk appetite returns",
+   "src": "Livemint",
+   "time": "2026-12-17T19:56:47.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "Gold price rebounds on weaker dollar, short-covering",
+   "src": "Mining.com.au",
+   "time": "2026-12-17T19:40:14.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold rises from two-week low as dollar eases, Fed outlook caps gains",
+   "src": "Reuters",
+   "time": "2026-12-17T19:08:37.000Z",
+   "s": 0.30000000000000004
   },
   {
    "t": "LPL Looks at 2027 Bond Market: Cooling AI Capex Could Push Medium-Term U.S. Treasury Yields Lower",
    "src": "BigGo Finance",
-   "time": "2026-12-17T18:15:00.000Z",
+   "time": "2026-12-17T18:29:29.000Z",
    "s": 0.5
   },
   {
@@ -31,43 +55,19 @@
   {
    "t": "Gold price rises from two-week low as dollar eases, Fed outlook caps gains",
    "src": "Mining.com",
-   "time": "2026-12-17T17:41:16.000Z",
+   "time": "2026-12-17T17:44:45.000Z",
    "s": 0.30000000000000004
   },
   {
-   "t": "Why Is Gold Up Today? Futures Rise 2.05% to $3,713.30 as the Dollar Softens After a Two-Week Low",
-   "src": "Around Prague",
-   "time": "2026-12-17T17:33:29.000Z",
-   "s": 1
-  },
-  {
-   "t": "How Iran Uses Billions in Gold to Evade U.S. Sanctions",
-   "src": "The New York Times",
-   "time": "2026-12-17T17:17:26.000Z",
-   "s": 0.3
-  },
-  {
-   "t": "Gold struggles below $3,700 as hawkish Fed outlook caps upside",
-   "src": "FXStreet",
-   "time": "2026-12-17T17:17:08.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "Gold edges higher as US dollar eases, but Fed tightening outlook caps bullion near $3,700",
-   "src": "VT Markets",
-   "time": "2026-12-17T16:44:51.000Z",
-   "s": 0.30000000000000004
-  },
-  {
-   "t": "Historic shift in Australia: central bank offloads 36 tons of gold after nearly three decades and moves all proceeds into foreign currency",
-   "src": "El Cronista",
-   "time": "2026-12-17T19:17:00.000Z",
+   "t": "Gold (XAU/USD) Price Forecast: Recovery Faces Resistance After Wedge Breakdown",
+   "src": "FXEmpire",
+   "time": "2026-12-17T22:53:22.000Z",
    "s": 0
   },
   {
-   "t": "Chipmakers Send US Equity Indexes Higher Amid Thin Trading Volumes, Soaring Treasury Yields",
-   "src": "marketscreener.com",
-   "time": "2026-12-17T19:06:36.000Z",
+   "t": "iFOREX Launches Gold Market Experience as \"Gold Price\" Searches Almost Double Since 2024",
+   "src": "The Manila Times",
+   "time": "2026-12-17T22:25:39.000Z",
    "s": 0
   }
  ]
