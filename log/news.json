@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-17T07:47:48.116Z",
- "score": -0.411,
- "n": 189,
- "scored": 54,
- "bull": 13,
- "bear": 41,
+ "updatedAt": "2026-12-17T14:39:40.750Z",
+ "score": -0.208,
+ "n": 182,
+ "scored": 59,
+ "bull": 19,
+ "bear": 40,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Gold rebounds from two-week low as markets weigh Fed rate outlook",
-   "src": "سانا",
-   "time": "2026-12-17T07:41:54.000Z",
+   "t": "Why Gold Miners Don’t Stop When the Price Falls",
+   "src": "FinanceFeeds",
+   "time": "2026-12-17T14:25:16.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold, silver outlook December 2026: Bullion rebounds as dollar rally stalls - Can precious metals end the year in green?",
+   "src": "Livemint",
+   "time": "2026-12-17T13:53:36.000Z",
    "s": 1
   },
   {
-   "t": "Gold prices remain stable, silver rises",
-   "src": "OnlineKhabar English News",
-   "time": "2026-12-17T07:29:42.000Z",
+   "t": "Gold Rises as Dollar Eases, but $3,800 Barrier Looms",
+   "src": "FXEmpire",
+   "time": "2026-12-17T13:49:57.000Z",
    "s": 1
   },
   {
-   "t": "Gold Futures Jump To Rs 1.26 Lakh/10 Gm; Silver Rises",
-   "src": "ETV Bharat",
-   "time": "2026-12-17T07:21:21.000Z",
+   "t": "Gold rises as dollar weakens amid Fed rate concerns",
+   "src": "Crypto Briefing",
+   "time": "2026-12-17T13:35:14.000Z",
    "s": 1
   },
   {
-   "t": "Gold Prices Jump Rs 1,783 to Rs 1.26 Lakh; Silver Rallies 2.45%",
-   "src": "Deccan Chronicle",
-   "time": "2026-12-17T07:20:19.000Z",
-   "s": 1
+   "t": "Infographic: Global gold prices fall, domestic prices remain steady on December 17",
+   "src": "Nhan Dan Online",
+   "time": "2026-12-17T12:46:07.000Z",
+   "s": -1
   },
   {
-   "t": "U.S. Treasury Yields Rise; Europe Focuses on German Funding Plans, BOE and ECB Meetings",
-   "src": "WSJ",
-   "time": "2026-12-17T07:10:00.000Z",
+   "t": "US Treasury yields rise as 10-year rate nears 4.95% amid oil price gains and inflation concerns | Hindustan Times",
+   "src": "Hindustan Times",
+   "time": "2026-12-17T12:37:32.000Z",
    "s": -0.5
   },
   {
-   "t": "Gold rebounds from two-week low as investors assess Fed rate outlook",
-   "src": "Firstpost",
-   "time": "2026-12-17T07:01:43.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold rebounds from two-week low as markets assess Fed rate outlook",
-   "src": "Reuters",
-   "time": "2026-12-17T06:40:50.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold Price Forecast: XAU/USD Holds $3,610 as Global Rate Hikes Test the Dollar",
-   "src": "FXLeaders",
-   "time": "2026-12-17T06:20:09.000Z",
+   "t": "Gold prices consolidate as markets assess Fed rate hike prospects",
+   "src": "FXStreet",
+   "time": "2026-12-17T12:36:36.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold price prediction: Will gold go to Rs 1.38 lakh & silver hit Rs 1.64 lakh? Check outlook on December",
-   "src": "The Times of India",
-   "time": "2026-12-17T07:25:00.000Z",
+   "t": "Oil prices rise 2% and U.S. Treasury yields climb... South Korean government bond yields also jump",
+   "src": "재경일보",
+   "time": "2026-12-17T12:35:04.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "Gold Prices Today: What Investors Need to Know About Gold’s Latest Move",
+   "src": "24/7 Wall St.",
+   "time": "2026-12-17T14:25:00.000Z",
    "s": 0
   },
   {
-   "t": "Will the US Dollar Back Down? Greenback Slams Into Multiyear Resistance",
-   "src": "Investing.com Australia",
-   "time": "2026-12-17T07:13:38.000Z",
+   "t": "TradFi News | Treasury Bills Now Pay More Than the Bitcoin Carry Trade as 10-Year Yield Nears 5%",
+   "src": "Binance",
+   "time": "2026-12-17T14:22:13.000Z",
    "s": 0
   }
  ]
