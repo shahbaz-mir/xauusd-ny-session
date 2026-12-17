@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-16T19:10:02.822Z",
- "score": -0.245,
- "n": 192,
- "scored": 56,
- "bull": 20,
- "bear": 36,
+ "updatedAt": "2026-12-17T07:47:48.116Z",
+ "score": -0.411,
+ "n": 189,
+ "scored": 54,
+ "bull": 13,
+ "bear": 41,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Gold, silver extend slide: Four developments investors need to watch",
-   "src": "Livemint",
-   "time": "2026-12-16T19:02:44.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold Slumps As USD Advances Following A Surge In Crude Oil Prices",
-   "src": "Nasdaq",
-   "time": "2026-12-16T18:41:00.000Z",
+   "t": "Gold rebounds from two-week low as markets weigh Fed rate outlook",
+   "src": "سانا",
+   "time": "2026-12-17T07:41:54.000Z",
    "s": 1
   },
   {
-   "t": "Gold Slides As Much As 2.5%, Silver Below $42 On US Rate Hike Bets",
-   "src": "Forbes Middle East",
-   "time": "2026-12-16T18:38:02.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold (XAUUSD), Silver, Platinum Forecasts – Gold Retreats As Dollar Tests New Highs",
-   "src": "FXEmpire",
-   "time": "2026-12-16T18:35:55.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold Slips on Fed Rate-Hike Bets",
-   "src": "ASHARQ AL-AWSAT English",
-   "time": "2026-12-16T18:21:54.000Z",
-   "s": -1
-  },
-  {
-   "t": "47 Trump $2,026 gold coins fetch up to $440K each: Here is what they sold for in total",
-   "src": "AL.com",
-   "time": "2026-12-16T17:33:00.000Z",
+   "t": "Gold prices remain stable, silver rises",
+   "src": "OnlineKhabar English News",
+   "time": "2026-12-17T07:29:42.000Z",
    "s": 1
   },
   {
-   "t": "Gold Price Today: Gold Falls 1.94% on December 16, 2026",
-   "src": "USA Today",
-   "time": "2026-12-16T17:10:00.000Z",
-   "s": -1
+   "t": "Gold Futures Jump To Rs 1.26 Lakh/10 Gm; Silver Rises",
+   "src": "ETV Bharat",
+   "time": "2026-12-17T07:21:21.000Z",
+   "s": 1
   },
   {
-   "t": "Gold dips to two-week low as dollar, yields rise; Fed hike concerns loom",
+   "t": "Gold Prices Jump Rs 1,783 to Rs 1.26 Lakh; Silver Rallies 2.45%",
+   "src": "Deccan Chronicle",
+   "time": "2026-12-17T07:20:19.000Z",
+   "s": 1
+  },
+  {
+   "t": "U.S. Treasury Yields Rise; Europe Focuses on German Funding Plans, BOE and ECB Meetings",
+   "src": "WSJ",
+   "time": "2026-12-17T07:10:00.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "Gold rebounds from two-week low as investors assess Fed rate outlook",
+   "src": "Firstpost",
+   "time": "2026-12-17T07:01:43.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold rebounds from two-week low as markets assess Fed rate outlook",
    "src": "Reuters",
-   "time": "2026-12-16T16:56:42.000Z",
-   "s": -0.19999999999999996
+   "time": "2026-12-17T06:40:50.000Z",
+   "s": 1
   },
   {
-   "t": "World gold prices fell by $90 per ounce due to the strengthening US dollar.",
-   "src": "Vietnam.vn",
-   "time": "2026-12-16T19:04:07.000Z",
+   "t": "Gold Price Forecast: XAU/USD Holds $3,610 as Global Rate Hikes Test the Dollar",
+   "src": "FXLeaders",
+   "time": "2026-12-17T06:20:09.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "Gold price prediction: Will gold go to Rs 1.38 lakh & silver hit Rs 1.64 lakh? Check outlook on December",
+   "src": "The Times of India",
+   "time": "2026-12-17T07:25:00.000Z",
    "s": 0
   },
   {
-   "t": "US stocks inch higher with tech, longer-dated US Treasury yields up",
-   "src": "Kitco",
-   "time": "2026-12-16T18:49:02.000Z",
+   "t": "Will the US Dollar Back Down? Greenback Slams Into Multiyear Resistance",
+   "src": "Investing.com Australia",
+   "time": "2026-12-17T07:13:38.000Z",
    "s": 0
   }
  ]
