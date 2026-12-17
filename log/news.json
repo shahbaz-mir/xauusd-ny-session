@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-17T14:39:40.750Z",
- "score": -0.208,
- "n": 182,
- "scored": 59,
- "bull": 19,
- "bear": 40,
+ "updatedAt": "2026-12-17T19:23:38.315Z",
+ "score": -0.148,
+ "n": 185,
+ "scored": 61,
+ "bull": 23,
+ "bear": 38,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Why Gold Miners Don’t Stop When the Price Falls",
-   "src": "FinanceFeeds",
-   "time": "2026-12-17T14:25:16.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold, silver outlook December 2026: Bullion rebounds as dollar rally stalls - Can precious metals end the year in green?",
-   "src": "Livemint",
-   "time": "2026-12-17T13:53:36.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold Rises as Dollar Eases, but $3,800 Barrier Looms",
+   "t": "Gold (XAUUSD), Silver, Platinum Forecasts – Gold Rebounds As BoE Leaves Interest Rate Unchanged",
    "src": "FXEmpire",
-   "time": "2026-12-17T13:49:57.000Z",
+   "time": "2026-12-17T19:08:02.000Z",
    "s": 1
   },
   {
-   "t": "Gold rises as dollar weakens amid Fed rate concerns",
-   "src": "Crypto Briefing",
-   "time": "2026-12-17T13:35:14.000Z",
-   "s": 1
+   "t": "LPL Looks at 2027 Bond Market: Cooling AI Capex Could Push Medium-Term U.S. Treasury Yields Lower",
+   "src": "BigGo Finance",
+   "time": "2026-12-17T18:15:00.000Z",
+   "s": 0.5
   },
   {
-   "t": "Infographic: Global gold prices fall, domestic prices remain steady on December 17",
-   "src": "Nhan Dan Online",
-   "time": "2026-12-17T12:46:07.000Z",
-   "s": -1
-  },
-  {
-   "t": "US Treasury yields rise as 10-year rate nears 4.95% amid oil price gains and inflation concerns | Hindustan Times",
-   "src": "Hindustan Times",
-   "time": "2026-12-17T12:37:32.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Gold prices consolidate as markets assess Fed rate hike prospects",
-   "src": "FXStreet",
-   "time": "2026-12-17T12:36:36.000Z",
+   "t": "Dollar rebounds above 106 as Fed tightening and real yields underpin bullish dollar trades",
+   "src": "VT Markets",
+   "time": "2026-12-17T18:05:20.000Z",
    "s": -0.7
   },
   {
-   "t": "Oil prices rise 2% and U.S. Treasury yields climb... South Korean government bond yields also jump",
-   "src": "재경일보",
-   "time": "2026-12-17T12:35:04.000Z",
-   "s": -0.5
+   "t": "Gold price rises from two-week low as dollar eases, Fed outlook caps gains",
+   "src": "Mining.com",
+   "time": "2026-12-17T17:41:16.000Z",
+   "s": 0.30000000000000004
   },
   {
-   "t": "Gold Prices Today: What Investors Need to Know About Gold’s Latest Move",
-   "src": "24/7 Wall St.",
-   "time": "2026-12-17T14:25:00.000Z",
+   "t": "Why Is Gold Up Today? Futures Rise 2.05% to $3,713.30 as the Dollar Softens After a Two-Week Low",
+   "src": "Around Prague",
+   "time": "2026-12-17T17:33:29.000Z",
+   "s": 1
+  },
+  {
+   "t": "How Iran Uses Billions in Gold to Evade U.S. Sanctions",
+   "src": "The New York Times",
+   "time": "2026-12-17T17:17:26.000Z",
+   "s": 0.3
+  },
+  {
+   "t": "Gold struggles below $3,700 as hawkish Fed outlook caps upside",
+   "src": "FXStreet",
+   "time": "2026-12-17T17:17:08.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "Gold edges higher as US dollar eases, but Fed tightening outlook caps bullion near $3,700",
+   "src": "VT Markets",
+   "time": "2026-12-17T16:44:51.000Z",
+   "s": 0.30000000000000004
+  },
+  {
+   "t": "Historic shift in Australia: central bank offloads 36 tons of gold after nearly three decades and moves all proceeds into foreign currency",
+   "src": "El Cronista",
+   "time": "2026-12-17T19:17:00.000Z",
    "s": 0
   },
   {
-   "t": "TradFi News | Treasury Bills Now Pay More Than the Bitcoin Carry Trade as 10-Year Yield Nears 5%",
-   "src": "Binance",
-   "time": "2026-12-17T14:22:13.000Z",
+   "t": "Chipmakers Send US Equity Indexes Higher Amid Thin Trading Volumes, Soaring Treasury Yields",
+   "src": "marketscreener.com",
+   "time": "2026-12-17T19:06:36.000Z",
    "s": 0
   }
  ]
