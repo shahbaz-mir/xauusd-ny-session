@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-18T08:52:55.226Z",
- "score": -0.108,
- "n": 183,
- "scored": 50,
- "bull": 21,
- "bear": 29,
+ "updatedAt": "2026-12-18T15:57:55.349Z",
+ "score": -0.338,
+ "n": 180,
+ "scored": 58,
+ "bull": 19,
+ "bear": 39,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 100"
+  "Google News: Fed and dollar: 92"
  ],
  "heads": [
   {
-   "t": "Gold heads for second weekly loss as Fed rate hike bets weigh on bullion",
-   "src": "Investing.com",
-   "time": "2026-12-18T07:16:50.000Z",
+   "t": "Infographic: Global and domestic gold prices surge on December 18",
+   "src": "Nhan Dan Online",
+   "time": "2026-12-18T15:44:10.000Z",
+   "s": 1
+  },
+  {
+   "t": "Why Is Gold Down Today? Futures Fall 2.12% to $3,655.50 as Fed Rate Hike Bets and a Strong Dollar Weigh",
+   "src": "Around Prague",
+   "time": "2026-12-18T15:34:05.000Z",
+   "s": -1
+  },
+  {
+   "t": "Stock Market Today: S&P 500 Gains 0.39% as Yields Rise",
+   "src": "JournalArta",
+   "time": "2026-12-18T15:19:33.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "Rate Rises, RBA Sales and 'Struggling' China See Gold Fall into Christmas Week",
+   "src": "BullionVault",
+   "time": "2026-12-18T15:14:58.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold price slides to session low $3,630/oz after final Consumer Sentiment rises to 56.4, inflation expectations drop",
+   "src": "Kitco",
+   "time": "2026-12-18T15:00:44.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold set for second weekly fall as hawkish Fed keeps investors wary",
+   "src": "The Standard (HK)",
+   "time": "2026-12-18T14:55:43.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold price today: Will precious metal prices fall further as US dollar strengthens and Fed rate hike fears",
+   "src": "The Economic Times",
+   "time": "2026-12-18T14:52:12.000Z",
+   "s": -1
+  },
+  {
+   "t": "US dollar resumes gains, heads for longest winning streak since 2023",
+   "src": "Economies.com",
+   "time": "2026-12-18T14:51:55.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold set for second weekly fall as Fed rate concerns loom",
-   "src": "Reuters",
-   "time": "2026-12-18T06:43:07.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold Slips For A Second Week As Rate Hike Bets Build",
-   "src": "Finimize",
-   "time": "2026-12-18T06:06:49.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold and silver prices fall",
-   "src": "OnlineKhabar English News",
-   "time": "2026-12-18T05:48:20.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold, silver prices decline in Nepali market",
-   "src": "myRepublica",
-   "time": "2026-12-18T05:24:14.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold price today ₹55,000 below record high; can MCX gold rate in India reclaim ₹1.50 lakh or fall down to ₹1 lakh?",
-   "src": "Livemint",
-   "time": "2026-12-18T05:08:08.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold and Silver Price Forecast: Rebound Fades as Fed Hike Bets Persist",
-   "src": "FXEmpire",
-   "time": "2026-12-18T04:56:52.000Z",
-   "s": 1
-  },
-  {
-   "t": "Elliott Wave view: Gold (XAU/USD) has scope for another leg lower toward 3000-3380 [Video]",
-   "src": "FXStreet",
-   "time": "2026-12-18T04:56:38.000Z",
-   "s": -1
-  },
-  {
-   "t": "Silver Price Forecast: XAG/USD tumbles to near $42.60 as US bond Yields remain firm",
-   "src": "www.tmgm.com",
-   "time": "2026-12-18T08:46:19.000Z",
+   "t": "Silver Prices Today: What Investors Need to Know About Silver’s Latest Move",
+   "src": "24/7 Wall St.",
+   "time": "2026-12-18T15:06:00.000Z",
    "s": 0
   },
   {
-   "t": "Exclusive | Gold Is Headed for Its Weakest Year Since 2013. Here’s What Could Turn It Around",
-   "src": "WSJ",
-   "time": "2026-12-18T08:28:21.000Z",
+   "t": "Wheaton’s Gold X2 deal opens door to $500M stream",
+   "src": "www.northernminer.com",
+   "time": "2026-12-18T15:03:09.000Z",
    "s": 0
   }
  ]
