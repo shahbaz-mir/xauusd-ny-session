@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-18T02:46:47.803Z",
- "score": -0.027,
+ "updatedAt": "2026-12-18T08:52:55.226Z",
+ "score": -0.108,
  "n": 183,
- "scored": 59,
- "bull": 27,
- "bear": 32,
+ "scored": 50,
+ "bull": 21,
+ "bear": 29,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Gold poised for second weekly fall as Fed rate concerns loom",
-   "src": "The Economic Times",
-   "time": "2026-12-18T02:05:46.000Z",
+   "t": "Gold heads for second weekly loss as Fed rate hike bets weigh on bullion",
+   "src": "Investing.com",
+   "time": "2026-12-18T07:16:50.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "Gold set for second weekly fall as Fed rate concerns loom",
+   "src": "Reuters",
+   "time": "2026-12-18T06:43:07.000Z",
    "s": -1
   },
   {
    "t": "Gold Slips For A Second Week As Rate Hike Bets Build",
    "src": "Finimize",
-   "time": "2026-12-18T01:02:49.000Z",
+   "time": "2026-12-18T06:06:49.000Z",
    "s": -1
   },
   {
-   "t": "China, Poland central banks lead purchases of gold even as nations offload reserves",
-   "src": "South China Morning Post",
-   "time": "2026-12-18T01:00:09.000Z",
-   "s": 0.5
+   "t": "Gold and silver prices fall",
+   "src": "OnlineKhabar English News",
+   "time": "2026-12-18T05:48:20.000Z",
+   "s": -1
   },
   {
-   "t": "Gold (XAUUSD), Silver, Platinum Forecasts – Gold Rebounds As BoE Leaves Interest Rate Unchanged",
+   "t": "Gold, silver prices decline in Nepali market",
+   "src": "myRepublica",
+   "time": "2026-12-18T05:24:14.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold price today ₹55,000 below record high; can MCX gold rate in India reclaim ₹1.50 lakh or fall down to ₹1 lakh?",
+   "src": "Livemint",
+   "time": "2026-12-18T05:08:08.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold and Silver Price Forecast: Rebound Fades as Fed Hike Bets Persist",
    "src": "FXEmpire",
-   "time": "2026-12-18T00:33:31.000Z",
+   "time": "2026-12-18T04:56:52.000Z",
    "s": 1
   },
   {
-   "t": "Spot gold rebounds 1.3% on Dec 17 as US dollar weakens",
-   "src": "Nation Thailand",
-   "time": "2026-12-18T00:19:00.000Z",
-   "s": 1
-  },
-  {
-   "t": "Is Bitcoin Still Digital Gold After Falling Nearly 50% in 2026?",
-   "src": "24/7 Wall St.",
-   "time": "2026-12-18T00:01:00.000Z",
+   "t": "Elliott Wave view: Gold (XAU/USD) has scope for another leg lower toward 3000-3380 [Video]",
+   "src": "FXStreet",
+   "time": "2026-12-18T04:56:38.000Z",
    "s": -1
   },
   {
-   "t": "Gold Trading Alert: The rebound in gold prices of over 1% conceals underlying complexities; closely monitor the U.S. dollar, U.S. Treasury yields, and oil prices.",
-   "src": "富途牛牛",
-   "time": "2026-12-17T23:49:11.000Z",
-   "s": 1
-  },
-  {
-   "t": "In 2016, Billionaire Stanley Druckenmiller Said Gold Was His Largest Currency Bet. $100,000 in Gold Then Nearly Tripled and Held Up in the 2020 and 2022 Selloffs",
-   "src": "24/7 Wall St.",
-   "time": "2026-12-17T23:38:00.000Z",
-   "s": 1
-  },
-  {
-   "t": "i-80 Gold Announces Feasibility Study Results for the Cove Underground Project in Nevada, Establishing High-Grade Maiden Reserves and Future Refractory Feed for the Lone Tree Autoclave",
-   "src": "PR Newswire Canada",
-   "time": "2026-12-18T02:41:00.000Z",
+   "t": "Silver Price Forecast: XAG/USD tumbles to near $42.60 as US bond Yields remain firm",
+   "src": "www.tmgm.com",
+   "time": "2026-12-18T08:46:19.000Z",
    "s": 0
   },
   {
-   "t": "Gold Rate Today In Maharashtra Cities, December 18: Check 18K, 22K And 24K Prices In Mumbai, Pune, Nagpur, Kolhapur, Chhatrapati Sambhajinagar And More",
-   "src": "NDTV Profit",
-   "time": "2026-12-18T02:40:44.000Z",
+   "t": "Exclusive | Gold Is Headed for Its Weakest Year Since 2013. Here’s What Could Turn It Around",
+   "src": "WSJ",
+   "time": "2026-12-18T08:28:21.000Z",
    "s": 0
   }
  ]
