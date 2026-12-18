@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-18T15:57:55.349Z",
- "score": -0.338,
- "n": 180,
- "scored": 58,
- "bull": 19,
- "bear": 39,
+ "updatedAt": "2026-12-18T20:50:26.691Z",
+ "score": -0.305,
+ "n": 181,
+ "scored": 62,
+ "bull": 20,
+ "bear": 42,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 92"
+  "Google News: Fed and dollar: 93"
  ],
  "heads": [
   {
-   "t": "Infographic: Global and domestic gold prices surge on December 18",
-   "src": "Nhan Dan Online",
-   "time": "2026-12-18T15:44:10.000Z",
-   "s": 1
+   "t": "Gold Near $3,600 as Hawkish Fed Outlook Drives Second Weekly Loss",
+   "src": "FXEmpire",
+   "time": "2026-12-18T20:31:17.000Z",
+   "s": -0.7
   },
   {
-   "t": "Why Is Gold Down Today? Futures Fall 2.12% to $3,655.50 as Fed Rate Hike Bets and a Strong Dollar Weigh",
-   "src": "Around Prague",
-   "time": "2026-12-18T15:34:05.000Z",
-   "s": -1
-  },
-  {
-   "t": "Stock Market Today: S&P 500 Gains 0.39% as Yields Rise",
-   "src": "JournalArta",
-   "time": "2026-12-18T15:19:33.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Rate Rises, RBA Sales and 'Struggling' China See Gold Fall into Christmas Week",
-   "src": "BullionVault",
-   "time": "2026-12-18T15:14:58.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold price slides to session low $3,630/oz after final Consumer Sentiment rises to 56.4, inflation expectations drop",
-   "src": "Kitco",
-   "time": "2026-12-18T15:00:44.000Z",
+   "t": "Gold Slides for a Second Week as Global Rate Hikes Bite",
+   "src": "Yahoo Finance",
+   "time": "2026-12-18T20:03:40.000Z",
    "s": -1
   },
   {
    "t": "Gold set for second weekly fall as hawkish Fed keeps investors wary",
-   "src": "The Standard (HK)",
-   "time": "2026-12-18T14:55:43.000Z",
+   "src": "Reuters",
+   "time": "2026-12-18T19:21:40.000Z",
    "s": -1
   },
   {
-   "t": "Gold price today: Will precious metal prices fall further as US dollar strengthens and Fed rate hike fears",
-   "src": "The Economic Times",
-   "time": "2026-12-18T14:52:12.000Z",
+   "t": "Gold could return to $5,000 in 2027 as pent-up demand is unleashed – EverBank’s Gaffney",
+   "src": "Kitco",
+   "time": "2026-12-18T19:20:08.000Z",
+   "s": 1
+  },
+  {
+   "t": "Tron rises with U.S. Treasury yield drop highlighting global risk sentiment",
+   "src": "Traders Union",
+   "time": "2026-12-18T19:02:39.000Z",
+   "s": 0.5
+  },
+  {
+   "t": "US Dollar Weakens Against Canada's Loonie as Bond Yields And Oil Prices Edge up",
+   "src": "marketscreener.com",
+   "time": "2026-12-18T18:42:24.000Z",
+   "s": 0.7
+  },
+  {
+   "t": "Gold Loses Shine As Hawkish Fed Bets Spark Second Weekly Drop: Should Buyers Step Back?",
+   "src": "NDTV Profit",
+   "time": "2026-12-18T18:19:43.000Z",
    "s": -1
   },
   {
-   "t": "US dollar resumes gains, heads for longest winning streak since 2023",
-   "src": "Economies.com",
-   "time": "2026-12-18T14:51:55.000Z",
+   "t": "Cleveland Fed’s Hammack expects a few more rate hikes in 2027, while stocks rallied and Treasury yields rose.",
+   "src": "Pluang",
+   "time": "2026-12-18T18:05:40.000Z",
    "s": -0.7
   },
   {
-   "t": "Silver Prices Today: What Investors Need to Know About Silver’s Latest Move",
-   "src": "24/7 Wall St.",
-   "time": "2026-12-18T15:06:00.000Z",
+   "t": "Bank Of Montreal (BMO): Structured notes tied to SPDR Gold Trust, callable Jan 2028",
+   "src": "Quantisnow",
+   "time": "2026-12-18T20:26:04.000Z",
    "s": 0
   },
   {
-   "t": "Wheaton’s Gold X2 deal opens door to $500M stream",
-   "src": "www.northernminer.com",
-   "time": "2026-12-18T15:03:09.000Z",
+   "t": "China’s Norinco takes control of Zimbabwe platinum project",
+   "src": "Mining.com",
+   "time": "2026-12-18T20:16:00.000Z",
    "s": 0
   }
  ]
