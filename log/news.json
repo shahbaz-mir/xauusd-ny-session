@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-18T20:50:26.691Z",
- "score": -0.305,
- "n": 181,
- "scored": 62,
- "bull": 20,
- "bear": 42,
+ "updatedAt": "2026-12-19T00:55:00.067Z",
+ "score": -0.434,
+ "n": 171,
+ "scored": 61,
+ "bull": 16,
+ "bear": 45,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 93"
+  "Google News: Fed and dollar: 84"
  ],
  "heads": [
   {
-   "t": "Gold Near $3,600 as Hawkish Fed Outlook Drives Second Weekly Loss",
-   "src": "FXEmpire",
-   "time": "2026-12-18T20:31:17.000Z",
+   "t": "Spot gold falls 1% on Dec 18 as dollar and bond yields rise",
+   "src": "Nation Thailand",
+   "time": "2026-12-19T00:02:00.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold price heads for second weekly loss on hawkish Fed signals",
+   "src": "Mining.com.au",
+   "time": "2026-12-18T23:03:45.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold Slides for a Second Week as Global Rate Hikes Bite",
-   "src": "Yahoo Finance",
-   "time": "2026-12-18T20:03:40.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold set for second weekly fall as hawkish Fed keeps investors wary",
-   "src": "Reuters",
-   "time": "2026-12-18T19:21:40.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold could return to $5,000 in 2027 as pent-up demand is unleashed – EverBank’s Gaffney",
-   "src": "Kitco",
-   "time": "2026-12-18T19:20:08.000Z",
+   "t": "Gold price update morning of December 19th: World gold sharply decreases, domestic gold surges",
+   "src": "Laodong.vn",
+   "time": "2026-12-18T23:00:00.000Z",
    "s": 1
   },
   {
-   "t": "Tron rises with U.S. Treasury yield drop highlighting global risk sentiment",
-   "src": "Traders Union",
-   "time": "2026-12-18T19:02:39.000Z",
-   "s": 0.5
-  },
-  {
-   "t": "US Dollar Weakens Against Canada's Loonie as Bond Yields And Oil Prices Edge up",
-   "src": "marketscreener.com",
-   "time": "2026-12-18T18:42:24.000Z",
-   "s": 0.7
-  },
-  {
-   "t": "Gold Loses Shine As Hawkish Fed Bets Spark Second Weekly Drop: Should Buyers Step Back?",
-   "src": "NDTV Profit",
-   "time": "2026-12-18T18:19:43.000Z",
+   "t": "Gold falls 1.63% to $3,673.60 as dollar index climbs 0.38% in Friday trading",
+   "src": "CEO Economy",
+   "time": "2026-12-18T22:45:00.000Z",
    "s": -1
   },
   {
-   "t": "Cleveland Fed’s Hammack expects a few more rate hikes in 2027, while stocks rallied and Treasury yields rose.",
-   "src": "Pluang",
-   "time": "2026-12-18T18:05:40.000Z",
+   "t": "Gold resumes sharp slide on Fed rate-hike outlook (GLD:NYSEARCA)",
+   "src": "Seeking Alpha",
+   "time": "2026-12-18T22:40:19.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold Near $3,600 as Hawkish Fed Outlook Drives Second Weekly Loss",
+   "src": "FXEmpire",
+   "time": "2026-12-18T22:39:11.000Z",
    "s": -0.7
   },
   {
-   "t": "Bank Of Montreal (BMO): Structured notes tied to SPDR Gold Trust, callable Jan 2028",
-   "src": "Quantisnow",
-   "time": "2026-12-18T20:26:04.000Z",
+   "t": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report",
+   "src": "Kitco",
+   "time": "2026-12-18T22:36:19.000Z",
+   "s": -1
+  },
+  {
+   "t": "US Dollar Index (DXY) Surges Amid Fed’s Hawkish Stance",
+   "src": "FXDailyReport.Com",
+   "time": "2026-12-18T22:10:57.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "3 key factors I am watching for a turnaround in gold and silver prices",
+   "src": "The Financial Express",
+   "time": "2026-12-19T00:36:00.000Z",
    "s": 0
   },
   {
-   "t": "China’s Norinco takes control of Zimbabwe platinum project",
-   "src": "Mining.com",
-   "time": "2026-12-18T20:16:00.000Z",
+   "t": "Gold (XAUUSD), Silver, Platinum Forecasts – Gold Retreats As Dollar Rebounds",
+   "src": "FXEmpire",
+   "time": "2026-12-19T00:24:45.000Z",
    "s": 0
   }
  ]
