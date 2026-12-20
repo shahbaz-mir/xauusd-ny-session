@@ -1,19 +1,25 @@
 {
- "updatedAt": "2026-12-20T16:21:39.070Z",
- "score": -0.444,
+ "updatedAt": "2026-12-20T20:19:12.881Z",
+ "score": -0.461,
  "n": 139,
  "scored": 18,
  "bull": 5,
  "bear": 13,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 44"
+  "Google News: Fed and dollar: 43"
  ],
  "heads": [
   {
-   "t": "Gold price rises Tk 1,46,442 per bhari in seven years",
+   "t": "Gold falls for third consecutive week, closes at $3,658",
+   "src": "Kuwait Times",
+   "time": "2026-12-20T17:00:47.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold price rises Tk 1,46,442 per bhari in 7 years",
    "src": "New Age BD",
-   "time": "2026-12-20T14:07:00.000Z",
+   "time": "2026-12-20T16:54:09.000Z",
    "s": 1
   },
   {
@@ -53,21 +59,15 @@
    "s": -0.5
   },
   {
-   "t": "Gold's Rebound Fizzles as Dollar Firms, With Official-Sector Sales and Quiet Asian Demand Adding to",
-   "src": "AD HOC NEWS",
-   "time": "2026-12-20T07:12:04.000Z",
-   "s": 0.30000000000000004
-  },
-  {
-   "t": "Gold in 2026: 10 investing lessons from the yellow metal’s historic drop in 2026",
-   "src": "Upstox",
-   "time": "2026-12-20T16:04:43.000Z",
+   "t": "Gold Price Forecast: XAU Bulls Look to PCE and GDP Data for Relief and Softer Fed Rate Policy",
+   "src": "FXLeaders",
+   "time": "2026-12-20T19:56:13.000Z",
    "s": 0
   },
   {
-   "t": "Gold Rate Today in Kulgam (20 Dec 2026)",
-   "src": "Kotak Neo",
-   "time": "2026-12-20T15:26:31.000Z",
+   "t": "Market experts tip gold, copper and uranium stocks for 2027",
+   "src": "Gold Coast Bulletin",
+   "time": "2026-12-20T19:29:01.000Z",
    "s": 0
   }
  ]
