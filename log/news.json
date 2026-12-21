@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-21T06:25:47.598Z",
- "score": 0.107,
- "n": 136,
- "scored": 27,
- "bull": 16,
- "bear": 11,
+ "updatedAt": "2026-12-21T16:18:17.723Z",
+ "score": -0.194,
+ "n": 184,
+ "scored": 51,
+ "bull": 19,
+ "bear": 32,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 38"
+  "Google News: Fed and dollar: 93"
  ],
  "heads": [
   {
-   "t": "Gold prices edge higher as investors await Fed policy outlook",
-   "src": "Mining.com.au",
-   "time": "2026-12-21T05:41:41.000Z",
-   "s": 1
-  },
-  {
-   "t": "Treasury bill yields increase despite drop in investor demand",
-   "src": "CitiNewsroom.com",
-   "time": "2026-12-21T05:21:39.000Z",
-   "s": 0.5
-  },
-  {
-   "t": "Gold prices today: Yellow metal steadies as Dollar weakens ahead of Christmas, US Inflation data - what analysts say",
-   "src": "Livemint",
-   "time": "2026-12-21T05:18:53.000Z",
-   "s": 0.7
-  },
-  {
-   "t": "CAPITAL IDEAS: How might the Federal Reserve’s latest rate hike affect you?",
-   "src": "The Berkshire Edge",
-   "time": "2026-12-21T05:05:19.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "Gold Prices Rebound Globally After Week-Long Decline",
-   "src": "https://www.businesstimes-bd.com/",
-   "time": "2026-12-21T04:47:12.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold surrenders modest gains as Fed rate hike bets outweigh softer USD and cap upside",
-   "src": "FXStreet",
-   "time": "2026-12-21T04:44:27.000Z",
-   "s": 0.30000000000000004
-  },
-  {
-   "t": "Gold rises on softer greenback ahead of key US inflation data",
-   "src": "The Business Times",
-   "time": "2026-12-21T04:40:00.000Z",
-   "s": 1
-  },
-  {
-   "t": "Chennai gold price falls by Rs 320 per sovereign on December 21, 2026; check today's gold, silver rate",
-   "src": "DT Next",
-   "time": "2026-12-21T04:29:16.000Z",
+   "t": "Gold Price Slides Toward $3,600 as Bullion Heads for Worst Year Since 2013",
+   "src": "CoinCodex",
+   "time": "2026-12-21T15:50:00.000Z",
    "s": -1
   },
   {
-   "t": "Gold Price Forecast: XAUUSD Eyes $3,700 as PCE Inflation Data Approaches",
-   "src": "FXLeaders",
-   "time": "2026-12-21T06:22:51.000Z",
+   "t": "Australia's Gas Earnings to Top Gold Exports as LNG Prices Soar",
+   "src": "Crude Oil Prices Today | OilPrice.com",
+   "time": "2026-12-21T15:30:00.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold Down As Global Rate Hikes Continue",
+   "src": "Canadian Mining Report",
+   "time": "2026-12-21T15:16:36.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold falls as yields climb on rate-hike bets; US inflation data awaited",
+   "src": "Reuters",
+   "time": "2026-12-21T14:46:56.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "US Treasury yields rise amid shorter trading week",
+   "src": "Breakingthenews.net",
+   "time": "2026-12-21T14:42:00.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "Gold News: Gold Slips Despite Softer Dollar as Fed Rate Hike Bets Hold Firm",
+   "src": "FXEmpire",
+   "time": "2026-12-21T14:20:19.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold Weekly Forecast: Failed Rebound Puts $3,500 Back in Focus",
+   "src": "FXEmpire",
+   "time": "2026-12-21T14:01:05.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold Forecast: I Fade Rallies Ahead of U.S. Inflation Data",
+   "src": "FXEmpire",
+   "time": "2026-12-21T13:57:18.000Z",
+   "s": 1
+  },
+  {
+   "t": "Treasury Yields Hold Nearly Steady Before Inflation Data",
+   "src": "Oz Arab Media",
+   "time": "2026-12-21T16:17:17.000Z",
    "s": 0
   },
   {
-   "t": "US Treasury yields may stay near 5% as traders ...",
-   "src": "Pluang",
-   "time": "2026-12-21T06:05:28.000Z",
+   "t": "Gold and Silver in 2026 So Far: Four Numbers to Know Before Year-End",
+   "src": "GoldSilver",
+   "time": "2026-12-21T16:15:07.000Z",
    "s": 0
   }
  ]
