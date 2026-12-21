@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-20T23:55:04.243Z",
- "score": -0.475,
+ "updatedAt": "2026-12-21T06:25:47.598Z",
+ "score": 0.107,
  "n": 136,
- "scored": 20,
- "bull": 5,
- "bear": 15,
+ "scored": 27,
+ "bull": 16,
+ "bear": 11,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 39"
+  "Google News: Fed and dollar: 38"
  ],
  "heads": [
   {
-   "t": "Will U.S. 10-Year Treasury Yield Become Entrenched at 5%? AI-Driven Inflation Strengthens Case for Further Tightening",
-   "src": "아시아경제",
-   "time": "2026-12-20T22:46:08.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "Gold price rises Tk 1,46,442 per bhari in 7 years",
-   "src": "New Age BD",
-   "time": "2026-12-20T18:00:00.000Z",
+   "t": "Gold prices edge higher as investors await Fed policy outlook",
+   "src": "Mining.com.au",
+   "time": "2026-12-21T05:41:41.000Z",
    "s": 1
   },
   {
-   "t": "Gold Posts Second Straight Weekly Loss as Strong Dollar and Hawkish Fed Double Whammy; Experts Turn Cautious on Next Week",
-   "src": "BigGo Finance",
-   "time": "2026-12-20T17:39:33.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "Gold falls for third consecutive week, closes at $3,658",
-   "src": "Kuwait Times",
-   "time": "2026-12-20T17:00:47.000Z",
-   "s": -1
-  },
-  {
-   "t": "10-Year Treasury Yield Climbs Past 5.34%, Highest Since 2002",
-   "src": "BigGo Finance",
-   "time": "2026-12-20T15:49:51.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "[Photo] Gold Prices Plunge, With \"Even Greater Volatility Next Year\"",
-   "src": "국민일보",
-   "time": "2026-12-20T15:18:16.000Z",
-   "s": -1
-  },
-  {
-   "t": "Diminishing glitter: Gold set for second weekly fall as hawkish Fed keeps investors wary",
-   "src": "The Star",
-   "time": "2026-12-20T11:36:00.000Z",
-   "s": -1
-  },
-  {
-   "t": "LPL Looks at 2027 Bond Market: Cooling AI Capex Could Push Medium-Term U.S. Treasury Yields Lower",
-   "src": "BigGo Finance",
-   "time": "2026-12-20T10:51:14.000Z",
+   "t": "Treasury bill yields increase despite drop in investor demand",
+   "src": "CitiNewsroom.com",
+   "time": "2026-12-21T05:21:39.000Z",
    "s": 0.5
   },
   {
-   "t": "Gold Price Forecast: Strong Dollar Raises Risk of Another Selloff",
-   "src": "FXEmpire",
-   "time": "2026-12-20T23:48:30.000Z",
+   "t": "Gold prices today: Yellow metal steadies as Dollar weakens ahead of Christmas, US Inflation data - what analysts say",
+   "src": "Livemint",
+   "time": "2026-12-21T05:18:53.000Z",
+   "s": 0.7
+  },
+  {
+   "t": "CAPITAL IDEAS: How might the Federal Reserve’s latest rate hike affect you?",
+   "src": "The Berkshire Edge",
+   "time": "2026-12-21T05:05:19.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "Gold Prices Rebound Globally After Week-Long Decline",
+   "src": "https://www.businesstimes-bd.com/",
+   "time": "2026-12-21T04:47:12.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold surrenders modest gains as Fed rate hike bets outweigh softer USD and cap upside",
+   "src": "FXStreet",
+   "time": "2026-12-21T04:44:27.000Z",
+   "s": 0.30000000000000004
+  },
+  {
+   "t": "Gold rises on softer greenback ahead of key US inflation data",
+   "src": "The Business Times",
+   "time": "2026-12-21T04:40:00.000Z",
+   "s": 1
+  },
+  {
+   "t": "Chennai gold price falls by Rs 320 per sovereign on December 21, 2026; check today's gold, silver rate",
+   "src": "DT Next",
+   "time": "2026-12-21T04:29:16.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold Price Forecast: XAUUSD Eyes $3,700 as PCE Inflation Data Approaches",
+   "src": "FXLeaders",
+   "time": "2026-12-21T06:22:51.000Z",
    "s": 0
   },
   {
-   "t": "Billionaire Ray Dalio Called Gold ‘Risk-Reducing and Return-Enhancing’ in 2019. $100,000 in Gold Then Is Now About $252,000, and It Barely Slipped in the 2020 Crash",
-   "src": "24/7 Wall St.",
-   "time": "2026-12-20T23:44:00.000Z",
+   "t": "US Treasury yields may stay near 5% as traders ...",
+   "src": "Pluang",
+   "time": "2026-12-21T06:05:28.000Z",
    "s": 0
   }
  ]
