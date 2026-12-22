@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-22T04:18:36.818Z",
- "score": -0.308,
- "n": 183,
- "scored": 51,
- "bull": 16,
- "bear": 35,
+ "updatedAt": "2026-12-22T12:09:20.300Z",
+ "score": -0.55,
+ "n": 181,
+ "scored": 58,
+ "bull": 10,
+ "bear": 48,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "US yields rise as Fed path, risk appetite gauged",
-   "src": "Zawya",
-   "time": "2026-12-22T03:00:00.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "U.S. Treasury Yields Surge Past 5%, Fed Rate-Hike Bets Mount as Gold Falls to Near Three-Week Low and Heads for Worst Year Since 2013",
-   "src": "finance.biggo.com",
-   "time": "2026-12-22T02:55:00.000Z",
+   "t": "Syrian gold falls as global prices hit nearly three-week low",
+   "src": "سانا",
+   "time": "2026-12-22T11:59:30.000Z",
    "s": -1
   },
   {
-   "t": "Gold and Silver Fall as US Treasury Yields Top 5%: 5 outlets compared",
-   "src": "NewsCord",
-   "time": "2026-12-22T02:21:37.000Z",
-   "s": -1
+   "t": "Veteran Economist Flags Major Hurdle for Gold Rally",
+   "src": "TradingView",
+   "time": "2026-12-22T11:20:45.000Z",
+   "s": 1
   },
   {
-   "t": "Gold price fall deepens borrowers’ woes; Nirmala Sitharaman says no plans to relax RBI norms",
-   "src": "The New Indian Express",
-   "time": "2026-12-22T01:38:48.000Z",
-   "s": -1
+   "t": "Gold extends losses as dollar firms ahead of US inflation data",
+   "src": "Reuters",
+   "time": "2026-12-22T11:07:50.000Z",
+   "s": -0.7
   },
   {
-   "t": "Gold prices hold losses as rising oil prices fuel inflation, Fed rate hike concern",
+   "t": "Gold prices fall as dollar steadies ahead of U.S. inflation data",
    "src": "Investing.com",
-   "time": "2026-12-22T01:06:47.000Z",
-   "s": 0.30000000000000004
+   "time": "2026-12-22T11:03:45.000Z",
+   "s": -1
   },
   {
    "t": "Gold Holds Loss as Rally in Crude Oil Revives Inflation Risks",
    "src": "Bloomberg.com",
-   "time": "2026-12-22T00:32:00.000Z",
+   "time": "2026-12-22T10:50:41.000Z",
    "s": 1
   },
   {
-   "t": "CICC: The More Credible the Federal Reserve's Hawkish Guidance, the Fewer Actual Rate Hikes",
-   "src": "BigGo Finance",
-   "time": "2026-12-22T00:25:00.000Z",
-   "s": -0.7
+   "t": "Gold Forecast: Prices Fall as 10-Year Yield Tops 5% (Video)",
+   "src": "Daily Forex",
+   "time": "2026-12-22T10:47:01.000Z",
+   "s": -1
   },
   {
-   "t": "Gold rebounds above US$3,640 as investors await US inflation figures",
-   "src": "Yahoo Finance Australia",
-   "time": "2026-12-22T00:08:00.000Z",
-   "s": 1
+   "t": "U.S. Treasury Yields Rise Following Flurry of Economic Data; Eurozone Yields Mixed",
+   "src": "WSJ",
+   "time": "2026-12-22T10:39:58.000Z",
+   "s": -0.5
   },
   {
-   "t": "Gold holds near three-week low as traders eye US PCE for Fed rate cues",
-   "src": "FXStreet",
-   "time": "2026-12-22T04:09:48.000Z",
+   "t": "Gold prices drop below $3,600 amid strong dollar and Fed rate pressures",
+   "src": "UkrMedia News",
+   "time": "2026-12-22T09:42:13.000Z",
+   "s": -1
+  },
+  {
+   "t": "Silver At $41: Same Dollar Premiums, Bigger Percentages",
+   "src": "Gainesville Coins, LLC",
+   "time": "2026-12-22T11:53:58.000Z",
    "s": 0
   },
   {
-   "t": "Rupee opens weaker at 92.42 against US dollar as crude stays above $90, equity inflows slow",
-   "src": "Moneycontrol.com",
-   "time": "2026-12-22T03:48:28.000Z",
+   "t": "Bitcoin Slump May Signal Weakness in US Stocks, Treasury Yields",
+   "src": "bloomingbit",
+   "time": "2026-12-22T11:20:27.000Z",
    "s": 0
   }
  ]
