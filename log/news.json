@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-22T19:39:52.811Z",
- "score": -0.505,
- "n": 186,
- "scored": 59,
- "bull": 11,
+ "updatedAt": "2026-12-22T23:58:13.227Z",
+ "score": -0.533,
+ "n": 183,
+ "scored": 58,
+ "bull": 10,
  "bear": 48,
  "feeds": [
   "Google News: gold: 100",
@@ -11,63 +11,63 @@
  ],
  "heads": [
   {
-   "t": "Gold Slides As Crude Oil Price Surge Accelerates Fed Rate Hike Expectations",
-   "src": "Nasdaq",
-   "time": "2026-12-22T18:40:00.000Z",
+   "t": "Gold falls to three-week low near $3,600 ahead US PCE inflation data",
+   "src": "FXStreet",
+   "time": "2026-12-22T23:12:31.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold slips below $3,600 as rising oil prices reinforce Fed rate hike bets",
+   "src": "TradingView",
+   "time": "2026-12-22T22:30:03.000Z",
    "s": -0.7
   },
   {
-   "t": "US Dollar vs Hungarian Forint edges higher as yield gap supports demand for USD",
-   "src": "Traders Union",
-   "time": "2026-12-22T18:21:41.000Z",
-   "s": -0.7
+   "t": "Gold Drop Extends as Traders Weigh Energy-Driven Inflation Risks",
+   "src": "Livemint",
+   "time": "2026-12-22T22:08:16.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold and silver prices decline for third straight session as investors brace for key PCE data – Kitco PM Report",
+   "src": "Kitco",
+   "time": "2026-12-22T21:49:29.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold falls for a third session as traders await U.S. PCE inflation data",
+   "src": "PrimeXBT",
+   "time": "2026-12-22T21:02:34.000Z",
+   "s": -1
   },
   {
    "t": "Gold price slides to near one-month low as oil surges",
    "src": "Mining.com.au",
-   "time": "2026-12-22T17:51:14.000Z",
+   "time": "2026-12-22T21:00:00.000Z",
    "s": -1
   },
   {
-   "t": "Gold price fall may slow Muthoot, Manappuram, IIFL Finance loan growth to 13-15% in FY27: Jefferies",
-   "src": "Livemint",
-   "time": "2026-12-22T17:50:20.000Z",
-   "s": -1
+   "t": "Gold Hits Near Three-Week Low as US Rate Hike Bets Weigh",
+   "src": "ASHARQ AL-AWSAT English",
+   "time": "2026-12-22T19:39:44.000Z",
+   "s": -0.7
   },
   {
-   "t": "Gold Falls Over 15% in 2026: How Low-Cost and Funded Miners Hold Up",
-   "src": "Crux Investor",
-   "time": "2026-12-22T17:40:37.000Z",
-   "s": -1
+   "t": "Mortgage Rates in Focus as 10-Year Treasury Yield Rises to 5.022% | Today, December 22, 2026",
+   "src": "The Mortgage Reports",
+   "time": "2026-12-22T18:50:59.000Z",
+   "s": -0.5
   },
   {
-   "t": "Gold, silver prices fall on MCX: Why are bullion rates declining? Key factors investors should watch",
-   "src": "Livemint",
-   "time": "2026-12-22T17:25:15.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold price drops by Rs5,900 to Rs381,636 per tola in Pakistan",
-   "src": "The Nation (Pakistan )",
-   "time": "2026-12-22T17:00:05.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold, Silver Prices Drop on High Yields and Fed Rate Expectations - News and Statistics",
-   "src": "IndexBox",
-   "time": "2026-12-22T16:53:55.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold News: Oil-Driven Inflation Fears Keep Spot Gold Under Pressure Ahead of PCE",
-   "src": "FXEmpire",
-   "time": "2026-12-22T18:48:31.000Z",
+   "t": "Gold price breaks $3,635 support but holds key Fibonacci level",
+   "src": "Kitco",
+   "time": "2026-12-22T23:30:55.000Z",
    "s": 0
   },
   {
-   "t": "Gold Rate Today in India, 22 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
-   "src": "Kotak Neo",
-   "time": "2026-12-22T18:41:26.000Z",
+   "t": "US bond market today: 30-year, 10-year, 2-year US Treasury yield note muted as Strait of Hormuz deadlock p",
+   "src": "The Economic Times",
+   "time": "2026-12-22T23:12:57.000Z",
    "s": 0
   }
  ]
