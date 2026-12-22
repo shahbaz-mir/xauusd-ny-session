@@ -166,5 +166,26 @@
   "liqModelResult": "no call",
   "ictModelResult": "wrong",
   "ictResult": "right"
+ },
+ {
+  "date": "2026-12-22",
+  "p": 0.516,
+  "call": "Neutral",
+  "rule": -55,
+  "price7": 3573.97,
+  "loggedAt": "2026-12-22T17:52:27.968Z",
+  "late": true,
+  "ict": "No ICT edge",
+  "ictScore": 0,
+  "liqP": 0.4316,
+  "liqModel": "Leaning bearish",
+  "ictP": 0.5446,
+  "ictModel": "Leaning bullish",
+  "news": -0.55,
+  "mv": 17.89,
+  "result": "no call",
+  "liqModelResult": "wrong",
+  "ictModelResult": "right",
+  "ictResult": "no call"
  }
 ]
