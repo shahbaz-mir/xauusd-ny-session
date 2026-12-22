@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-21T23:16:29.006Z",
- "score": -0.368,
- "n": 186,
- "scored": 53,
- "bull": 15,
- "bear": 38,
+ "updatedAt": "2026-12-22T04:18:36.818Z",
+ "score": -0.308,
+ "n": 183,
+ "scored": 51,
+ "bull": 16,
+ "bear": 35,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Copper jumps 2.15% as Treasury yields climb across the curve on Dec. 21",
-   "src": "CEO Economy",
-   "time": "2026-12-21T22:45:00.000Z",
+   "t": "US yields rise as Fed path, risk appetite gauged",
+   "src": "Zawya",
+   "time": "2026-12-22T03:00:00.000Z",
    "s": -0.5
   },
   {
-   "t": "Gold drops again as U.S. 10-year Treasury yield rises to near two-week high (GLD:NYSEARCA)",
-   "src": "Seeking Alpha",
-   "time": "2026-12-21T22:30:36.000Z",
+   "t": "U.S. Treasury Yields Surge Past 5%, Fed Rate-Hike Bets Mount as Gold Falls to Near Three-Week Low and Heads for Worst Year Since 2013",
+   "src": "finance.biggo.com",
+   "time": "2026-12-22T02:55:00.000Z",
    "s": -1
   },
   {
-   "t": "Fed has room for two rate hikes in 2027, Goldman Sachs Asset Management says",
-   "src": "investingLive",
-   "time": "2026-12-21T22:22:01.000Z",
+   "t": "Gold and Silver Fall as US Treasury Yields Top 5%: 5 outlets compared",
+   "src": "NewsCord",
+   "time": "2026-12-22T02:21:37.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold price fall deepens borrowers’ woes; Nirmala Sitharaman says no plans to relax RBI norms",
+   "src": "The New Indian Express",
+   "time": "2026-12-22T01:38:48.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold prices hold losses as rising oil prices fuel inflation, Fed rate hike concern",
+   "src": "Investing.com",
+   "time": "2026-12-22T01:06:47.000Z",
+   "s": 0.30000000000000004
+  },
+  {
+   "t": "Gold Holds Loss as Rally in Crude Oil Revives Inflation Risks",
+   "src": "Bloomberg.com",
+   "time": "2026-12-22T00:32:00.000Z",
+   "s": 1
+  },
+  {
+   "t": "CICC: The More Credible the Federal Reserve's Hawkish Guidance, the Fewer Actual Rate Hikes",
+   "src": "BigGo Finance",
+   "time": "2026-12-22T00:25:00.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold falls toward $3,600, silver loses nearly 2% as Treasury yields breach 5%, Wall Street extends rally – Kitco PM Report",
-   "src": "Kitco",
-   "time": "2026-12-21T22:12:38.000Z",
-   "s": -1
+   "t": "Gold rebounds above US$3,640 as investors await US inflation figures",
+   "src": "Yahoo Finance Australia",
+   "time": "2026-12-22T00:08:00.000Z",
+   "s": 1
   },
   {
-   "t": "Gold falls Rs700/tola as global prices slide",
-   "src": "The Express Tribune",
-   "time": "2026-12-21T22:09:32.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold will reach $4,500/oz, silver $54/oz by Q4 2027 as markets price in Fed easing – ING",
-   "src": "Kitco",
-   "time": "2026-12-21T21:51:55.000Z",
-   "s": 0.7
-  },
-  {
-   "t": "Gold falls as yields climb on rate-hike bets",
-   "src": "Business Recorder",
-   "time": "2026-12-21T21:20:39.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Gold Price Today: Gold Falls 1.52% on December 21, 2026",
-   "src": "USA Today",
-   "time": "2026-12-21T21:04:00.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold Bears May Be Running Out of Road Ahead of US PCE",
-   "src": "www.stonex.com",
-   "time": "2026-12-21T23:10:45.000Z",
+   "t": "Gold holds near three-week low as traders eye US PCE for Fed rate cues",
+   "src": "FXStreet",
+   "time": "2026-12-22T04:09:48.000Z",
    "s": 0
   },
   {
-   "t": "Rubio halts White House push for UAE firm's Venezuela gold mine stake amid $1.2 billion lawsuit",
-   "src": "PrimeXBT",
-   "time": "2026-12-21T23:02:44.000Z",
+   "t": "Rupee opens weaker at 92.42 against US dollar as crude stays above $90, equity inflows slow",
+   "src": "Moneycontrol.com",
+   "time": "2026-12-22T03:48:28.000Z",
    "s": 0
   }
  ]
