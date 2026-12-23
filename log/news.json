@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-23T06:36:08.330Z",
- "score": -0.607,
- "n": 187,
- "scored": 44,
- "bull": 5,
- "bear": 39,
+ "updatedAt": "2026-12-23T14:25:00.838Z",
+ "score": -0.4,
+ "n": 188,
+ "scored": 48,
+ "bull": 11,
+ "bear": 37,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Gold rates already crashed over 16% in 2026; can upcoming US inflation data ease Fed rate hike fears? Buy, sell or hold?",
-   "src": "Livemint",
-   "time": "2026-12-23T06:23:41.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "PCE inflation data ahead: British Pound falls as US Dollar strengthens",
-   "src": "www.tmgm.com",
-   "time": "2026-12-23T05:47:48.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "Indian Rupee falls further as oil prices and bond yields climb",
-   "src": "www.tmgm.com",
-   "time": "2026-12-23T05:47:48.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Gold on track for biggest annual decline since 2013",
-   "src": "Latest news from Azerbaijan",
-   "time": "2026-12-23T05:44:11.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold price falls below $3,600",
-   "src": "Apa.az",
-   "time": "2026-12-23T05:34:00.000Z",
-   "s": -1
-  },
-  {
-   "t": "Morning briefing: The US treasury yields remain higher but stable",
+   "t": "Gold slides below $3,600 as US PCE data keeps Fed rate hike expectations intact",
    "src": "FXStreet",
-   "time": "2026-12-23T05:00:34.000Z",
+   "time": "2026-12-23T14:10:55.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold falls below $3,580, silver sheds nearly 2% as U.S. Q3 GDP holds at 4.3% – Kitco AM Report",
+   "src": "Kitco",
+   "time": "2026-12-23T14:08:23.000Z",
+   "s": -1
+  },
+  {
+   "t": "Core Inflation Hits Three Year High as Treasury Yields Rise",
+   "src": "cwibc.co.id",
+   "time": "2026-12-23T14:01:20.000Z",
    "s": -0.5
   },
   {
-   "t": "Gold Rate Today: Yellow Metal Rises Above Rs 1,24,000, Silver Gains Over 0.38%. Check Key Levels To Watch",
+   "t": "Treasury Yields Rise After Hotter Inflation Reading",
+   "src": "Oz Arab Media",
+   "time": "2026-12-23T14:00:34.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "Spot gold slips below $3,600/oz as U.S. Core PCE rises 0.2% in November, final GDP rises 4.3% in Q3",
+   "src": "Kitco",
+   "time": "2026-12-23T13:31:59.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold Rate Today, 23 Dec: Precious Metal Falls for Third Straight Session; Check City-wise 999 Silver Prices",
+   "src": "APAC Media",
+   "time": "2026-12-23T13:04:42.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold Futures Could Fall Another 5% by Year-End, Analysis Warns",
+   "src": "PrimeXBT",
+   "time": "2026-12-23T13:02:33.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold Rose Up To 21% After Fed Stopped Hiking In 3 Of The Last 4 Cycles. Will 2027 Repeat?",
    "src": "NDTV Profit",
-   "time": "2026-12-23T04:08:45.000Z",
+   "time": "2026-12-23T12:54:23.000Z",
    "s": 1
   },
   {
-   "t": "Indonesian Rupiah faces challenges as US Dollar gains on hawkish Fed outlook",
-   "src": "FXStreet",
-   "time": "2026-12-23T03:28:22.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold rate on December 23: Check how much 22k gold prices cost at Malabar Gold, Kalyan Jewellers, Tanishq across cities",
-   "src": "Livemint",
-   "time": "2026-12-23T06:16:35.000Z",
+   "t": "Could Rising Treasury Yields and a Firm Dollar Keep Pressuring Gold and SPDR Gold Shares (NYSEARCA:GLD)?",
+   "src": "Kalkine",
+   "time": "2026-12-23T14:08:44.000Z",
    "s": 0
   },
   {
-   "t": "Gold Risks Retesting Year's Low of $3,400 Mark Ahead of US November PCE Data",
-   "src": "TradingKey",
-   "time": "2026-12-23T06:15:31.000Z",
+   "t": "My Christmas gold price analysis for swing traders: Why $3,631 could be the turning point (video)",
+   "src": "investingLive",
+   "time": "2026-12-23T14:06:48.000Z",
    "s": 0
   }
  ]
