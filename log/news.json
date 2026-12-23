@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-23T14:25:00.838Z",
- "score": -0.4,
- "n": 188,
- "scored": 48,
- "bull": 11,
- "bear": 37,
+ "updatedAt": "2026-12-23T20:14:41.529Z",
+ "score": -0.389,
+ "n": 191,
+ "scored": 45,
+ "bull": 10,
+ "bear": 35,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Gold slides below $3,600 as US PCE data keeps Fed rate hike expectations intact",
-   "src": "FXStreet",
-   "time": "2026-12-23T14:10:55.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold falls below $3,580, silver sheds nearly 2% as U.S. Q3 GDP holds at 4.3% – Kitco AM Report",
-   "src": "Kitco",
-   "time": "2026-12-23T14:08:23.000Z",
-   "s": -1
-  },
-  {
-   "t": "Core Inflation Hits Three Year High as Treasury Yields Rise",
-   "src": "cwibc.co.id",
-   "time": "2026-12-23T14:01:20.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Treasury Yields Rise After Hotter Inflation Reading",
-   "src": "Oz Arab Media",
-   "time": "2026-12-23T14:00:34.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Spot gold slips below $3,600/oz as U.S. Core PCE rises 0.2% in November, final GDP rises 4.3% in Q3",
-   "src": "Kitco",
-   "time": "2026-12-23T13:31:59.000Z",
-   "s": -1
-  },
-  {
    "t": "Gold Rate Today, 23 Dec: Precious Metal Falls for Third Straight Session; Check City-wise 999 Silver Prices",
    "src": "APAC Media",
-   "time": "2026-12-23T13:04:42.000Z",
+   "time": "2026-12-23T19:12:40.000Z",
    "s": -1
   },
   {
-   "t": "Gold Futures Could Fall Another 5% by Year-End, Analysis Warns",
-   "src": "PrimeXBT",
-   "time": "2026-12-23T13:02:33.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold Rose Up To 21% After Fed Stopped Hiking In 3 Of The Last 4 Cycles. Will 2027 Repeat?",
-   "src": "NDTV Profit",
-   "time": "2026-12-23T12:54:23.000Z",
+   "t": "Galiano Gold: Higher Production, But Less Upside (NYSE:GAU)",
+   "src": "Seeking Alpha",
+   "time": "2026-12-23T19:02:16.000Z",
    "s": 1
   },
   {
-   "t": "Could Rising Treasury Yields and a Firm Dollar Keep Pressuring Gold and SPDR Gold Shares (NYSEARCA:GLD)?",
-   "src": "Kalkine",
-   "time": "2026-12-23T14:08:44.000Z",
+   "t": "Gold Edges Higher Amid U.S. Inflation Data, Trump Softening Stance On Iran",
+   "src": "Nasdaq",
+   "time": "2026-12-23T18:38:00.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold price extends decline as US data bolsters rate hike bets",
+   "src": "Mining.com.au",
+   "time": "2026-12-23T18:19:37.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold Falls EGP 25 After US Inflation Data; Premium at EGP 198",
+   "src": "Sada Elbalad English",
+   "time": "2026-12-23T18:03:47.000Z",
+   "s": -1
+  },
+  {
+   "t": "Investors are hoping gold prices rebound, but some clear challenges lie ahead",
+   "src": "Financial Post",
+   "time": "2026-12-23T17:25:08.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold Prices Have Plunged More Than $2,000 an Ounce From Record High — Could They Recover in 2027?",
+   "src": "AOL.com",
+   "time": "2026-12-23T17:18:06.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold News: Spot Gold Tests Tuesday’s Low as Hot PCE Keeps Rate Hike Bets Firm",
+   "src": "FXEmpire",
+   "time": "2026-12-23T17:00:10.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "Is a 5.6% Yield Enough for Realty Income When the 10-Year Treasury Pays 5.0%?",
+   "src": "TIKR.com",
+   "time": "2026-12-23T19:51:58.000Z",
    "s": 0
   },
   {
-   "t": "My Christmas gold price analysis for swing traders: Why $3,631 could be the turning point (video)",
-   "src": "investingLive",
-   "time": "2026-12-23T14:06:48.000Z",
+   "t": "US Treasury yields advance as inflation data keeps hike bets intact",
+   "src": "TradingView",
+   "time": "2026-12-23T19:35:04.000Z",
    "s": 0
   }
  ]
