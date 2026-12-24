@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-23T20:14:41.529Z",
- "score": -0.389,
- "n": 191,
+ "updatedAt": "2026-12-24T00:55:14.041Z",
+ "score": -0.202,
+ "n": 187,
  "scored": 45,
- "bull": 10,
- "bear": 35,
+ "bull": 14,
+ "bear": 31,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Gold Rate Today, 23 Dec: Precious Metal Falls for Third Straight Session; Check City-wise 999 Silver Prices",
-   "src": "APAC Media",
-   "time": "2026-12-23T19:12:40.000Z",
-   "s": -1
-  },
-  {
-   "t": "Galiano Gold: Higher Production, But Less Upside (NYSE:GAU)",
-   "src": "Seeking Alpha",
-   "time": "2026-12-23T19:02:16.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold Edges Higher Amid U.S. Inflation Data, Trump Softening Stance On Iran",
-   "src": "Nasdaq",
-   "time": "2026-12-23T18:38:00.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold price extends decline as US data bolsters rate hike bets",
-   "src": "Mining.com.au",
-   "time": "2026-12-23T18:19:37.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold Falls EGP 25 After US Inflation Data; Premium at EGP 198",
-   "src": "Sada Elbalad English",
-   "time": "2026-12-23T18:03:47.000Z",
-   "s": -1
-  },
-  {
-   "t": "Investors are hoping gold prices rebound, but some clear challenges lie ahead",
-   "src": "Financial Post",
-   "time": "2026-12-23T17:25:08.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold Prices Have Plunged More Than $2,000 an Ounce From Record High — Could They Recover in 2027?",
-   "src": "AOL.com",
-   "time": "2026-12-23T17:18:06.000Z",
+   "t": "Gold rises 0.3% on Dec 23 but remains near a four-week low",
+   "src": "Nation Thailand",
+   "time": "2026-12-24T00:24:00.000Z",
    "s": 1
   },
   {
    "t": "Gold News: Spot Gold Tests Tuesday’s Low as Hot PCE Keeps Rate Hike Bets Firm",
    "src": "FXEmpire",
-   "time": "2026-12-23T17:00:10.000Z",
+   "time": "2026-12-24T00:07:38.000Z",
    "s": -0.7
   },
   {
-   "t": "Is a 5.6% Yield Enough for Realty Income When the 10-Year Treasury Pays 5.0%?",
-   "src": "TIKR.com",
-   "time": "2026-12-23T19:51:58.000Z",
+   "t": "Australian Shares Set To Rise As Gold Prices Edge Higher",
+   "src": "Finimize",
+   "time": "2026-12-23T23:02:24.000Z",
+   "s": 1
+  },
+  {
+   "t": "News of the day: GDP growth, rate expectations, last-minute tax actions, the earnings mirage, gold price rebound and more",
+   "src": "Yahoo! Finance Canada",
+   "time": "2026-12-23T22:32:56.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold ticks higher despite stronger than expected PCE inflation reading",
+   "src": "TradingView",
+   "time": "2026-12-23T22:25:11.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold price extends decline as US data bolsters rate hike bets",
+   "src": "Mining.com.au",
+   "time": "2026-12-23T21:11:15.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold will rally on currency debasement, silver set to outperform, PGM prices could rebound on supply dip – Sprott’s McIntyre",
+   "src": "Kitco",
+   "time": "2026-12-23T20:58:04.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold reverses higher after testing December lows. Can buyers reclaim the former floor?",
+   "src": "investingLive",
+   "time": "2026-12-23T20:38:07.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold (XAU/USD) Price Forecast: Buyers Defend Support as Recovery Looms",
+   "src": "FXEmpire",
+   "time": "2026-12-24T00:07:38.000Z",
    "s": 0
   },
   {
-   "t": "US Treasury yields advance as inflation data keeps hike bets intact",
-   "src": "TradingView",
-   "time": "2026-12-23T19:35:04.000Z",
+   "t": "Gold futures closed above $3,631 twice. What did swing traders gain by waiting?",
+   "src": "investingLive",
+   "time": "2026-12-23T23:49:22.000Z",
    "s": 0
   }
  ]
