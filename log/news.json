@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-24T00:55:14.041Z",
- "score": -0.202,
- "n": 187,
- "scored": 45,
- "bull": 14,
- "bear": 31,
+ "updatedAt": "2026-12-24T07:54:45.081Z",
+ "score": 0.066,
+ "n": 188,
+ "scored": 53,
+ "bull": 26,
+ "bear": 27,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Gold rises 0.3% on Dec 23 but remains near a four-week low",
-   "src": "Nation Thailand",
-   "time": "2026-12-24T00:24:00.000Z",
+   "t": "Gold drifts higher as dollar rally pauses",
+   "src": "Reuters",
+   "time": "2026-12-24T07:03:17.000Z",
    "s": 1
   },
   {
-   "t": "Gold News: Spot Gold Tests Tuesday’s Low as Hot PCE Keeps Rate Hike Bets Firm",
-   "src": "FXEmpire",
-   "time": "2026-12-24T00:07:38.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "Australian Shares Set To Rise As Gold Prices Edge Higher",
-   "src": "Finimize",
-   "time": "2026-12-23T23:02:24.000Z",
+   "t": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
+   "src": "Bloomberg.com",
+   "time": "2026-12-24T06:36:00.000Z",
    "s": 1
   },
   {
-   "t": "News of the day: GDP growth, rate expectations, last-minute tax actions, the earnings mirage, gold price rebound and more",
-   "src": "Yahoo! Finance Canada",
-   "time": "2026-12-23T22:32:56.000Z",
-   "s": 1
+   "t": "Gold rises but heads for weekly loss as Fed rate hike odds grow",
+   "src": "سانا",
+   "time": "2026-12-24T06:31:44.000Z",
+   "s": 0.30000000000000004
   },
   {
-   "t": "Gold ticks higher despite stronger than expected PCE inflation reading",
-   "src": "TradingView",
-   "time": "2026-12-23T22:25:11.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold price extends decline as US data bolsters rate hike bets",
-   "src": "Mining.com.au",
-   "time": "2026-12-23T21:11:15.000Z",
+   "t": "Gold price prediction: Will gold drop to Rs 1.18 lakh & silver hit Rs 1.26 lakh? Check outlook on Decembe",
+   "src": "The Times of India",
+   "time": "2026-12-24T06:18:00.000Z",
    "s": -1
   },
   {
-   "t": "Gold will rally on currency debasement, silver set to outperform, PGM prices could rebound on supply dip – Sprott’s McIntyre",
-   "src": "Kitco",
-   "time": "2026-12-23T20:58:04.000Z",
+   "t": "US Dollar Enjoys Hawkish Christmas. Forecast as of 24.12.2026",
+   "src": "LiteFinance",
+   "time": "2026-12-24T06:07:59.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "Gold prices rise after 2 consecutive cuts, 1 bhori now costs Tk 202,079",
+   "src": "Prothom Alo English",
+   "time": "2026-12-24T05:56:14.000Z",
    "s": 1
   },
   {
-   "t": "Gold reverses higher after testing December lows. Can buyers reclaim the former floor?",
-   "src": "investingLive",
-   "time": "2026-12-23T20:38:07.000Z",
+   "t": "Gold prices in Dubai rebound ahead of festive season as bullion gains",
+   "src": "Khaleej Times",
+   "time": "2026-12-24T05:49:30.000Z",
    "s": 1
   },
   {
-   "t": "Gold (XAU/USD) Price Forecast: Buyers Defend Support as Recovery Looms",
+   "t": "Gold Set For Biggest Annual Decline Since 2013, Down Over 16% In 2026",
+   "src": "News18",
+   "time": "2026-12-24T05:35:04.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold vs Bitcoin: Ratio Breakout Favours Gold Over Bitcoin",
    "src": "FXEmpire",
-   "time": "2026-12-24T00:07:38.000Z",
+   "time": "2026-12-24T07:46:47.000Z",
    "s": 0
   },
   {
-   "t": "Gold futures closed above $3,631 twice. What did swing traders gain by waiting?",
-   "src": "investingLive",
-   "time": "2026-12-23T23:49:22.000Z",
+   "t": "News by CNBC TV18 on TradingView, 2026-12-24 — cnbctv:43c178b56094b:0",
+   "src": "TradingView",
+   "time": "2026-12-24T07:45:00.000Z",
    "s": 0
   }
  ]
