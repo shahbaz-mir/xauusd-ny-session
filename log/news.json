@@ -1,20 +1,50 @@
 {
- "updatedAt": "2026-12-24T15:56:52.974Z",
- "score": 0.268,
- "n": 191,
- "scored": 60,
- "bull": 40,
- "bear": 20,
+ "updatedAt": "2026-12-24T21:37:15.916Z",
+ "score": 0.265,
+ "n": 192,
+ "scored": 51,
+ "bull": 34,
+ "bear": 17,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 99"
+  "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Beyond Fed Rate Hikes: Why Gold ETFs Are Still Worth Buying",
-   "src": "Zacks Investment Research",
-   "time": "2026-12-24T15:33:00.000Z",
-   "s": -0.7
+   "t": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report",
+   "src": "Kitco",
+   "time": "2026-12-24T20:37:01.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
+   "src": "Bloomberg.com",
+   "time": "2026-12-24T18:56:41.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold Gains Ground Above $3,600 But Hawkish Fed Outlook Remains A Headwind - TalkMarkets",
+   "src": "Howl.link",
+   "time": "2026-12-24T18:15:00.000Z",
+   "s": 0.30000000000000004
+  },
+  {
+   "t": "5-Year TIPS Yield Rises to 2.712% in December. What Changes for Gold Owners?",
+   "src": "GoldSilver",
+   "time": "2026-12-24T16:51:22.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "Gold gains ground above $3,600 but hawkish Fed outlook remains a headwind",
+   "src": "FXStreet",
+   "time": "2026-12-24T15:38:23.000Z",
+   "s": 0.30000000000000004
+  },
+  {
+   "t": "Gold Rises as Dollar Eases",
+   "src": "Baystreet.ca",
+   "time": "2026-12-24T15:37:00.000Z",
+   "s": 1
   },
   {
    "t": "Gold price rises by Tk1,575 per bhori after two consecutive cuts",
@@ -23,51 +53,21 @@
    "s": 1
   },
   {
-   "t": "Long-shot trade eyes $700M if 10-year U.S. Treasury yield falls below 4% (US10Y)",
-   "src": "Seeking Alpha",
-   "time": "2026-12-24T15:01:38.000Z",
-   "s": 0.5
-  },
-  {
-   "t": "Treasury Yields Hold Steady With Rate Hikes In View",
-   "src": "Finimize",
-   "time": "2026-12-24T14:53:19.000Z",
+   "t": "Beyond Fed Rate Hikes: Why Gold ETFs Are Still Worth Buying",
+   "src": "Yahoo Finance Australia",
+   "time": "2026-12-24T15:10:00.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold prices face fresh pressure as Fed rate hike bets rise: Should Indian investors buy, hold or wait?",
-   "src": "Livemint",
-   "time": "2026-12-24T14:50:53.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "US Dollar Strengthens to a 21-Month High as Rate Expectations Support the Currency",
-   "src": "kalkine.ca",
-   "time": "2026-12-24T14:20:00.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "Gold Forecast: Fade Rallies as Real Yields Remain Positive",
-   "src": "FXEmpire",
-   "time": "2026-12-24T13:58:49.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold and silver extend gains as dollar eases, U.S.-China trade truce lifts Christmas Eve markets – Kitco AM Report",
-   "src": "Kitco",
-   "time": "2026-12-24T13:54:45.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold demand holds firm in India; China trade subdued ahead of holidays",
-   "src": "Mining.com",
-   "time": "2026-12-24T15:29:37.000Z",
+   "t": "Goldman Sachs Gold Outlook 2027: It's 2022 All Over Again",
+   "src": "The Dark Side Of The Boom",
+   "time": "2026-12-24T21:31:00.000Z",
    "s": 0
   },
   {
-   "t": "Rupee falls 22 paise to close at 93.01 against US dollar",
-   "src": "Rediff.com",
-   "time": "2026-12-24T15:26:16.000Z",
+   "t": "Treasury Yields and Equity Valuations: Three Signals Investors Should Track Into 2027 (TLT)",
+   "src": "AlphaStreet",
+   "time": "2026-12-24T21:25:56.000Z",
    "s": 0
   }
  ]
