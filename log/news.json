@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-24T07:54:45.081Z",
- "score": 0.066,
- "n": 188,
- "scored": 53,
- "bull": 26,
- "bear": 27,
+ "updatedAt": "2026-12-24T15:56:52.974Z",
+ "score": 0.268,
+ "n": 191,
+ "scored": 60,
+ "bull": 40,
+ "bear": 20,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 100"
+  "Google News: Fed and dollar: 99"
  ],
  "heads": [
   {
-   "t": "Gold drifts higher as dollar rally pauses",
-   "src": "Reuters",
-   "time": "2026-12-24T07:03:17.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
-   "src": "Bloomberg.com",
-   "time": "2026-12-24T06:36:00.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold rises but heads for weekly loss as Fed rate hike odds grow",
-   "src": "سانا",
-   "time": "2026-12-24T06:31:44.000Z",
-   "s": 0.30000000000000004
-  },
-  {
-   "t": "Gold price prediction: Will gold drop to Rs 1.18 lakh & silver hit Rs 1.26 lakh? Check outlook on Decembe",
-   "src": "The Times of India",
-   "time": "2026-12-24T06:18:00.000Z",
-   "s": -1
-  },
-  {
-   "t": "US Dollar Enjoys Hawkish Christmas. Forecast as of 24.12.2026",
-   "src": "LiteFinance",
-   "time": "2026-12-24T06:07:59.000Z",
+   "t": "Beyond Fed Rate Hikes: Why Gold ETFs Are Still Worth Buying",
+   "src": "Zacks Investment Research",
+   "time": "2026-12-24T15:33:00.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold prices rise after 2 consecutive cuts, 1 bhori now costs Tk 202,079",
-   "src": "Prothom Alo English",
-   "time": "2026-12-24T05:56:14.000Z",
+   "t": "Gold price rises by Tk1,575 per bhori after two consecutive cuts",
+   "src": "The Business Standard",
+   "time": "2026-12-24T15:30:00.000Z",
    "s": 1
   },
   {
-   "t": "Gold prices in Dubai rebound ahead of festive season as bullion gains",
-   "src": "Khaleej Times",
-   "time": "2026-12-24T05:49:30.000Z",
-   "s": 1
+   "t": "Long-shot trade eyes $700M if 10-year U.S. Treasury yield falls below 4% (US10Y)",
+   "src": "Seeking Alpha",
+   "time": "2026-12-24T15:01:38.000Z",
+   "s": 0.5
   },
   {
-   "t": "Gold Set For Biggest Annual Decline Since 2013, Down Over 16% In 2026",
-   "src": "News18",
-   "time": "2026-12-24T05:35:04.000Z",
-   "s": -1
+   "t": "Treasury Yields Hold Steady With Rate Hikes In View",
+   "src": "Finimize",
+   "time": "2026-12-24T14:53:19.000Z",
+   "s": -0.7
   },
   {
-   "t": "Gold vs Bitcoin: Ratio Breakout Favours Gold Over Bitcoin",
+   "t": "Gold prices face fresh pressure as Fed rate hike bets rise: Should Indian investors buy, hold or wait?",
+   "src": "Livemint",
+   "time": "2026-12-24T14:50:53.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "US Dollar Strengthens to a 21-Month High as Rate Expectations Support the Currency",
+   "src": "kalkine.ca",
+   "time": "2026-12-24T14:20:00.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "Gold Forecast: Fade Rallies as Real Yields Remain Positive",
    "src": "FXEmpire",
-   "time": "2026-12-24T07:46:47.000Z",
+   "time": "2026-12-24T13:58:49.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold and silver extend gains as dollar eases, U.S.-China trade truce lifts Christmas Eve markets – Kitco AM Report",
+   "src": "Kitco",
+   "time": "2026-12-24T13:54:45.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold demand holds firm in India; China trade subdued ahead of holidays",
+   "src": "Mining.com",
+   "time": "2026-12-24T15:29:37.000Z",
    "s": 0
   },
   {
-   "t": "News by CNBC TV18 on TradingView, 2026-12-24 — cnbctv:43c178b56094b:0",
-   "src": "TradingView",
-   "time": "2026-12-24T07:45:00.000Z",
+   "t": "Rupee falls 22 paise to close at 93.01 against US dollar",
+   "src": "Rediff.com",
+   "time": "2026-12-24T15:26:16.000Z",
    "s": 0
   }
  ]
