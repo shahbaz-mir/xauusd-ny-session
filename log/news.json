@@ -1,15 +1,27 @@
 {
- "updatedAt": "2026-12-24T21:37:15.916Z",
- "score": 0.265,
- "n": 192,
- "scored": 51,
- "bull": 34,
- "bear": 17,
+ "updatedAt": "2026-12-25T01:53:52.003Z",
+ "score": 0.12,
+ "n": 188,
+ "scored": 40,
+ "bull": 24,
+ "bear": 16,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 100"
+  "Google News: Fed and dollar: 97"
  ],
  "heads": [
+  {
+   "t": "Gold climbs 0.5% but heads for third consecutive weekly loss",
+   "src": "Nation Thailand",
+   "time": "2026-12-25T00:45:00.000Z",
+   "s": 1
+  },
+  {
+   "t": "US Dollar Gains Over 8% in 2026: Can the Rally Continue in 2027?",
+   "src": "Coinpaper",
+   "time": "2026-12-24T22:43:02.000Z",
+   "s": -0.7
+  },
   {
    "t": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report",
    "src": "Kitco",
@@ -35,39 +47,27 @@
    "s": -0.5
   },
   {
+   "t": "Gold's 35% Slide and Bitcoin's Brutal Drawdown: The Myth of the Perfect Hedge",
+   "src": "Nasdaq",
+   "time": "2026-12-24T15:52:00.000Z",
+   "s": -1
+  },
+  {
    "t": "Gold gains ground above $3,600 but hawkish Fed outlook remains a headwind",
    "src": "FXStreet",
    "time": "2026-12-24T15:38:23.000Z",
    "s": 0.30000000000000004
   },
   {
-   "t": "Gold Rises as Dollar Eases",
-   "src": "Baystreet.ca",
-   "time": "2026-12-24T15:37:00.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold price rises by Tk1,575 per bhori after two consecutive cuts",
-   "src": "The Business Standard",
-   "time": "2026-12-24T15:30:00.000Z",
-   "s": 1
-  },
-  {
-   "t": "Beyond Fed Rate Hikes: Why Gold ETFs Are Still Worth Buying",
-   "src": "Yahoo Finance Australia",
-   "time": "2026-12-24T15:10:00.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "Goldman Sachs Gold Outlook 2027: It's 2022 All Over Again",
-   "src": "The Dark Side Of The Boom",
-   "time": "2026-12-24T21:31:00.000Z",
+   "t": "Gold Rate Today In Maharashtra, December 25: Check 18K, 22K And 24K Gold Prices In Mumbai, Pune, Nagpur And Other Cities",
+   "src": "NDTV Profit",
+   "time": "2026-12-25T01:13:13.000Z",
    "s": 0
   },
   {
-   "t": "Treasury Yields and Equity Valuations: Three Signals Investors Should Track Into 2027 (TLT)",
-   "src": "AlphaStreet",
-   "time": "2026-12-24T21:25:56.000Z",
+   "t": "Gold Rate Today, December 25: Check 24K, 18K, 22K Gold Prices In Mumbai, Hyderabad, Chennai, Bengaluru, Kochi",
+   "src": "NDTV Profit",
+   "time": "2026-12-25T01:12:50.000Z",
    "s": 0
   }
  ]
