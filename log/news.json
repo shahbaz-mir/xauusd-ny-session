@@ -1,20 +1,32 @@
 {
- "updatedAt": "2026-12-25T16:52:41.326Z",
- "score": 0.076,
- "n": 143,
- "scored": 21,
- "bull": 11,
- "bear": 10,
+ "updatedAt": "2026-12-25T22:12:33.095Z",
+ "score": 0.121,
+ "n": 132,
+ "scored": 19,
+ "bull": 10,
+ "bear": 9,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 49"
+  "Google News: Fed and dollar: 38"
  ],
  "heads": [
   {
+   "t": "Gold price rises by Tk1,575 per bhori after two consecutive cuts",
+   "src": "The Business Standard",
+   "time": "2026-12-25T20:38:41.000Z",
+   "s": 1
+  },
+  {
    "t": "Could Gold Fall Below $3,100 in 2027? World Gold Council Outlines the Risks",
-   "src": "Coinpaper",
-   "time": "2026-12-25T16:18:35.000Z",
+   "src": "CryptoRank",
+   "time": "2026-12-25T18:16:02.000Z",
    "s": -1
+  },
+  {
+   "t": "Wall Street Banks See Gold Rising More Than 20% Next Year",
+   "src": "파이낸셜뉴스",
+   "time": "2026-12-25T17:54:08.000Z",
+   "s": 1
   },
   {
    "t": "Banks see gold recovering in 2027 after a 35% fall from its January record",
@@ -47,27 +59,15 @@
    "s": -0.7
   },
   {
-   "t": "Gold-Silver Ratio Climbs to 85x as Crescat Founder Says Precious Metals Offer a Deeply Oversold Buy Point Seen Only Twice This Century",
-   "src": "BigGo Finance",
-   "time": "2026-12-25T07:35:00.000Z",
-   "s": 1
-  },
-  {
-   "t": "VGIT: Comparable Yields Available At Even Lower Duration (NASDAQ:VGIT)",
-   "src": "Seeking Alpha",
-   "time": "2026-12-25T07:18:58.000Z",
-   "s": 0.5
-  },
-  {
    "t": "Gold Price Forecast 2027: More Downside Risk Before the Next Rally",
    "src": "FXEmpire",
-   "time": "2026-12-25T16:23:30.000Z",
+   "time": "2026-12-25T21:56:36.000Z",
    "s": 0
   },
   {
-   "t": "1911 Gold signs US$10M gold stream with Auramet that it can buy back within two years",
-   "src": "Mugglehead Investment Magazine",
-   "time": "2026-12-25T15:38:52.000Z",
+   "t": "Gold vs. Silver: Which Precious Metal Will Outperform in 2027?",
+   "src": "FXEmpire",
+   "time": "2026-12-25T21:56:36.000Z",
    "s": 0
   }
  ]
