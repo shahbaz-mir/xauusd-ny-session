@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-25T01:53:52.003Z",
- "score": 0.12,
- "n": 188,
- "scored": 40,
- "bull": 24,
- "bear": 16,
+ "updatedAt": "2026-12-25T09:33:02.648Z",
+ "score": 0.219,
+ "n": 171,
+ "scored": 32,
+ "bull": 20,
+ "bear": 12,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 97"
+  "Google News: Fed and dollar: 83"
  ],
  "heads": [
   {
-   "t": "Gold climbs 0.5% but heads for third consecutive weekly loss",
-   "src": "Nation Thailand",
-   "time": "2026-12-25T00:45:00.000Z",
+   "t": "Year-ender 2026: Gold’s record-breaking rally, sharp correction set stage for volatile 2027",
+   "src": "Fortune India",
+   "time": "2026-12-25T09:30:00.000Z",
    "s": 1
   },
   {
-   "t": "US Dollar Gains Over 8% in 2026: Can the Rally Continue in 2027?",
-   "src": "Coinpaper",
-   "time": "2026-12-24T22:43:02.000Z",
+   "t": "Silver and gold prices in India under pressure as markets brace for more Fed rate hikes",
+   "src": "The Financial Express",
+   "time": "2026-12-25T07:54:33.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report",
-   "src": "Kitco",
-   "time": "2026-12-24T20:37:01.000Z",
+   "t": "Gold-Silver Ratio Climbs to 85x as Crescat Founder Says Precious Metals Offer a Deeply Oversold Buy Point Seen Only Twice This Century",
+   "src": "BigGo Finance",
+   "time": "2026-12-25T07:35:00.000Z",
    "s": 1
   },
   {
-   "t": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
-   "src": "Bloomberg.com",
-   "time": "2026-12-24T18:56:41.000Z",
+   "t": "VGIT: Comparable Yields Available At Even Lower Duration (NASDAQ:VGIT)",
+   "src": "Seeking Alpha",
+   "time": "2026-12-25T07:18:58.000Z",
+   "s": 0.5
+  },
+  {
+   "t": "Newmont (NEM) Could Be 63% Overvalued On Gold Price Rebound And Margin Debate",
+   "src": "Yahoo Finance",
+   "time": "2026-12-25T07:09:00.000Z",
    "s": 1
   },
   {
-   "t": "Gold Gains Ground Above $3,600 But Hawkish Fed Outlook Remains A Headwind - TalkMarkets",
-   "src": "Howl.link",
-   "time": "2026-12-24T18:15:00.000Z",
-   "s": 0.30000000000000004
-  },
-  {
-   "t": "5-Year TIPS Yield Rises to 2.712% in December. What Changes for Gold Owners?",
-   "src": "GoldSilver",
-   "time": "2026-12-24T16:51:22.000Z",
+   "t": "Gold's 35% plunge: safe-haven betrayal or a breather?",
+   "src": "헤럴드경제",
+   "time": "2026-12-25T07:00:00.000Z",
    "s": -0.5
   },
   {
-   "t": "Gold's 35% Slide and Bitcoin's Brutal Drawdown: The Myth of the Perfect Hedge",
-   "src": "Nasdaq",
-   "time": "2026-12-24T15:52:00.000Z",
-   "s": -1
+   "t": "Gold rises by Rs 300 per tola, silver by Rs 30",
+   "src": "OnlineKhabar English News",
+   "time": "2026-12-25T06:24:40.000Z",
+   "s": 1
   },
   {
-   "t": "Gold gains ground above $3,600 but hawkish Fed outlook remains a headwind",
-   "src": "FXStreet",
-   "time": "2026-12-24T15:38:23.000Z",
-   "s": 0.30000000000000004
+   "t": "1911 Gold secures $10M gold stream to advance True North project",
+   "src": "TradingView",
+   "time": "2026-12-25T05:38:00.000Z",
+   "s": 1
   },
   {
-   "t": "Gold Rate Today In Maharashtra, December 25: Check 18K, 22K And 24K Gold Prices In Mumbai, Pune, Nagpur And Other Cities",
-   "src": "NDTV Profit",
-   "time": "2026-12-25T01:13:13.000Z",
+   "t": "Will gold price break above $3,646 resistance amid persistent buyer support?",
+   "src": "Traders Union",
+   "time": "2026-12-25T09:07:32.000Z",
    "s": 0
   },
   {
-   "t": "Gold Rate Today, December 25: Check 24K, 18K, 22K Gold Prices In Mumbai, Hyderabad, Chennai, Bengaluru, Kochi",
-   "src": "NDTV Profit",
-   "time": "2026-12-25T01:12:50.000Z",
+   "t": "Q1 2027 Forex Outlook: US Dollar Resilience, but for How Long?",
+   "src": "Investing.com Canada",
+   "time": "2026-12-25T08:48:55.000Z",
    "s": 0
   }
  ]
