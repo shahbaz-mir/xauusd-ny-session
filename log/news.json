@@ -1,15 +1,27 @@
 {
- "updatedAt": "2026-12-25T22:12:33.095Z",
- "score": 0.121,
- "n": 132,
- "scored": 19,
- "bull": 10,
- "bear": 9,
+ "updatedAt": "2026-12-26T02:39:56.302Z",
+ "score": -0.139,
+ "n": 126,
+ "scored": 18,
+ "bull": 7,
+ "bear": 11,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 38"
+  "Google News: Fed and dollar: 33"
  ],
  "heads": [
+  {
+   "t": "Gold Falls Over 16% This Year, Biggest Annual Drop in 13 Years, Yet Goldman Sachs and UBS See $4,650–$5,000 an Ounce by 2027",
+   "src": "BigGo Finance",
+   "time": "2026-12-26T00:55:00.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold Prices Edge Lower, Silver Slips Below Rs 39,000: 5 Things To Know",
+   "src": "NDTV Profit",
+   "time": "2026-12-25T22:41:02.000Z",
+   "s": -1
+  },
   {
    "t": "Gold price rises by Tk1,575 per bhori after two consecutive cuts",
    "src": "The Business Standard",
@@ -23,10 +35,10 @@
    "s": -1
   },
   {
-   "t": "Wall Street Banks See Gold Rising More Than 20% Next Year",
-   "src": "파이낸셜뉴스",
-   "time": "2026-12-25T17:54:08.000Z",
-   "s": 1
+   "t": "Medium- and Long-Term U.S. Treasury Yields Rise More Than 5 Basis Points This Week",
+   "src": "TradingView",
+   "time": "2026-12-25T15:18:26.000Z",
+   "s": -0.5
   },
   {
    "t": "Banks see gold recovering in 2027 after a 35% fall from its January record",
@@ -47,27 +59,15 @@
    "s": -0.7
   },
   {
-   "t": "US dollar holds firm near its highest levels in nearly two years",
-   "src": "Economies.com",
-   "time": "2026-12-25T12:59:22.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "Silver and gold prices in India under pressure as markets brace for more Fed rate hikes",
-   "src": "The Financial Express",
-   "time": "2026-12-25T07:54:33.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "Gold Price Forecast 2027: More Downside Risk Before the Next Rally",
-   "src": "FXEmpire",
-   "time": "2026-12-25T21:56:36.000Z",
+   "t": "Gold, silver prices today, 26 December: Check retail rates of 24K, 22K gold, 999 silver in Delhi, Mumbai and Kolkata",
+   "src": "Livemint",
+   "time": "2026-12-26T02:21:48.000Z",
    "s": 0
   },
   {
-   "t": "Gold vs. Silver: Which Precious Metal Will Outperform in 2027?",
-   "src": "FXEmpire",
-   "time": "2026-12-25T21:56:36.000Z",
+   "t": "Gold Rate Today In Maharashtra, December 26: Check 18K, 22K And 24K Gold Prices In Mumbai, Pune, Nagpur And Other Cities",
+   "src": "NDTV Profit",
+   "time": "2026-12-26T01:44:16.000Z",
    "s": 0
   }
  ]
