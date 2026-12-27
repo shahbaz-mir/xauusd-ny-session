@@ -1,50 +1,20 @@
 {
- "updatedAt": "2026-12-27T06:38:34.497Z",
- "score": -0.42,
- "n": 134,
- "scored": 20,
- "bull": 6,
- "bear": 14,
+ "updatedAt": "2026-12-27T14:01:29.971Z",
+ "score": -0.08,
+ "n": 38,
+ "scored": 5,
+ "bull": 2,
+ "bear": 3,
  "feeds": [
-  "Google News: gold: 100",
-  "Google News: Fed and dollar: 37"
+  "Google News: gold: failed (HTTP 429)",
+  "Google News: Fed and dollar: 39"
  ],
  "heads": [
   {
-   "t": "Gold price declines by Rs1,000 per tola",
-   "src": "The Nation (Pakistan )",
-   "time": "2026-12-27T05:51:06.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold price drops by Tk 1,574 a bhari to Tk 2,00,504 in Bangladesh",
-   "src": "New Age BD",
-   "time": "2026-12-27T05:16:00.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold prices fall in Bangladesh market",
-   "src": "Somoy News",
-   "time": "2026-12-27T04:14:05.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold prices drop",
-   "src": "Daily Observer",
-   "time": "2026-12-27T04:01:22.000Z",
-   "s": -1
-  },
-  {
-   "t": "Why Can Gold and the US Dollar Rise at the Same Time? for TVC:GOLD by KABHI_TA_TRADING",
-   "src": "TradingView",
-   "time": "2026-12-27T02:49:52.000Z",
-   "s": 0.30000000000000004
-  },
-  {
-   "t": "Gold price today, December 27: Price slips after 2 weeks, buyers lose up to 5.5 million VND/tael",
-   "src": "Laodong.vn",
-   "time": "2026-12-27T02:43:59.000Z",
-   "s": -1
+   "t": "Dubai Gold Prices Rebound Ahead Of Festive Season As Bullion Gains",
+   "src": "Mena FN",
+   "time": "2026-12-27T06:00:17.000Z",
+   "s": 1
   },
   {
    "t": "KOSPI January Rebound Needs U.S. Tech Debt Relief, Fed Rate Hike Concerns to Ease",
@@ -53,21 +23,33 @@
    "s": -0.7
   },
   {
-   "t": "Gold & silver prices down on weekly basis amid Fed rate hike fears",
-   "src": "The Shillong Times",
-   "time": "2026-12-27T01:05:25.000Z",
+   "t": "Gold loses ground to long-term US Treasuries as GLD to TLT ratio falls 26.3%",
+   "src": "Business Upturn",
+   "time": "2026-12-26T18:05:00.000Z",
    "s": -1
   },
   {
-   "t": "Solana Co-Founder Yakovenko Says Fed Unlikely to Pivot Next Year",
-   "src": "bloomingbit",
-   "time": "2026-12-27T05:48:32.000Z",
+   "t": "S&P 500, Dow, Nasdaq Drop As Yields Spike Amid Calls For More Rate Hikes — AMZN, GOOGL, NFLX, SPCX, RKLB In Focus",
+   "src": "Stocktwits",
+   "time": "2026-12-26T14:17:31.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "Wall Street Analysts Expect Gold to Resume Rally in 2027",
+   "src": "Sada Elbalad English",
+   "time": "2026-12-26T14:09:35.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold forecast: XAU/USD undermined by US dollar strength",
+   "src": "Forex.com",
+   "time": "2026-12-27T13:11:56.000Z",
    "s": 0
   },
   {
-   "t": "Rs 13,805 crore selloff in 4 days, 1.1 lakh short contracts: Why FIIs are turning bearish on India again",
-   "src": "The Economic Times",
-   "time": "2026-12-27T05:44:53.000Z",
+   "t": "2026: The year in inflation protection",
+   "src": "tipswatch.com",
+   "time": "2026-12-27T13:00:00.000Z",
    "s": 0
   }
  ]
