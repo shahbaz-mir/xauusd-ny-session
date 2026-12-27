@@ -1,31 +1,25 @@
 {
- "updatedAt": "2026-12-27T19:12:18.095Z",
- "score": -0.293,
- "n": 140,
- "scored": 14,
- "bull": 5,
- "bear": 9,
+ "updatedAt": "2026-12-27T23:17:42.687Z",
+ "score": -0.378,
+ "n": 129,
+ "scored": 9,
+ "bull": 3,
+ "bear": 6,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 44"
+  "Google News: Fed and dollar: 34"
  ],
  "heads": [
   {
-   "t": "Gold continues to decline in Kuwait market",
-   "src": "Kuwait Times",
-   "time": "2026-12-27T18:11:58.000Z",
+   "t": "Gold price drops to near Tk 2 lakh a bhari again",
+   "src": "New Age BD",
+   "time": "2026-12-27T18:00:00.000Z",
    "s": -1
   },
   {
    "t": "Gold falls 16%, silver drops 41% in 2026: What drove the sharp correction in metal prices and what investors should know",
    "src": "Livemint",
    "time": "2026-12-27T16:52:42.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold price drops to near Tk 2 lakh a bhari again",
-   "src": "New Age BD",
-   "time": "2026-12-27T16:29:56.000Z",
    "s": -1
   },
   {
@@ -53,21 +47,27 @@
    "s": 1
   },
   {
-   "t": "Shafaq News..Gold stabilizes in Baghdad, rises in Erbil",
-   "src": "شفق نيوز",
-   "time": "2026-12-27T09:19:15.000Z",
-   "s": 1
+   "t": "Gold price drops by Tk 1,574 a bhari to Tk 2,00,504 in Bangladesh",
+   "src": "New Age BD",
+   "time": "2026-12-27T05:16:00.000Z",
+   "s": -1
   },
   {
-   "t": "Mortgage Rate Predictions for 2029 and 2030: What Forecasters Expect",
-   "src": "Norada Real Estate Investments",
-   "time": "2026-12-27T19:05:26.000Z",
+   "t": "Why Can Gold and the US Dollar Rise at the Same Time? for TVC:GOLD by KABHI_TA_TRADING",
+   "src": "TradingView",
+   "time": "2026-12-27T02:49:52.000Z",
+   "s": 0.30000000000000004
+  },
+  {
+   "t": "Pawnshops feel gold price pinch",
+   "src": "The Star",
+   "time": "2026-12-27T23:08:22.000Z",
    "s": 0
   },
   {
-   "t": "Five Paths to $3,000 a Month in Retirement Income and the Upfront Cost of Each",
-   "src": "24/7 Wall St.",
-   "time": "2026-12-27T18:53:00.000Z",
+   "t": "What Would XRP Be Worth If It Matched Gold's Market Cap?",
+   "src": "Coinpaper",
+   "time": "2026-12-27T23:00:29.000Z",
    "s": 0
   }
  ]
