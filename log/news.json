@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-26T02:39:56.302Z",
- "score": -0.139,
- "n": 126,
- "scored": 18,
- "bull": 7,
- "bear": 11,
+ "updatedAt": "2026-12-27T06:38:34.497Z",
+ "score": -0.42,
+ "n": 134,
+ "scored": 20,
+ "bull": 6,
+ "bear": 14,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 33"
+  "Google News: Fed and dollar: 37"
  ],
  "heads": [
   {
-   "t": "Gold Falls Over 16% This Year, Biggest Annual Drop in 13 Years, Yet Goldman Sachs and UBS See $4,650–$5,000 an Ounce by 2027",
-   "src": "BigGo Finance",
-   "time": "2026-12-26T00:55:00.000Z",
+   "t": "Gold price declines by Rs1,000 per tola",
+   "src": "The Nation (Pakistan )",
+   "time": "2026-12-27T05:51:06.000Z",
    "s": -1
   },
   {
-   "t": "Gold Prices Edge Lower, Silver Slips Below Rs 39,000: 5 Things To Know",
-   "src": "NDTV Profit",
-   "time": "2026-12-25T22:41:02.000Z",
+   "t": "Gold price drops by Tk 1,574 a bhari to Tk 2,00,504 in Bangladesh",
+   "src": "New Age BD",
+   "time": "2026-12-27T05:16:00.000Z",
    "s": -1
   },
   {
-   "t": "Gold price rises by Tk1,575 per bhori after two consecutive cuts",
-   "src": "The Business Standard",
-   "time": "2026-12-25T20:38:41.000Z",
-   "s": 1
-  },
-  {
-   "t": "Could Gold Fall Below $3,100 in 2027? World Gold Council Outlines the Risks",
-   "src": "CryptoRank",
-   "time": "2026-12-25T18:16:02.000Z",
+   "t": "Gold prices fall in Bangladesh market",
+   "src": "Somoy News",
+   "time": "2026-12-27T04:14:05.000Z",
    "s": -1
   },
   {
-   "t": "Medium- and Long-Term U.S. Treasury Yields Rise More Than 5 Basis Points This Week",
+   "t": "Gold prices drop",
+   "src": "Daily Observer",
+   "time": "2026-12-27T04:01:22.000Z",
+   "s": -1
+  },
+  {
+   "t": "Why Can Gold and the US Dollar Rise at the Same Time? for TVC:GOLD by KABHI_TA_TRADING",
    "src": "TradingView",
-   "time": "2026-12-25T15:18:26.000Z",
-   "s": -0.5
+   "time": "2026-12-27T02:49:52.000Z",
+   "s": 0.30000000000000004
   },
   {
-   "t": "Banks see gold recovering in 2027 after a 35% fall from its January record",
-   "src": "Startup Fortune",
-   "time": "2026-12-25T14:56:24.000Z",
+   "t": "Gold price today, December 27: Price slips after 2 weeks, buyers lose up to 5.5 million VND/tael",
+   "src": "Laodong.vn",
+   "time": "2026-12-27T02:43:59.000Z",
    "s": -1
   },
   {
-   "t": "Gold trades 33% below its 2026 record as Fed rate hikes weigh",
-   "src": "PrimeXBT",
-   "time": "2026-12-25T14:01:57.000Z",
+   "t": "KOSPI January Rebound Needs U.S. Tech Debt Relief, Fed Rate Hike Concerns to Ease",
+   "src": "조선일보",
+   "time": "2026-12-27T01:14:24.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold price forecast: UBS sees $3,500 support as two more Fed rate hikes threaten bullion in 2027",
-   "src": "Business Upturn",
-   "time": "2026-12-25T13:40:00.000Z",
-   "s": -0.7
+   "t": "Gold & silver prices down on weekly basis amid Fed rate hike fears",
+   "src": "The Shillong Times",
+   "time": "2026-12-27T01:05:25.000Z",
+   "s": -1
   },
   {
-   "t": "Gold, silver prices today, 26 December: Check retail rates of 24K, 22K gold, 999 silver in Delhi, Mumbai and Kolkata",
-   "src": "Livemint",
-   "time": "2026-12-26T02:21:48.000Z",
+   "t": "Solana Co-Founder Yakovenko Says Fed Unlikely to Pivot Next Year",
+   "src": "bloomingbit",
+   "time": "2026-12-27T05:48:32.000Z",
    "s": 0
   },
   {
-   "t": "Gold Rate Today In Maharashtra, December 26: Check 18K, 22K And 24K Gold Prices In Mumbai, Pune, Nagpur And Other Cities",
-   "src": "NDTV Profit",
-   "time": "2026-12-26T01:44:16.000Z",
+   "t": "Rs 13,805 crore selloff in 4 days, 1.1 lakh short contracts: Why FIIs are turning bearish on India again",
+   "src": "The Economic Times",
+   "time": "2026-12-27T05:44:53.000Z",
    "s": 0
   }
  ]
