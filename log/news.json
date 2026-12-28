@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-27T23:17:42.687Z",
- "score": -0.378,
+ "updatedAt": "2026-12-28T03:23:19.266Z",
+ "score": -0.808,
  "n": 129,
- "scored": 9,
- "bull": 3,
- "bear": 6,
+ "scored": 12,
+ "bull": 1,
+ "bear": 11,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 34"
  ],
  "heads": [
   {
-   "t": "Gold price drops to near Tk 2 lakh a bhari again",
-   "src": "New Age BD",
-   "time": "2026-12-27T18:00:00.000Z",
+   "t": "Gold price today, December 28: Fall",
+   "src": "Laodong.vn",
+   "time": "2026-12-28T03:10:43.000Z",
    "s": -1
   },
   {
-   "t": "Gold falls 16%, silver drops 41% in 2026: What drove the sharp correction in metal prices and what investors should know",
-   "src": "Livemint",
-   "time": "2026-12-27T16:52:42.000Z",
+   "t": "Global Gold Prices Fall for Third Straight Week; Wall Street Still Expects Recovery to $4,500/oz by End-2027",
+   "src": "BigGo Finance",
+   "time": "2026-12-28T02:56:00.000Z",
    "s": -1
   },
   {
-   "t": "Forecast 2027: MCX Gold rates on losing streak for 3rd week; down 31% from 2026 peak - What do technical indicators say?",
-   "src": "Livemint",
-   "time": "2026-12-27T11:48:23.000Z",
+   "t": "Gold slips as firm dollar, Fed rate-hike bets weigh",
+   "src": "Reuters",
+   "time": "2026-12-28T02:50:40.000Z",
    "s": -1
   },
   {
-   "t": "Egyptian Gold Falls 2.8% in a Week as Local Premium Shrinks",
-   "src": "Sada Elbalad English",
-   "time": "2026-12-27T11:04:25.000Z",
+   "t": "Gold Price Falls as Fed Hikes Expected, XAU/USD Near 3616",
+   "src": "KuCoin",
+   "time": "2026-12-28T02:35:52.000Z",
    "s": -1
   },
   {
-   "t": "Gold prices rebound in Syria after Saturday’s decline",
-   "src": "سانا",
-   "time": "2026-12-27T10:45:28.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold price forecast 2027: A 32% rally would still leave gold below its record",
-   "src": "investingLive",
-   "time": "2026-12-27T10:31:06.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold price drops by Tk 1,574 a bhari to Tk 2,00,504 in Bangladesh",
-   "src": "New Age BD",
-   "time": "2026-12-27T05:16:00.000Z",
+   "t": "Gold slips as Fed rate-hike bets dampen appeal",
+   "src": "The Economic Times",
+   "time": "2026-12-28T02:11:51.000Z",
    "s": -1
   },
   {
-   "t": "Why Can Gold and the US Dollar Rise at the Same Time? for TVC:GOLD by KABHI_TA_TRADING",
-   "src": "TradingView",
-   "time": "2026-12-27T02:49:52.000Z",
-   "s": 0.30000000000000004
+   "t": "Gold prices slip as Fed rate hike bets, firm dollar weigh",
+   "src": "Investing.com India",
+   "time": "2026-12-28T01:43:58.000Z",
+   "s": -1
   },
   {
-   "t": "Pawnshops feel gold price pinch",
-   "src": "The Star",
-   "time": "2026-12-27T23:08:22.000Z",
+   "t": "Korean gold prices plunge 24.6% in worst year on record",
+   "src": "매일경제",
+   "time": "2026-12-28T01:02:29.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold Falls 0.5% to $3,619.62/Ounce Amid Stronger Dollar and Rate Hike Expectations",
+   "src": "Sahi",
+   "time": "2026-12-28T00:29:24.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold Rate Today In Tirupati, Vizag On December 28: Check 24K, 22K And 18K Gold Prices In Andhra Cities",
+   "src": "NDTV Profit",
+   "time": "2026-12-28T03:15:14.000Z",
    "s": 0
   },
   {
-   "t": "What Would XRP Be Worth If It Matched Gold's Market Cap?",
-   "src": "Coinpaper",
-   "time": "2026-12-27T23:00:29.000Z",
+   "t": "Gold Price Forecast: XAU/USD begins year-end trading on a bearish note",
+   "src": "FXStreet",
+   "time": "2026-12-28T03:04:11.000Z",
    "s": 0
   }
  ]
