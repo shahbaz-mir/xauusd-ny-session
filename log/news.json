@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-28T03:23:19.266Z",
- "score": -0.808,
- "n": 129,
- "scored": 12,
- "bull": 1,
- "bear": 11,
+ "updatedAt": "2026-12-28T12:31:38.800Z",
+ "score": -0.724,
+ "n": 144,
+ "scored": 46,
+ "bull": 7,
+ "bear": 39,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 34"
+  "Google News: Fed and dollar: 53"
  ],
  "heads": [
   {
-   "t": "Gold price today, December 28: Fall",
-   "src": "Laodong.vn",
-   "time": "2026-12-28T03:10:43.000Z",
+   "t": "Gold falls below $3,600, heads for worst year since 2013",
+   "src": "Anadolu Ajansı",
+   "time": "2026-12-28T12:25:49.000Z",
    "s": -1
   },
   {
-   "t": "Global Gold Prices Fall for Third Straight Week; Wall Street Still Expects Recovery to $4,500/oz by End-2027",
-   "src": "BigGo Finance",
-   "time": "2026-12-28T02:56:00.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold slips as firm dollar, Fed rate-hike bets weigh",
+   "t": "Firm dollar and Fed rate hike bets pressure gold",
    "src": "Reuters",
-   "time": "2026-12-28T02:50:40.000Z",
+   "time": "2026-12-28T12:22:09.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "The 2027 Gold Eagle's Premium Falls to 6.33%",
+   "src": "Gainesville Coins, LLC",
+   "time": "2026-12-28T11:54:27.000Z",
    "s": -1
   },
   {
-   "t": "Gold Price Falls as Fed Hikes Expected, XAU/USD Near 3616",
-   "src": "KuCoin",
-   "time": "2026-12-28T02:35:52.000Z",
-   "s": -1
+   "t": "‘Global Anarchy’—Trump’s Cuba Strike Fuels Massive 2027 Bitcoin Price Predictions As War Fears Hit Gold",
+   "src": "Forbes",
+   "time": "2026-12-28T11:12:22.000Z",
+   "s": 0.3
   },
   {
-   "t": "Gold slips as Fed rate-hike bets dampen appeal",
-   "src": "The Economic Times",
-   "time": "2026-12-28T02:11:51.000Z",
-   "s": -1
+   "t": "US Treasury yields slip as 10-year yield stays above 5%, Fed meeting minutes in focus | Hindustan Times",
+   "src": "Hindustan Times",
+   "time": "2026-12-28T11:11:02.000Z",
+   "s": 0.5
   },
   {
-   "t": "Gold prices slip as Fed rate hike bets, firm dollar weigh",
-   "src": "Investing.com India",
-   "time": "2026-12-28T01:43:58.000Z",
-   "s": -1
+   "t": "Gold heads for a dismal end to 2026 amid hawkish Fed outlook, strong US Dollar",
+   "src": "FXStreet",
+   "time": "2026-12-28T11:06:01.000Z",
+   "s": -0.7
   },
   {
-   "t": "Korean gold prices plunge 24.6% in worst year on record",
-   "src": "매일경제",
-   "time": "2026-12-28T01:02:29.000Z",
-   "s": -1
+   "t": "Gold Weekly Forecast: Fed Rate Hike Bets Fuel Year-End Selloff",
+   "src": "FXEmpire",
+   "time": "2026-12-28T10:23:28.000Z",
+   "s": -0.7
   },
   {
-   "t": "Gold Falls 0.5% to $3,619.62/Ounce Amid Stronger Dollar and Rate Hike Expectations",
-   "src": "Sahi",
-   "time": "2026-12-28T00:29:24.000Z",
-   "s": -1
+   "t": "U.S. Treasury yields edge lower ahead of Fed minutes",
+   "src": "Traders Union",
+   "time": "2026-12-28T09:54:31.000Z",
+   "s": 0.5
   },
   {
-   "t": "Gold Rate Today In Tirupati, Vizag On December 28: Check 24K, 22K And 18K Gold Prices In Andhra Cities",
-   "src": "NDTV Profit",
-   "time": "2026-12-28T03:15:14.000Z",
+   "t": "Agnico Eagle’s Dividend Needs Only About $1,900 Gold",
+   "src": "Trefis",
+   "time": "2026-12-28T12:06:38.000Z",
    "s": 0
   },
   {
-   "t": "Gold Price Forecast: XAU/USD begins year-end trading on a bearish note",
-   "src": "FXStreet",
-   "time": "2026-12-28T03:04:11.000Z",
+   "t": "Bitcoin Price Update: BTC Bear Market Low May Be Near, but Analyst Cowen Warns of Another Dip",
+   "src": "CoinCodex",
+   "time": "2026-12-28T11:49:00.000Z",
    "s": 0
   }
  ]
