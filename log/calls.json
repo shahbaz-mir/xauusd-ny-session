@@ -253,5 +253,29 @@
   "liqModelResult": "right",
   "ictModelResult": "right",
   "ictResult": "no call"
+ },
+ {
+  "date": "2026-12-28",
+  "p": 0.4943,
+  "call": "Neutral",
+  "rule": -46,
+  "price7": 3577.71,
+  "loggedAt": "2026-12-28T21:24:01.674Z",
+  "late": true,
+  "ict": "No ICT edge",
+  "ictScore": 1,
+  "ictFlags": [
+   "Monday morning (ICT trades Monday afternoon instead)"
+  ],
+  "liqP": 0.3707,
+  "liqModel": "Bearish",
+  "ictP": 0.4806,
+  "ictModel": "Neutral",
+  "news": -0.724,
+  "mv": -7.4,
+  "result": "no call",
+  "liqModelResult": "right",
+  "ictModelResult": "no call",
+  "ictResult": "no call"
  }
 ]
