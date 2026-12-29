@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-28T12:31:38.800Z",
- "score": -0.724,
- "n": 144,
- "scored": 46,
- "bull": 7,
- "bear": 39,
+ "updatedAt": "2026-12-29T04:58:47.203Z",
+ "score": -0.284,
+ "n": 168,
+ "scored": 64,
+ "bull": 22,
+ "bear": 42,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 53"
+  "Google News: Fed and dollar: 86"
  ],
  "heads": [
   {
-   "t": "Gold falls below $3,600, heads for worst year since 2013",
-   "src": "Anadolu Ajansı",
-   "time": "2026-12-28T12:25:49.000Z",
-   "s": -1
+   "t": "Federal Reserve Rate Hikes Put the US Economy on a New Monetary Policy Path",
+   "src": "kalkine.co.uk",
+   "time": "2026-12-29T04:44:00.000Z",
+   "s": -0.7
   },
   {
-   "t": "Firm dollar and Fed rate hike bets pressure gold",
+   "t": "Sri Lanka rupee weaker at 334.00/25 to US dollar spot, bond yields ease",
+   "src": "EconomyNext",
+   "time": "2026-12-29T04:29:38.000Z",
+   "s": 0.5
+  },
+  {
+   "t": "Gold Regains Shine: Yellow Metal Prices Rise By Over Rs 500; Silver Surges By Nearly Rs 1,600",
+   "src": "NDTV Profit",
+   "time": "2026-12-29T03:43:19.000Z",
+   "s": 1
+  },
+  {
+   "t": "Goldman Sachs forecasts another Federal Reserve rate hike in January, followed by a cut in November, contradicting bond market bets for 2027.",
+   "src": "富途牛牛",
+   "time": "2026-12-29T03:12:08.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "Gold ticks up as dollar rally pauses",
    "src": "Reuters",
-   "time": "2026-12-28T12:22:09.000Z",
-   "s": -0.7
+   "time": "2026-12-29T02:35:37.000Z",
+   "s": 1
   },
   {
-   "t": "The 2027 Gold Eagle's Premium Falls to 6.33%",
-   "src": "Gainesville Coins, LLC",
-   "time": "2026-12-28T11:54:27.000Z",
-   "s": -1
+   "t": "Quantitative Easing Lowers Mortgage Rates – Other Fed Bond Buying Doesn’t",
+   "src": "Money Crashers",
+   "time": "2026-12-29T02:20:00.000Z",
+   "s": 0.7
   },
   {
-   "t": "‘Global Anarchy’—Trump’s Cuba Strike Fuels Massive 2027 Bitcoin Price Predictions As War Fears Hit Gold",
-   "src": "Forbes",
-   "time": "2026-12-28T11:12:22.000Z",
-   "s": 0.3
+   "t": "Gold inches higher as investors await Fed minutes for rate clues",
+   "src": "The Economic Times",
+   "time": "2026-12-29T02:12:32.000Z",
+   "s": 1
   },
   {
-   "t": "US Treasury yields slip as 10-year yield stays above 5%, Fed meeting minutes in focus | Hindustan Times",
-   "src": "Hindustan Times",
-   "time": "2026-12-28T11:11:02.000Z",
-   "s": 0.5
-  },
-  {
-   "t": "Gold heads for a dismal end to 2026 amid hawkish Fed outlook, strong US Dollar",
+   "t": "Gold advances beyond $3,600 on softer USD; Fed hike bets to curb gains",
    "src": "FXStreet",
-   "time": "2026-12-28T11:06:01.000Z",
-   "s": -0.7
+   "time": "2026-12-29T01:50:04.000Z",
+   "s": 1
   },
   {
-   "t": "Gold Weekly Forecast: Fed Rate Hike Bets Fuel Year-End Selloff",
-   "src": "FXEmpire",
-   "time": "2026-12-28T10:23:28.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "U.S. Treasury yields edge lower ahead of Fed minutes",
-   "src": "Traders Union",
-   "time": "2026-12-28T09:54:31.000Z",
-   "s": 0.5
-  },
-  {
-   "t": "Agnico Eagle’s Dividend Needs Only About $1,900 Gold",
-   "src": "Trefis",
-   "time": "2026-12-28T12:06:38.000Z",
+   "t": "Gold price in India: Rates on December 29",
+   "src": "FXStreet",
+   "time": "2026-12-29T04:36:16.000Z",
    "s": 0
   },
   {
-   "t": "Bitcoin Price Update: BTC Bear Market Low May Be Near, but Analyst Cowen Warns of Another Dip",
-   "src": "CoinCodex",
-   "time": "2026-12-28T11:49:00.000Z",
+   "t": "Gold Approaches a Make-Or-Break Point as Downside Risks Intensify",
+   "src": "Action Forex",
+   "time": "2026-12-29T04:25:24.000Z",
    "s": 0
   }
  ]
