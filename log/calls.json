@@ -277,5 +277,26 @@
   "liqModelResult": "right",
   "ictModelResult": "no call",
   "ictResult": "no call"
+ },
+ {
+  "date": "2026-12-29",
+  "p": 0.3764,
+  "call": "Bearish",
+  "rule": -50,
+  "price7": 3571.65,
+  "loggedAt": "2026-12-29T18:35:41.177Z",
+  "late": true,
+  "ict": "Bearish",
+  "ictScore": -2.5,
+  "liqP": 0.6203,
+  "liqModel": "Bullish",
+  "ictP": 0.4127,
+  "ictModel": "Bearish",
+  "news": -0.109,
+  "mv": -14.13,
+  "result": "right",
+  "liqModelResult": "wrong",
+  "ictModelResult": "right",
+  "ictResult": "right"
  }
 ]
