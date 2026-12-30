@@ -298,5 +298,29 @@
   "liqModelResult": "wrong",
   "ictModelResult": "right",
   "ictResult": "right"
+ },
+ {
+  "date": "2026-12-30",
+  "p": 0.4583,
+  "call": "Leaning bearish",
+  "rule": -85,
+  "price7": 3520.12,
+  "loggedAt": "2026-12-30T18:19:03.867Z",
+  "late": true,
+  "ict": "No ICT edge",
+  "ictScore": -0.5,
+  "ictFlags": [
+   "Payroll (NFP) week, Wednesday to Friday"
+  ],
+  "liqP": 0.4763,
+  "liqModel": "Neutral",
+  "ictP": 0.4881,
+  "ictModel": "Neutral",
+  "news": -0.469,
+  "mv": 21,
+  "result": "wrong",
+  "liqModelResult": "no call",
+  "ictModelResult": "no call",
+  "ictResult": "no call"
  }
 ]
