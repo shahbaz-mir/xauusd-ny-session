@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-29T21:36:45.998Z",
- "score": -0.216,
- "n": 184,
+ "updatedAt": "2026-12-30T02:17:09.695Z",
+ "score": -0.282,
+ "n": 183,
  "scored": 68,
- "bull": 20,
- "bear": 48,
+ "bull": 18,
+ "bear": 50,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "investingLive Americas FX news wrap 29 Dec: It’s a Wrap: US stocks slip as the 10-year yield extends above 5%. Gold and Bitcoin tumble",
-   "src": "investingLive",
-   "time": "2026-12-29T21:11:06.000Z",
+   "t": "US Dollar Rises More Than 5% This Year; Fed Tightening, AI Boom Seen Extending Strength",
+   "src": "bloomingbit",
+   "time": "2026-12-30T01:36:20.000Z",
    "s": -1
   },
   {
-   "t": "Stocks Drop as Treasury Yields Rise: Stock Market Today",
-   "src": "Kiplinger",
-   "time": "2026-12-29T21:10:26.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "New York Stocks Fall for Second Day as Treasury Yields Surge, AI Angst Pulls Nasdaq Below 25,000",
-   "src": "bloomingbit",
-   "time": "2026-12-29T21:06:45.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "S&P 500 slips as long-dated Treasury yields rise and tech stocks extend losses",
-   "src": "PrimeXBT",
-   "time": "2026-12-29T21:02:31.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Wall Street closes mostly lower as Treasury yields rise",
-   "src": "Breakingthenews.net",
-   "time": "2026-12-29T21:01:00.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "U.S. Stocks Slip as Yields Rise and AI Shares Face Pressure",
-   "src": "Eurasia Business News",
-   "time": "2026-12-29T20:54:08.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Stocks Fall as Treasury Yields Rise Above 5 Percent",
-   "src": "cwibc.co.id",
-   "time": "2026-12-29T20:47:00.000Z",
-   "s": -0.5
+   "t": "Global Gold Hits More Than One-Month Low as US Dollar and Treasury Yields Rise Together",
+   "src": "BigGo Finance",
+   "time": "2026-12-30T01:35:00.000Z",
+   "s": -1
   },
   {
    "t": "Silver (XAG) Forecast: Bearish Outlook Holds as Treasury Yields Rise",
    "src": "FXEmpire",
-   "time": "2026-12-29T20:27:03.000Z",
+   "time": "2026-12-30T01:33:46.000Z",
    "s": -0.5
   },
   {
-   "t": "Nasdaq closed lower as AI trade concerns, Treasury yields and Cuba strikes weigh",
-   "src": "Invezz",
-   "time": "2026-12-29T21:33:56.000Z",
+   "t": "Gold Falls Below $3,600 as Investors Prepare for Potentially Higher Interest Rates",
+   "src": "Coinpaper",
+   "time": "2026-12-30T01:10:49.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold falls 1.5% on Dec 29 as dollar firms before Fed minutes",
+   "src": "Nation Thailand",
+   "time": "2026-12-29T23:56:00.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold holds decline as Treasury yields rise on inflation risk after US airstrikes",
+   "src": "Crypto Briefing",
+   "time": "2026-12-29T23:43:26.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "Stock Market Today, Dec. 29: Nasdaq Slides as Micron Leads Tech Sell-Off and Treasury Yields Rise",
+   "src": "Nasdaq",
+   "time": "2026-12-29T23:40:00.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
+   "src": "Bloomberg.com",
+   "time": "2026-12-29T23:32:32.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "US Treasury Yields Fluctuate Upward as Multiple Pressures Weigh on Bond Market Performance",
+   "src": "NAI500",
+   "time": "2026-12-30T02:09:46.000Z",
    "s": 0
   },
   {
-   "t": "U.S. Stocks Fall Amid Higher Treasury Yields, Light Trading",
-   "src": "WSJ",
-   "time": "2026-12-29T21:30:00.000Z",
+   "t": "Dollar perched near 22-month high ahead of Fed minutes",
+   "src": "Reuters",
+   "time": "2026-12-30T02:06:12.000Z",
    "s": 0
   }
  ]
