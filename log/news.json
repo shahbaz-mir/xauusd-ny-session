@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-30T09:55:16.794Z",
- "score": -0.339,
+ "updatedAt": "2026-12-30T18:06:21.750Z",
+ "score": -0.469,
  "n": 184,
- "scored": 66,
- "bull": 15,
- "bear": 51,
+ "scored": 65,
+ "bull": 10,
+ "bear": 55,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "U.S. Treasury Yields Edge Higher Due to Geopolitical Uncertainty",
-   "src": "WSJ",
-   "time": "2026-12-30T08:43:00.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Asian Shares Mixed As AI Worries Mount, Yields Climb",
-   "src": "Nasdaq",
-   "time": "2026-12-30T08:39:00.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Treasury yields rise as investors await Fed minutes and consider January hike",
-   "src": "FlipItMoney",
-   "time": "2026-12-30T08:12:35.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "U.S. Treasury yields edged higher as investors awaited Fed minutes; oil prices fell ahead of U.S. inventory data.",
-   "src": "Pluang",
-   "time": "2026-12-30T08:05:57.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Treasury yields edge higher as traders await Fed minutes for January rate clues",
-   "src": "PrimeXBT",
-   "time": "2026-12-30T08:02:42.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Gold and Silver Price Forecast: Metals Slide Ahead of Fed Minutes",
-   "src": "FXEmpire",
-   "time": "2026-12-30T07:53:20.000Z",
+   "t": "Gold price falls Rs 1,900 to one-month low in Delhi; silver loses Rs 3,000 on firm dollar, US rate hike...",
+   "src": "Moneycontrol.com",
+   "time": "2026-12-30T17:17:21.000Z",
    "s": -1
   },
   {
-   "t": "Treasury yields edge higher ahead of Fed minutes, as traders weigh a January hike",
-   "src": "CNBC",
-   "time": "2026-12-30T07:49:43.000Z",
+   "t": "Santa Claus rally hopes fade as AI trade slumps, Treasury yields hit 5.1% and global tensions rattle Wall Street",
+   "src": "Investor Junkie",
+   "time": "2026-12-30T16:54:31.000Z",
+   "s": 0.3
+  },
+  {
+   "t": "Gold and silver will gain in 2027 as economic weakness softens Fed hawks and the dollar – Trade Nation’s Morrison",
+   "src": "Kitco",
+   "time": "2026-12-30T16:49:37.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
+   "src": "Bloomberg.com",
+   "time": "2026-12-30T16:13:49.000Z",
    "s": -0.5
   },
   {
-   "t": "Gold prices drop to JD73.20 per gram in local market",
-   "src": "Ammon News",
-   "time": "2026-12-30T07:43:04.000Z",
+   "t": "Gold slips to fresh monthly low ahead of Fed meeting minutes",
+   "src": "FXStreet",
+   "time": "2026-12-30T16:11:23.000Z",
    "s": -1
   },
   {
-   "t": "Gold vs Bitcoin: Ratio Breakout Signals a Shift for 2027",
-   "src": "FXEmpire",
-   "time": "2026-12-30T09:24:37.000Z",
+   "t": "Gold nears one-month low as dollar firms ahead of Fed minutes",
+   "src": "Reuters",
+   "time": "2026-12-30T15:28:04.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "Gold price forecast: Rebound faces resistance at $3,570",
+   "src": "Traders Union",
+   "time": "2026-12-30T15:21:51.000Z",
+   "s": 1
+  },
+  {
+   "t": "Dollar gains before Fed meeting minutes",
+   "src": "Reuters",
+   "time": "2026-12-30T15:14:26.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "US Dollar: What a March Fed hike would mean for the Greenback's breakout",
+   "src": "FXStreet",
+   "time": "2026-12-30T17:53:42.000Z",
    "s": 0
   },
   {
-   "t": "Gold price outlook 2027: WGC sees possibility of 15% fall or 20% rally",
-   "src": "BusinessLine",
-   "time": "2026-12-30T09:17:29.000Z",
+   "t": "Gold Price faces 17% annual loss as Fed minutes come into focus",
+   "src": "FXStreet",
+   "time": "2026-12-30T17:33:18.000Z",
    "s": 0
   }
  ]
