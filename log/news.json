@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-30T02:17:09.695Z",
- "score": -0.282,
- "n": 183,
- "scored": 68,
- "bull": 18,
- "bear": 50,
+ "updatedAt": "2026-12-30T09:55:16.794Z",
+ "score": -0.339,
+ "n": 184,
+ "scored": 66,
+ "bull": 15,
+ "bear": 51,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "US Dollar Rises More Than 5% This Year; Fed Tightening, AI Boom Seen Extending Strength",
-   "src": "bloomingbit",
-   "time": "2026-12-30T01:36:20.000Z",
-   "s": -1
-  },
-  {
-   "t": "Global Gold Hits More Than One-Month Low as US Dollar and Treasury Yields Rise Together",
-   "src": "BigGo Finance",
-   "time": "2026-12-30T01:35:00.000Z",
-   "s": -1
-  },
-  {
-   "t": "Silver (XAG) Forecast: Bearish Outlook Holds as Treasury Yields Rise",
-   "src": "FXEmpire",
-   "time": "2026-12-30T01:33:46.000Z",
+   "t": "U.S. Treasury Yields Edge Higher Due to Geopolitical Uncertainty",
+   "src": "WSJ",
+   "time": "2026-12-30T08:43:00.000Z",
    "s": -0.5
   },
   {
-   "t": "Gold Falls Below $3,600 as Investors Prepare for Potentially Higher Interest Rates",
-   "src": "Coinpaper",
-   "time": "2026-12-30T01:10:49.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold falls 1.5% on Dec 29 as dollar firms before Fed minutes",
-   "src": "Nation Thailand",
-   "time": "2026-12-29T23:56:00.000Z",
-   "s": -1
-  },
-  {
-   "t": "Gold holds decline as Treasury yields rise on inflation risk after US airstrikes",
-   "src": "Crypto Briefing",
-   "time": "2026-12-29T23:43:26.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Stock Market Today, Dec. 29: Nasdaq Slides as Micron Leads Tech Sell-Off and Treasury Yields Rise",
+   "t": "Asian Shares Mixed As AI Worries Mount, Yields Climb",
    "src": "Nasdaq",
-   "time": "2026-12-29T23:40:00.000Z",
+   "time": "2026-12-30T08:39:00.000Z",
    "s": -0.5
   },
   {
-   "t": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
-   "src": "Bloomberg.com",
-   "time": "2026-12-29T23:32:32.000Z",
+   "t": "Treasury yields rise as investors await Fed minutes and consider January hike",
+   "src": "FlipItMoney",
+   "time": "2026-12-30T08:12:35.000Z",
    "s": -0.5
   },
   {
-   "t": "US Treasury Yields Fluctuate Upward as Multiple Pressures Weigh on Bond Market Performance",
-   "src": "NAI500",
-   "time": "2026-12-30T02:09:46.000Z",
+   "t": "U.S. Treasury yields edged higher as investors awaited Fed minutes; oil prices fell ahead of U.S. inventory data.",
+   "src": "Pluang",
+   "time": "2026-12-30T08:05:57.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "Treasury yields edge higher as traders await Fed minutes for January rate clues",
+   "src": "PrimeXBT",
+   "time": "2026-12-30T08:02:42.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "Gold and Silver Price Forecast: Metals Slide Ahead of Fed Minutes",
+   "src": "FXEmpire",
+   "time": "2026-12-30T07:53:20.000Z",
+   "s": -1
+  },
+  {
+   "t": "Treasury yields edge higher ahead of Fed minutes, as traders weigh a January hike",
+   "src": "CNBC",
+   "time": "2026-12-30T07:49:43.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "Gold prices drop to JD73.20 per gram in local market",
+   "src": "Ammon News",
+   "time": "2026-12-30T07:43:04.000Z",
+   "s": -1
+  },
+  {
+   "t": "Gold vs Bitcoin: Ratio Breakout Signals a Shift for 2027",
+   "src": "FXEmpire",
+   "time": "2026-12-30T09:24:37.000Z",
    "s": 0
   },
   {
-   "t": "Dollar perched near 22-month high ahead of Fed minutes",
-   "src": "Reuters",
-   "time": "2026-12-30T02:06:12.000Z",
+   "t": "Gold price outlook 2027: WGC sees possibility of 15% fall or 20% rally",
+   "src": "BusinessLine",
+   "time": "2026-12-30T09:17:29.000Z",
    "s": 0
   }
  ]
