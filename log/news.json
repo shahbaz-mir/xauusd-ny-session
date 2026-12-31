@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-30T18:06:21.750Z",
- "score": -0.469,
- "n": 184,
- "scored": 65,
- "bull": 10,
- "bear": 55,
+ "updatedAt": "2026-12-31T00:07:19.370Z",
+ "score": -0.513,
+ "n": 178,
+ "scored": 55,
+ "bull": 8,
+ "bear": 47,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Gold price falls Rs 1,900 to one-month low in Delhi; silver loses Rs 3,000 on firm dollar, US rate hike...",
-   "src": "Moneycontrol.com",
-   "time": "2026-12-30T17:17:21.000Z",
+   "t": "Fed Minutes Lean Hawkish, Dollar Stays Elevated; Gold Down More Than 18%, On Pace for Worst Year Since 2013",
+   "src": "BigGo Finance",
+   "time": "2026-12-30T23:25:00.000Z",
    "s": -1
   },
   {
-   "t": "Santa Claus rally hopes fade as AI trade slumps, Treasury yields hit 5.1% and global tensions rattle Wall Street",
-   "src": "Investor Junkie",
-   "time": "2026-12-30T16:54:31.000Z",
-   "s": 0.3
-  },
-  {
-   "t": "Gold and silver will gain in 2027 as economic weakness softens Fed hawks and the dollar – Trade Nation’s Morrison",
-   "src": "Kitco",
-   "time": "2026-12-30T16:49:37.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
-   "src": "Bloomberg.com",
-   "time": "2026-12-30T16:13:49.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Gold slips to fresh monthly low ahead of Fed meeting minutes",
+   "t": "Gold falls to more than one-month low below $3,550 on hawkish Fed Minutes",
    "src": "FXStreet",
-   "time": "2026-12-30T16:11:23.000Z",
+   "time": "2026-12-30T23:15:13.000Z",
    "s": -1
   },
   {
-   "t": "Gold nears one-month low as dollar firms ahead of Fed minutes",
+   "t": "Brent crude tumbles 4.78% to $85.10 as Treasury yields slip across the curve",
+   "src": "CEO Economy",
+   "time": "2026-12-30T22:26:03.000Z",
+   "s": 0.5
+  },
+  {
+   "t": "Gold loses Rs5,900 as dollar strengthens",
+   "src": "The Express Tribune",
+   "time": "2026-12-30T22:07:30.000Z",
+   "s": -1
+  },
+  {
+   "t": "World shares stay down after hawkish Fed minutes, oil drops",
    "src": "Reuters",
-   "time": "2026-12-30T15:28:04.000Z",
+   "time": "2026-12-30T22:04:56.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold price forecast: Rebound faces resistance at $3,570",
-   "src": "Traders Union",
-   "time": "2026-12-30T15:21:51.000Z",
-   "s": 1
+   "t": "Treasury Yields Inch Lower as Fed Minutes Point to More Tightening",
+   "src": "Briefs Finance",
+   "time": "2026-12-30T22:00:00.000Z",
+   "s": -0.19999999999999996
   },
   {
-   "t": "Dollar gains before Fed meeting minutes",
-   "src": "Reuters",
-   "time": "2026-12-30T15:14:26.000Z",
-   "s": -0.7
-  },
-  {
-   "t": "US Dollar: What a March Fed hike would mean for the Greenback's breakout",
+   "t": "Forex Today: King Dollar reigns as Fed signals more rate hikes",
    "src": "FXStreet",
-   "time": "2026-12-30T17:53:42.000Z",
+   "time": "2026-12-30T21:49:10.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "Global markets fall as hawkish Fed minutes raise rate-hike concerns",
+   "src": "Crypto Briefing",
+   "time": "2026-12-30T21:43:54.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "A Mechanic Bought One Gold Coin With His Tax Refund Every April From 2005 to 2015. Now 70, He Has 11 Coins That Cost About $11,700 and Are Worth About $40,000",
+   "src": "24/7 Wall St.",
+   "time": "2026-12-30T23:52:00.000Z",
    "s": 0
   },
   {
-   "t": "Gold Price faces 17% annual loss as Fed minutes come into focus",
-   "src": "FXStreet",
-   "time": "2026-12-30T17:33:18.000Z",
+   "t": "2026 Was a Year of Gold-Fueled Chaos",
+   "src": "The New York Times",
+   "time": "2026-12-30T23:48:11.000Z",
    "s": 0
   }
  ]
