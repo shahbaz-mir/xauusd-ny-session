@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-31T07:26:58.321Z",
- "score": -0.383,
- "n": 180,
- "scored": 59,
- "bull": 13,
- "bear": 46,
+ "updatedAt": "2026-12-31T15:47:07.014Z",
+ "score": -0.591,
+ "n": 92,
+ "scored": 32,
+ "bull": 2,
+ "bear": 30,
  "feeds": [
-  "Google News: gold: 100",
+  "Google News: gold: failed (HTTP 429)",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Banks under attack from AI",
-   "src": "GoldBroker",
-   "time": "2026-12-31T06:32:26.000Z",
-   "s": 0.3
+   "t": "Markets dip, oil prices soar and U.S. Treasury yields rise to close out a turbulent 2026",
+   "src": "CTV News",
+   "time": "2026-12-31T15:27:32.000Z",
+   "s": -0.5
   },
   {
-   "t": "Gold Set For Worst Year Since 2013, Down 17%: 15 outlets compared",
-   "src": "NewsCord",
-   "time": "2026-12-31T06:23:55.000Z",
+   "t": "US 10-Year Treasury Yield Jumps to 5.175% Intraday on Fears of Further Fed Tightening, Rising Oil",
+   "src": "bloomingbit",
+   "time": "2026-12-31T15:25:57.000Z",
    "s": -1
   },
   {
-   "t": "Gold price up by Rs 2,000 per tola, silver by Rs 75",
-   "src": "OnlineKhabar English News",
-   "time": "2026-12-31T05:52:09.000Z",
-   "s": 1
+   "t": "Markets dip, oil prices soar and Treasury yields rise to close out a turbulent 2026",
+   "src": "Union-Bulletin",
+   "time": "2026-12-31T15:19:05.000Z",
+   "s": -0.5
   },
   {
-   "t": "Gold rebounds from one-month low as USD rally pauses",
-   "src": "FXStreet",
-   "time": "2026-12-31T04:44:18.000Z",
-   "s": 1
+   "t": "Markets open lower, oil prices soar and Treasury yields rise to close out a turbulent 2026",
+   "src": "pmg-ky2.com",
+   "time": "2026-12-31T14:40:07.000Z",
+   "s": -0.5
   },
   {
-   "t": "Fed debated a half-point hike, but markets had already priced most of 2027’s tightening",
-   "src": "CTOL Digital Solutions",
-   "time": "2026-12-31T04:44:12.000Z",
+   "t": "Dow Jones Futures Fall As Oil Prices, Yields Jump On Risk Of Fresh Iran Attacks",
+   "src": "Investor's Business Daily",
+   "time": "2026-12-31T13:02:00.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "US 30-Year Treasury Yield Rises to 5.47% on 30 December 2026, Its Fifth Straight Daily Gain",
+   "src": "Admirals",
+   "time": "2026-12-31T12:12:58.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "Silver (XAG) Forecast: Silver Rally Defies Stronger Dollar and Higher Yields",
+   "src": "FXEmpire",
+   "time": "2026-12-31T11:42:14.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold Price Outlook Weakens as Fed Minutes Point to More Rate Hikes",
-   "src": "CEOWORLD magazine",
-   "time": "2026-12-31T04:41:07.000Z",
+   "t": "Hawkish Fed Minutes Push 30-Year Treasury Yield Up for 10th Straight Session",
+   "src": "bloomingbit",
+   "time": "2026-12-31T10:05:54.000Z",
    "s": -0.7
   },
   {
-   "t": "Gold Set for Worst Year Since 2013 as War and Rate Hikes Bite",
-   "src": "Bloomberg.com",
-   "time": "2026-12-31T04:31:00.000Z",
-   "s": -0.39999999999999997
-  },
-  {
-   "t": "MCX gold prices rise Rs 1,600/10g; silver soars Rs 4,500/kg in last session of 2026. What’s behind this?",
-   "src": "The Economic Times",
-   "time": "2026-12-31T04:25:09.000Z",
-   "s": 1
-  },
-  {
-   "t": "2026 Was a Year of Gold-Fueled Chaos",
-   "src": "The New York Times",
-   "time": "2026-12-31T07:18:11.000Z",
+   "t": "Stock Market Oil Prices Treasury Yields | December 31 Barron’s Daily",
+   "src": "Barron's",
+   "time": "2026-12-31T15:34:00.000Z",
    "s": 0
   },
   {
-   "t": "Gold Vs Silver: Which Precious Metal Should You Buy In 2027? Check Expert Views, Investment Strategy",
-   "src": "NDTV Profit",
-   "time": "2026-12-31T06:58:41.000Z",
+   "t": "Russell 2000 Today: What Small-Cap Investors Need to Know This Morning",
+   "src": "The Globe and Mail",
+   "time": "2026-12-31T15:13:22.000Z",
    "s": 0
   }
  ]
