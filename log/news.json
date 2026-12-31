@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-31T15:47:07.014Z",
- "score": -0.591,
- "n": 92,
- "scored": 32,
- "bull": 2,
- "bear": 30,
+ "updatedAt": "2026-12-31T21:34:54.862Z",
+ "score": -0.176,
+ "n": 177,
+ "scored": 70,
+ "bull": 21,
+ "bear": 49,
  "feeds": [
-  "Google News: gold: failed (HTTP 429)",
+  "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Markets dip, oil prices soar and U.S. Treasury yields rise to close out a turbulent 2026",
-   "src": "CTV News",
-   "time": "2026-12-31T15:27:32.000Z",
+   "t": "Markets slides, oil prices soar and Treasury yields tick higher to close out turbulent 2026",
+   "src": "Indianapolis Business Journal",
+   "time": "2026-12-31T21:17:25.000Z",
    "s": -0.5
   },
   {
-   "t": "US 10-Year Treasury Yield Jumps to 5.175% Intraday on Fears of Further Fed Tightening, Rising Oil",
-   "src": "bloomingbit",
-   "time": "2026-12-31T15:25:57.000Z",
-   "s": -1
+   "t": "Silver rebounds toward $42 with gold despite higher yields",
+   "src": "PrimeXBT",
+   "time": "2026-12-31T21:02:05.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold's December Low: Can it Rebound from US$3,541.89?",
+   "src": "Investing News Network",
+   "time": "2026-12-31T20:42:00.000Z",
+   "s": 1
+  },
+  {
+   "t": "10-year Treasury yield hits 5.17%, highest since 2001, as Iran war fears rattle Wall Street",
+   "src": "CEO Economy",
+   "time": "2026-12-31T20:25:34.000Z",
+   "s": 0.3
+  },
+  {
+   "t": "Stocks Fall as Oil, Treasury Yields Jump on Prospect of Attack on Iran",
+   "src": "WSJ",
+   "time": "2026-12-31T20:09:00.000Z",
+   "s": -0.2
   },
   {
    "t": "Markets dip, oil prices soar and Treasury yields rise to close out a turbulent 2026",
-   "src": "Union-Bulletin",
-   "time": "2026-12-31T15:19:05.000Z",
+   "src": "WRAL",
+   "time": "2026-12-31T19:57:12.000Z",
    "s": -0.5
   },
   {
-   "t": "Markets open lower, oil prices soar and Treasury yields rise to close out a turbulent 2026",
-   "src": "pmg-ky2.com",
-   "time": "2026-12-31T14:40:07.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Dow Jones Futures Fall As Oil Prices, Yields Jump On Risk Of Fresh Iran Attacks",
-   "src": "Investor's Business Daily",
-   "time": "2026-12-31T13:02:00.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "US 30-Year Treasury Yield Rises to 5.47% on 30 December 2026, Its Fifth Straight Daily Gain",
-   "src": "Admirals",
-   "time": "2026-12-31T12:12:58.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Silver (XAG) Forecast: Silver Rally Defies Stronger Dollar and Higher Yields",
+   "t": "Gold News: Gold Rally Defies Stronger Dollar as 10-Year Yield Tops 5.2%",
    "src": "FXEmpire",
-   "time": "2026-12-31T11:42:14.000Z",
-   "s": -0.7
+   "time": "2026-12-31T19:52:35.000Z",
+   "s": 1
   },
   {
-   "t": "Hawkish Fed Minutes Push 30-Year Treasury Yield Up for 10th Straight Session",
-   "src": "bloomingbit",
-   "time": "2026-12-31T10:05:54.000Z",
-   "s": -0.7
+   "t": "Gold's Record Rally Turns Into Its Worst Year Since 2013",
+   "src": "Yahoo Finance",
+   "time": "2026-12-31T19:32:28.000Z",
+   "s": 1
   },
   {
-   "t": "Stock Market Oil Prices Treasury Yields | December 31 Barron’s Daily",
-   "src": "Barron's",
-   "time": "2026-12-31T15:34:00.000Z",
+   "t": "Financial markets 2026 review: stocks' surge damped, bitcoin melted, and Treasury yields climbed",
+   "src": "TradingView",
+   "time": "2026-12-31T21:23:54.000Z",
    "s": 0
   },
   {
-   "t": "Russell 2000 Today: What Small-Cap Investors Need to Know This Morning",
-   "src": "The Globe and Mail",
-   "time": "2026-12-31T15:13:22.000Z",
+   "t": "Dow Jones closes 447 points lower as Wall Street ends volatile 2026 on a low note",
+   "src": "Invezz",
+   "time": "2026-12-31T21:23:28.000Z",
    "s": 0
   }
  ]
