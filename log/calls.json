@@ -346,5 +346,30 @@
   "liqModelResult": "wrong",
   "ictModelResult": "right",
   "ictResult": "wrong"
+ },
+ {
+  "date": "2027-01-01",
+  "p": 0.2623,
+  "call": "Bearish",
+  "rule": 0,
+  "price7": 3556.56,
+  "loggedAt": "2027-01-01T18:45:29.079Z",
+  "late": true,
+  "ict": "Bullish",
+  "ictScore": 2.5,
+  "ictFlags": [
+   "Payroll (NFP) week, Wednesday to Friday",
+   "Very quiet London (possible high-resistance, choppy day)"
+  ],
+  "liqP": 0.3891,
+  "liqModel": "Bearish",
+  "ictP": 0.4876,
+  "ictModel": "Neutral",
+  "news": -0.061,
+  "mv": -2.35,
+  "result": "right",
+  "liqModelResult": "right",
+  "ictModelResult": "no call",
+  "ictResult": "wrong"
  }
 ]
