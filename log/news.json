@@ -1,73 +1,73 @@
 {
- "updatedAt": "2027-01-01T02:12:39.644Z",
- "score": -0.152,
- "n": 170,
- "scored": 65,
- "bull": 21,
- "bear": 44,
+ "updatedAt": "2027-01-01T10:17:34.493Z",
+ "score": -0.204,
+ "n": 178,
+ "scored": 51,
+ "bull": 15,
+ "bear": 36,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Gold News: Gold Rally Defies Stronger Dollar as 10-Year Yield Tops 5.2%",
-   "src": "FXEmpire",
-   "time": "2027-01-01T01:52:35.000Z",
-   "s": 1
-  },
-  {
-   "t": "South Korea's Gold Rush: 310 Gold Exchange Branches as Bullion Rally Pushes Shops Into Apartment Complexes",
-   "src": "BigGo Finance",
-   "time": "2027-01-01T01:35:00.000Z",
-   "s": 1
-  },
-  {
-   "t": "Mexican Silver Producer Ditches Gold Loan to Ride Next Rally",
-   "src": "Streetwise Reports",
-   "time": "2027-01-01T00:18:50.000Z",
-   "s": 1
-  },
-  {
-   "t": "Wall Street Extends Losing Streak to Four Sessions as Oil and Copper Surge; Treasury Yields Jump",
-   "src": "TradingView",
-   "time": "2026-12-31T23:58:13.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "What Gold Needs to Retake Its Record High in 2027",
-   "src": "NAI500",
-   "time": "2026-12-31T23:52:01.000Z",
-   "s": 1
-  },
-  {
    "t": "Markets slide, oil prices soar and Treasury yields tick higher to close out a turbulent 2026",
-   "src": "Boston Herald",
-   "time": "2026-12-31T23:29:39.000Z",
+   "src": "Dallas News",
+   "time": "2027-01-01T09:50:23.000Z",
    "s": -0.5
   },
   {
-   "t": "Gold heads for worst year since 2013, with spot prices down 36% from record high",
-   "src": "PrimeXBT",
-   "time": "2026-12-31T23:02:11.000Z",
+   "t": "Oil, Copper and Treasury Yields Surge at Start of New Year as Trump-Driven Inflation Fears Spread",
+   "src": "bloomingbit",
+   "time": "2027-01-01T09:08:14.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "January effect: Could gold and copper lead markets higher in 2027?",
+   "src": "Euronews.com",
+   "time": "2027-01-01T08:08:32.000Z",
    "s": 1
   },
   {
-   "t": "Why Japan’s yen could stage a comeback in 2027 – despite a hawkish Fed",
-   "src": "South China Morning Post",
-   "time": "2026-12-31T23:00:15.000Z",
-   "s": -0.7
+   "t": "Markets Fall as Oil Rises and Treasury Yields Climb",
+   "src": "cwibc.co.id",
+   "time": "2027-01-01T07:22:14.000Z",
+   "s": -0.5
   },
   {
-   "t": "Natural Gas Price Forecast: Oversold Extreme Sets Up Potential Bounce",
-   "src": "FXEmpire",
-   "time": "2027-01-01T01:56:12.000Z",
+   "t": "New year, new start! MCX Gold prices rise Rs 1,200/10 grams; silver soars Rs 5,000/kg in 2 days. Key level",
+   "src": "The Economic Times",
+   "time": "2027-01-01T06:02:17.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold price falls by Rs 600 per tola, silver remains unchanged",
+   "src": "OnlineKhabar English News",
+   "time": "2027-01-01T05:36:06.000Z",
+   "s": -1
+  },
+  {
+   "t": "Chennai gold price falls by Rs 120 per sovereign on January 1, 2027; check today's gold, silver rate",
+   "src": "DT Next",
+   "time": "2027-01-01T05:22:24.000Z",
+   "s": -1
+  },
+  {
+   "t": "Rupee starts 2027 in the red, falls 44 paise to 93.90 as oil surges on Iran tensions",
+   "src": "The Economic Times",
+   "time": "2027-01-01T04:40:38.000Z",
+   "s": 0.3
+  },
+  {
+   "t": "2026 was a year of gold-fuelled chaos",
+   "src": "The Business Times",
+   "time": "2027-01-01T10:00:00.000Z",
    "s": 0
   },
   {
-   "t": "Gold Rate Today In Maharashtra, January 1: Check 22K, 24K, 18K Gold Prices In Mumbai, Pune, Nagpur And Other Cities",
-   "src": "NDTV Profit",
-   "time": "2027-01-01T01:34:31.000Z",
+   "t": "US Stocks End 2026 With Four Straight Losses as S&P 500 and Nasdaq Fall",
+   "src": "Coinpaper",
+   "time": "2027-01-01T09:42:27.000Z",
    "s": 0
   }
  ]
