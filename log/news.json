@@ -1,20 +1,56 @@
 {
- "updatedAt": "2027-01-01T10:17:34.493Z",
- "score": -0.204,
- "n": 178,
- "scored": 51,
- "bull": 15,
- "bear": 36,
+ "updatedAt": "2027-01-01T18:34:27.922Z",
+ "score": -0.061,
+ "n": 185,
+ "scored": 36,
+ "bull": 13,
+ "bear": 23,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
+   "t": "Gold Price Forecast — XAU/USD Rebounds to $3,578, $3,779 Target Opens Above $3,663",
+   "src": "TradingNEWS",
+   "time": "2027-01-01T17:18:58.000Z",
+   "s": 1
+  },
+  {
+   "t": "Markets dip, oil prices soar and Treasury yields rise to close out a turbulent 2026",
+   "src": "GreenevilleSun.com",
+   "time": "2027-01-01T15:19:00.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "Sri Lanka rupee closes at 334.05/20 to US dollar spot, bond yields lower",
+   "src": "EconomyNext",
+   "time": "2027-01-01T14:12:38.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold, Silver Prices Rise in 2027 Amid Renewed Buying",
+   "src": "Rediff MoneyWiz",
+   "time": "2027-01-01T13:39:07.000Z",
+   "s": 1
+  },
+  {
+   "t": "US Treasury yields surge to 5.2% as Fed flips from cuts to hikes",
+   "src": "Crisis Monitor",
+   "time": "2027-01-01T09:55:18.000Z",
+   "s": -0.5
+  },
+  {
    "t": "Markets slide, oil prices soar and Treasury yields tick higher to close out a turbulent 2026",
    "src": "Dallas News",
    "time": "2027-01-01T09:50:23.000Z",
    "s": -0.5
+  },
+  {
+   "t": "Gold heads for worst year since 2013 as rate hikes dim shine",
+   "src": "bfsi.economictimes.indiatimes.com",
+   "time": "2027-01-01T09:42:35.000Z",
+   "s": -0.7
   },
   {
    "t": "Oil, Copper and Treasury Yields Surge at Start of New Year as Trump-Driven Inflation Fears Spread",
@@ -23,51 +59,15 @@
    "s": -0.5
   },
   {
-   "t": "January effect: Could gold and copper lead markets higher in 2027?",
-   "src": "Euronews.com",
-   "time": "2027-01-01T08:08:32.000Z",
-   "s": 1
-  },
-  {
-   "t": "Markets Fall as Oil Rises and Treasury Yields Climb",
-   "src": "cwibc.co.id",
-   "time": "2027-01-01T07:22:14.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "New year, new start! MCX Gold prices rise Rs 1,200/10 grams; silver soars Rs 5,000/kg in 2 days. Key level",
-   "src": "The Economic Times",
-   "time": "2027-01-01T06:02:17.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold price falls by Rs 600 per tola, silver remains unchanged",
-   "src": "OnlineKhabar English News",
-   "time": "2027-01-01T05:36:06.000Z",
-   "s": -1
-  },
-  {
-   "t": "Chennai gold price falls by Rs 120 per sovereign on January 1, 2027; check today's gold, silver rate",
-   "src": "DT Next",
-   "time": "2027-01-01T05:22:24.000Z",
-   "s": -1
-  },
-  {
-   "t": "Rupee starts 2027 in the red, falls 44 paise to 93.90 as oil surges on Iran tensions",
-   "src": "The Economic Times",
-   "time": "2027-01-01T04:40:38.000Z",
-   "s": 0.3
-  },
-  {
-   "t": "2026 was a year of gold-fuelled chaos",
-   "src": "The Business Times",
-   "time": "2027-01-01T10:00:00.000Z",
+   "t": "Gold Rate Today in Nagaon, 01 Jan 2027 - Live 18K, 22K & 24K Gold Prices",
+   "src": "Kotak Neo",
+   "time": "2027-01-01T18:05:25.000Z",
    "s": 0
   },
   {
-   "t": "US Stocks End 2026 With Four Straight Losses as S&P 500 and Nasdaq Fall",
-   "src": "Coinpaper",
-   "time": "2027-01-01T09:42:27.000Z",
+   "t": "“Safe” Treasury Bonds Lost More Than Cathie Wood’s ARK Fund Over 5 Years",
+   "src": "24/7 Wall St.",
+   "time": "2027-01-01T18:02:00.000Z",
    "s": 0
   }
  ]
