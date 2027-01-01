@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-31T21:34:54.862Z",
- "score": -0.176,
- "n": 177,
- "scored": 70,
+ "updatedAt": "2027-01-01T02:12:39.644Z",
+ "score": -0.152,
+ "n": 170,
+ "scored": 65,
  "bull": 21,
- "bear": 49,
+ "bear": 44,
  "feeds": [
   "Google News: gold: 100",
   "Google News: Fed and dollar: 100"
  ],
  "heads": [
   {
-   "t": "Markets slides, oil prices soar and Treasury yields tick higher to close out turbulent 2026",
-   "src": "Indianapolis Business Journal",
-   "time": "2026-12-31T21:17:25.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Silver rebounds toward $42 with gold despite higher yields",
-   "src": "PrimeXBT",
-   "time": "2026-12-31T21:02:05.000Z",
-   "s": 1
-  },
-  {
-   "t": "Gold's December Low: Can it Rebound from US$3,541.89?",
-   "src": "Investing News Network",
-   "time": "2026-12-31T20:42:00.000Z",
-   "s": 1
-  },
-  {
-   "t": "10-year Treasury yield hits 5.17%, highest since 2001, as Iran war fears rattle Wall Street",
-   "src": "CEO Economy",
-   "time": "2026-12-31T20:25:34.000Z",
-   "s": 0.3
-  },
-  {
-   "t": "Stocks Fall as Oil, Treasury Yields Jump on Prospect of Attack on Iran",
-   "src": "WSJ",
-   "time": "2026-12-31T20:09:00.000Z",
-   "s": -0.2
-  },
-  {
-   "t": "Markets dip, oil prices soar and Treasury yields rise to close out a turbulent 2026",
-   "src": "WRAL",
-   "time": "2026-12-31T19:57:12.000Z",
-   "s": -0.5
-  },
-  {
    "t": "Gold News: Gold Rally Defies Stronger Dollar as 10-Year Yield Tops 5.2%",
    "src": "FXEmpire",
-   "time": "2026-12-31T19:52:35.000Z",
+   "time": "2027-01-01T01:52:35.000Z",
    "s": 1
   },
   {
-   "t": "Gold's Record Rally Turns Into Its Worst Year Since 2013",
-   "src": "Yahoo Finance",
-   "time": "2026-12-31T19:32:28.000Z",
+   "t": "South Korea's Gold Rush: 310 Gold Exchange Branches as Bullion Rally Pushes Shops Into Apartment Complexes",
+   "src": "BigGo Finance",
+   "time": "2027-01-01T01:35:00.000Z",
    "s": 1
   },
   {
-   "t": "Financial markets 2026 review: stocks' surge damped, bitcoin melted, and Treasury yields climbed",
+   "t": "Mexican Silver Producer Ditches Gold Loan to Ride Next Rally",
+   "src": "Streetwise Reports",
+   "time": "2027-01-01T00:18:50.000Z",
+   "s": 1
+  },
+  {
+   "t": "Wall Street Extends Losing Streak to Four Sessions as Oil and Copper Surge; Treasury Yields Jump",
    "src": "TradingView",
-   "time": "2026-12-31T21:23:54.000Z",
+   "time": "2026-12-31T23:58:13.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "What Gold Needs to Retake Its Record High in 2027",
+   "src": "NAI500",
+   "time": "2026-12-31T23:52:01.000Z",
+   "s": 1
+  },
+  {
+   "t": "Markets slide, oil prices soar and Treasury yields tick higher to close out a turbulent 2026",
+   "src": "Boston Herald",
+   "time": "2026-12-31T23:29:39.000Z",
+   "s": -0.5
+  },
+  {
+   "t": "Gold heads for worst year since 2013, with spot prices down 36% from record high",
+   "src": "PrimeXBT",
+   "time": "2026-12-31T23:02:11.000Z",
+   "s": 1
+  },
+  {
+   "t": "Why Japan’s yen could stage a comeback in 2027 – despite a hawkish Fed",
+   "src": "South China Morning Post",
+   "time": "2026-12-31T23:00:15.000Z",
+   "s": -0.7
+  },
+  {
+   "t": "Natural Gas Price Forecast: Oversold Extreme Sets Up Potential Bounce",
+   "src": "FXEmpire",
+   "time": "2027-01-01T01:56:12.000Z",
    "s": 0
   },
   {
-   "t": "Dow Jones closes 447 points lower as Wall Street ends volatile 2026 on a low note",
-   "src": "Invezz",
-   "time": "2026-12-31T21:23:28.000Z",
+   "t": "Gold Rate Today In Maharashtra, January 1: Check 22K, 24K, 18K Gold Prices In Mumbai, Pune, Nagpur And Other Cities",
+   "src": "NDTV Profit",
+   "time": "2027-01-01T01:34:31.000Z",
    "s": 0
   }
  ]
