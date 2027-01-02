@@ -1,15 +1,21 @@
 {
- "updatedAt": "2027-01-01T18:34:27.922Z",
- "score": -0.061,
- "n": 185,
- "scored": 36,
- "bull": 13,
- "bear": 23,
+ "updatedAt": "2027-01-02T00:14:52.637Z",
+ "score": -0.032,
+ "n": 174,
+ "scored": 22,
+ "bull": 9,
+ "bear": 13,
  "feeds": [
   "Google News: gold: 100",
-  "Google News: Fed and dollar: 100"
+  "Google News: Fed and dollar: 84"
  ],
  "heads": [
+  {
+   "t": "Gold rises Rs1,600/tola on the first day of 2027",
+   "src": "The Express Tribune",
+   "time": "2027-01-01T22:07:30.000Z",
+   "s": 1
+  },
   {
    "t": "Gold Price Forecast — XAU/USD Rebounds to $3,578, $3,779 Target Opens Above $3,663",
    "src": "TradingNEWS",
@@ -23,15 +29,21 @@
    "s": -0.5
   },
   {
-   "t": "Sri Lanka rupee closes at 334.05/20 to US dollar spot, bond yields lower",
-   "src": "EconomyNext",
-   "time": "2027-01-01T14:12:38.000Z",
-   "s": 1
+   "t": "Markets slide, oil prices soar and Treasury yields tick higher to close out a turbulent 2026",
+   "src": "seMissourian",
+   "time": "2027-01-01T15:06:53.000Z",
+   "s": -0.5
   },
   {
    "t": "Gold, Silver Prices Rise in 2027 Amid Renewed Buying",
    "src": "Rediff MoneyWiz",
    "time": "2027-01-01T13:39:07.000Z",
+   "s": 1
+  },
+  {
+   "t": "Gold price will rise to $4,500/oz in 2027, silver will reach $56/oz as inflation cools and the Fed pauses – J.P. Morgan",
+   "src": "Gold Eagle",
+   "time": "2027-01-01T13:15:02.000Z",
    "s": 1
   },
   {
@@ -41,33 +53,21 @@
    "s": -0.5
   },
   {
-   "t": "Markets slide, oil prices soar and Treasury yields tick higher to close out a turbulent 2026",
-   "src": "Dallas News",
-   "time": "2027-01-01T09:50:23.000Z",
-   "s": -0.5
-  },
-  {
    "t": "Gold heads for worst year since 2013 as rate hikes dim shine",
    "src": "bfsi.economictimes.indiatimes.com",
    "time": "2027-01-01T09:42:35.000Z",
    "s": -0.7
   },
   {
-   "t": "Oil, Copper and Treasury Yields Surge at Start of New Year as Trump-Driven Inflation Fears Spread",
-   "src": "bloomingbit",
-   "time": "2027-01-01T09:08:14.000Z",
-   "s": -0.5
-  },
-  {
-   "t": "Gold Rate Today in Nagaon, 01 Jan 2027 - Live 18K, 22K & 24K Gold Prices",
-   "src": "Kotak Neo",
-   "time": "2027-01-01T18:05:25.000Z",
+   "t": "Stocks close out year with worst final trading day since 201...",
+   "src": "New Hampshire Union Leader",
+   "time": "2027-01-02T00:02:19.000Z",
    "s": 0
   },
   {
-   "t": "“Safe” Treasury Bonds Lost More Than Cathie Wood’s ARK Fund Over 5 Years",
-   "src": "24/7 Wall St.",
-   "time": "2027-01-01T18:02:00.000Z",
+   "t": "Shanghai and Hong Kong expand efforts on cross-border gold trading ecosystem",
+   "src": "South China Morning Post",
+   "time": "2027-01-02T00:00:15.000Z",
    "s": 0
   }
  ]
